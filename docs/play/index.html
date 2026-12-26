@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ブラウザで遊ぶ｜The Road to YUZA（山形ドライブ R112・無料3Dドライブゲーム）</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="ブラウザで遊ぶ｜The Road to YUZA">
+<meta property="og:url" content="https://ymgtevelog.github.io/road_yuza/play/">
+<meta property="og:image" content="https://ymgtevelog.github.io/road_yuza/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+<meta name="theme-color" content="#1f3b57">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Road to YUZA">
+<meta name="description" content="山形市から月山を越えて遊佐町の十六羅漢岩へ。国道112号・7号の11市町村をめぐる3Dドライブゲーム（山形ドライブ R112・非公式・広告なし）">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+<div id="rotate-hint" aria-live="polite"><div><div class="rh-icon">📱↻</div><b>端末を横向きにしてください</b><small>このゲームは横向きで遊びます</small></div></div>
+<div id="confetti" aria-hidden="true"></div>
+
+<!-- ================= TITLE ================= -->
+<div id="title-fade" class="title-fade"></div>
+<section id="scr-title" class="screen">
+  <div class="title-place" id="title-place"></div>
+  <div class="title-wrap">
+    <div class="logo">
+      <div class="logo-shield three"><small>国道</small>112</div>
+      <div class="logo-text">
+        <p class="logo-kicker">山形ドライブ R112</p>
+        <h1>The Road to <span>YUZA</span></h1>
+        <p class="logo-sub">山形から月山を越えて遊佐へ　11のまちをめぐる34 kmの旅</p>
+      </div>
+    </div>
+    <div class="best-row"><div class="best">BEST SCORE <b id="title-best">0</b></div>
+      <div class="season-pick" id="season-pick" aria-label="季節"></div></div>
+    <button class="title-trip" id="title-trip" style="display:none"></button>
+    <div class="title-buttons">
+      <div class="row two go">
+        <button class="btn big primary" data-go="full">🚗 全行程で出発<small>山形 → 遊佐　34 km・約45分</small></button>
+        <button class="btn big trial" id="btn-trial">🎬 5分のおためし便<small>5つの名場面を続けて走る</small></button>
+      </div>
+      <div class="row two">
+        <button class="btn big" data-nav="courses">⏱ 区間チャレンジ<small>月山越えなど 8～12 km</small></button>
+        <button class="btn big tut" id="btn-tutorial">🔰 練習ドライブ<small>操作とルールを約5分で</small></button>
+      </div>
+      <div class="row">
+        <button class="btn" data-nav="garage">🔧 ガレージ</button>
+        <button class="btn" data-nav="zukan">📖 山形図鑑</button>
+        <button class="btn" data-nav="records">🏆 記録</button>
+        <button class="btn" data-nav="settings">⚙ 設定</button>
+        <button class="btn" data-nav="howto">❔ 遊び方</button>
+        <button class="btn" data-nav="music">♪ 楽曲紹介</button>
+      </div>
+    </div>
+  </div>
+  <div class="version" id="ver-line">The Road to YUZA ver 1.0.0　非公式・個人制作<br>オフライン・通信／広告／課金なし</div>
+  <div class="a2hs" id="a2hs"><b>📲 ホーム画面に追加すると全画面で遊べます</b><span>Safari の共有ボタン <i>⎙</i> →「ホーム画面に追加」</span><button type="button" id="a2hs-close" aria-label="閉じる">×</button></div>
+</section>
+
+<!-- ================= COURSES ================= -->
+<section id="scr-courses" class="screen panel-screen">
+  <header><button class="back" data-nav="title">‹ 戻る</button><h2>区間チャレンジ</h2></header>
+  <div id="course-list" class="card-grid"></div>
+</section>
+
+<!-- ================= DRIVER ================= -->
+<section id="scr-driver" class="screen panel-screen">
+  <header><button class="back" data-nav="back-driver">‹ 戻る</button><h2>ドライバー選択　<small id="driver-course"></small></h2></header>
+  <div class="driver-body">
+    <div class="driver-left">
+      <div id="driver-list" class="chips"></div>
+      <div class="newname">
+        <input id="name-input" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="NEW NAME (A～Z)">
+        <button class="btn primary" id="name-add">登録</button>
+      </div>
+      <p class="hint" id="name-hint">名前はアルファベットA～Zの1～16文字（最大20名）。大文字に統一して保存します。</p>
+    </div>
+    <div class="driver-right" id="driver-detail"><p class="hint">名前を選ぶか、新しく登録してください。</p></div>
+  </div>
+</section>
+
+<!-- ================= GARAGE ================= -->
+<section id="scr-garage" class="screen panel-screen see-through">
+  <header><button class="back" data-nav="title">‹ 戻る</button><h2>ガレージ</h2><select id="garage-driver"></select></header>
+  <div class="garage-body">
+    <div class="garage-panel">
+      <div id="garage-points" class="points"></div>
+      <h3>車種</h3><div id="garage-cars" class="car-list"></div>
+      <h3>車体色</h3><div id="garage-colors" class="swatches"></div>
+      <p class="hint">選択は次の新しい旅に適用されます。保存中の旅は開始時の車種と色で再開します。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ZUKAN ================= -->
+<section id="scr-zukan" class="screen panel-screen">
+  <header><button class="back" data-nav="title">‹ 戻る</button><h2>山形図鑑 <small id="zukan-count"></small></h2></header>
+  <div class="zukan-body">
+    <h3>まちのスタンプ</h3><div id="zukan-stamps" class="stamps"></div>
+    <h3>道の駅のおみやげ</h3><div id="zukan-items" class="items"></div>
+    <h3>道の駅 ご当地クイズ</h3><div id="zukan-quiz" class="quizprog"></div>
+    <h3>名所カード <small id="zukan-cards-n"></small></h3><p class="hint">走行中に出会った名所のカードです。カードを押すと紹介文を読めます。</p><div id="zukan-cards" class="cardgrid"></div>
+    <p class="hint">図鑑は端末共通です。別ドライバー・別コースの獲得状況を合算します。</p>
+  </div>
+</section>
+
+<!-- ================= RECORDS ================= -->
+<section id="scr-records" class="screen panel-screen">
+  <header><button class="back" data-nav="title">‹ 戻る</button><h2>記録</h2></header>
+  <div id="rec-tabs" class="tabs"></div>
+  <div id="rec-body" class="rec-body"></div>
+</section>
+
+<!-- ================= SETTINGS ================= -->
+<section id="scr-settings" class="screen panel-screen">
+  <header><button class="back" data-nav="back-settings">‹ 戻る</button><h2>設定</h2></header>
+  <div class="settings-body" id="settings-body"></div>
+</section>
+
+<!-- ================= MUSIC ================= -->
+<section id="scr-music" class="screen panel-screen">
+  <header><button class="back" data-nav="back-music">‹ 戻る</button><h2>♪ 楽曲紹介</h2></header>
+  <div class="music-body">
+    <div class="music-hero">
+      <div class="mh-tx">
+        <div class="mh-tag">走行中の BGM</div>
+        <h3>山形たびめぐり音楽帳</h3>
+        <p>山形のまちの魅力を、POP なオリジナルソングでめぐるシリーズです。走行中は、いま走っている市町村の歌が流れ、新しいまちに入ると次の歌へ切り替わります。</p>
+        <div class="mh-btns">
+          <button class="btn yt" id="mu-playlist">▶ 再生リストを YouTube で見る</button>
+          <button class="btn" id="mu-channel">制作・発信：山形イベログ <small>@ymgt_evelog</small></button>
+        </div>
+      </div>
+    </div>
+    <div class="music-now" id="mu-now"></div>
+    <h3 class="mu-h">国道112号・7号の 11 市町村の歌 <small>MV は YouTube で開きます</small></h3>
+    <div class="music-grid" id="mu-list"></div>
+    <p class="hint">リンクは端末の YouTube アプリまたはブラウザで開きます（ゲームは通信しません）。走行中に開いたときは一時停止のままです。設定の「BGMの曲」で「んだんだ！やまがた」に切り替えられます。</p>
+  </div>
+</section>
+
+<!-- ================= HOWTO ================= -->
+<section id="scr-howto" class="screen panel-screen">
+  <header><button class="back" data-nav="title">‹ 戻る</button><h2>遊び方</h2></header>
+  <div class="howto-body">
+    <div class="howto-grid">
+      <div class="howto-card howto-video" id="howto-video"><b>▶ 操作説明の動画</b>ハンドル・ペダル・画面の見方・交通ルール・道の駅などを約2分の動画で紹介しています（YouTube。山形ドライブ R13 の動画ですが、操作は共通です）。<span class="howto-links"><a class="btn small" href="https://www.youtube.com/watch?v=udiu85Q-stQ" data-ext>▶ 動画を見る</a></span></div>
+      <div class="howto-card"><b>🎬 5分のおためし便</b>七日町と文翔館、月山道路、月山トンネルの出口、庄内平野の風車、十六羅漢岩の夕日と花火。<b class="em">5つの名場面だけ</b>を続けて走ります。名前の登録はいりません。荷も積めて、救急車や横風にも出会います。記録と解放ポイントには入りません（途中の旅の保存は、そのまま残ります）。</div>
+      <div class="howto-card"><b>📦 運ぶ荷を選ぶ</b>新しく出発するときに、屋根に載せる荷を選べます（途中の旅を続きから再開したときは、同じ荷のまま）。荷によって、気をつける運転が変わります。<b class="em">🍲 芋煮</b>＝急な動きでこぼれる。<b class="em">🍒 さくらんぼ</b>＝カーブの速さと、道の端のでこぼこで傷む（ブレーキには少し強い）。<b class="em">⛄ 月山の雪</b>＝時間がたつほど溶ける。夏は早く、冬はゆっくり（トンネルの中と月山のまわりは涼しい）。<b class="em">🌾 米俵</b>＝重くて止まりにくく、曲がるとふくらむ。道の上には荷に合った5種類の物（さくらんぼの品種、雪だるまの身じたく、おにぎりの具）が浮かび、5つそろうと荷の残りが戻ります。いちばんきれいに届けた割合が、荷ごとに残ります。「荷なし」でも走れます。</div>
+      <div class="howto-card"><b>🚑 道の出来事</b>2〜3 km ごとに、毎回ちがう場面に出会います。<b class="em">救急車</b>がうしろから来たら、左へ寄って 45 km/h 以下でゆずる +300。<b class="em">トラクター・コンバイン・除雪車</b>は、間をあけて追い越すか、寄ってくれるのを待つ +100〜150（除雪車のうしろは滑りにくい）。<b class="em">故障車</b>の横はゆっくり、<b class="em">自転車</b>とは 1.5 m 以上あけて +100。<b class="em">パトカー</b>の近くでは、違反はその場で取締り。違反なしで走れば +150。</div>
+      <div class="howto-card"><b>🚧 片側交互通行の工事</b>月山トンネルを抜けた先の下り坂に1か所。左の車線がふさがり、工事用の信号に合わせて右の車線を交互に通ります。赤のときは停止線で待ち（残りの秒数が出ます）、青になったらコーンに沿って右へ寄り、40 km/h 以下で。ルールどおりに通ると +200。コーンに当たると車が傷み、荷も揺れます。冬は、道幅を広げる除雪の作業に変わります。</div>
+      <div class="howto-card"><b>🌬 清川だしと地吹雪（庄内町）</b>春から秋は、東南東の強い風「清川だし」が車を左へ押します。突風のときはハンドルを右へ当てて。速度を落とすと流されにくくなります。冬は地吹雪で前が見えにくく、車は右へ押されます。国道の左の防雪柵が切れた所で、急に吹きつけます。対向車線や路肩へはみ出さずに抜けると +200。</div>
+      <div class="howto-card"><b>🍲 芋煮をとどけよう</b>芋煮銀行（架空）から預かった大鍋を屋根に載せて、遊佐の芋煮会へ。急ブレーキ・急発進・急ハンドルで汁が波立ち、縁を越えるとこぼれます。ペダルを離した自動の発進ならこぼれません。道の上に浮かぶ金色の具材を通って集めると +100。月山トンネルまでは内陸風（牛肉・しょうゆ味）、抜けると庄内風（豚肉・みそ味・厚揚げ）。具材1つで汁が <b class="em">2%</b>、5つ（1セット）そろえるとさらに <b class="em">10%</b> 戻って +1,000。セットは何度でもそろえられます。汁は 90% を下回ると、減るほどこぼれにくくなり、50% 以下ではあまりこぼれません。</div>
+      <div class="howto-card"><b>★ 六つの章</b>全行程は6つの章に分かれ、章ごとに ★ が3つ（走破／無事故・無違反／荷を守る）。荷を守るめやすは −8% まで（月山の雪だけは、季節と章の長さで変わります）。★ は出発前の画面に記録され、6・12・18 こで新しい車体色が増えます。途中でやめても、次は続きから走れます。</div>
+      <div class="howto-card"><b>📱 ハンドル</b>端末を左右に傾けて操舵。出発直前の約1.2秒で持ちやすい角度を中立にします。設定でタッチボタンに切替できます。</div>
+      <div class="howto-card"><b>🦶 ペダル</b>右下 ACCEL で加速、左下 BRAKE で減速・停止。両方離すと 60 km/h（冬の月山道路では 50 km/h）で巡航し、交差点で曲がる手前では自動で徐行します。止まり続けるときは BRAKE を押し続けます。</div>
+      <div class="howto-card"><b>🚦 交通ルール</b>左側通行。オレンジ色の中央線は追い越し・はみ出し禁止。赤信号の停止線を越えると信号無視。自動速度取締りは 63 km/h を超えると減点。</div>
+      <div class="howto-card"><b>🟢 青信号ガイドとグリーンウェーブ</b>信号に近づくと左上に、<b class="em">青のうちに通れる速さ</b>（例：青 42〜55 km/h）が出ます。緑の字に ✓ が付いていれば、その速さのままで青。止まらずに青で通過した信号が続くと、2つめから +50・+100・+150・+200（上限）。赤で止まっても、待ってから出れば「信号待ちボーナス」+100。🔰操舵アシストがオンなら、ペダルを離すと青に間に合う速さに合わせて走ります。</div>
+      <div class="howto-card"><b>🚥 交差点と踏切</b>交差点には左右の道があり、こちらが赤の間は、脇道から来た車が目の前を横切ります。寒河江市の柴橋と遊佐町の藤崎では、脇道の先の踏切が、列車が通るときに閉まります（信号の位置と交差点の名前は、ゲーム用の配置です）。</div>
+      <div class="howto-card"><b>✨ ドライブコンボ</b>違反・事故・路肩走行・不要な急ブレーキをせずに走ると 1,000 mごとに倍率アップ（最大1.5倍）。</div>
+      <div class="howto-card"><b>🎁 道の駅・給油</b>道の駅まで 1.5 km になると、左上に緑の札で距離が出ます。左側の停車枠（緑の枠）に入り、ほぼ止まった状態を約1秒保つと特産品の獲得や給油ができます。</div>
+      <div class="howto-card"><b>🎓 ご当地クイズ</b>道の駅で特産品をもらったあと、そのまちにちなんだ3択クイズに挑戦できます。正解で +300 点。正解した問題は山形図鑑に記録されます（時間は止まっています）。</div>
+      <div class="howto-card"><b>⏱ 区間タイム</b>まちの境界ごとに区間タイムを確定。標準タイム（平均70 km/h＋12秒。月山道路の西川町・鶴岡市は平均52 km/h）より速い、または過去順位上位でボーナス。</div>
+      <div class="howto-card"><b>⛽ 燃料</b>タンクは5 L。全行程は途中の給油が必要です。ガス欠は2,000点減点。</div>
+      <div class="howto-card"><b>🌸🌻🍁⛄ 四季</b>タイトルで季節を選べます。夏は月山道路の下り（鶴岡市）で夕立、冬は月山道路の峠付近で降雪。路面が滑りやすく、ブレーキが効きにくく、カーブで外へ流れます。沿道の飾りも季節ごとに変わります。春は鯉のぼり、夏は七日町のぼんぼりと花笠、秋は田んぼのかかし、冬は雪だるま・かまくら・街路樹のイルミネーションと、道の駅のそばの雪灯り。</div>
+      <div class="howto-card"><b>👻 ゴーストカー</b>完走すると最速の走りがゴーストとして保存されます。出発前に家族や自分のゴーストを選ぶと半透明の車が走り、区間ごとの差がわかります（接触しません）。</div>
+      <div class="howto-card"><b>📷 写真モード</b>一時停止 →「写真モード」。ドラッグで視点を回し、📷で端末のピクチャに保存。共有ボタンからSNSへ送れます。</div>
+      <div class="howto-card"><b>📤 結果カード</b>完走すると、得点・タイム・走ったまち・ゴールの景色を1枚にまとめた画像を作れます。端末に保存して、共有ボタンからSNSや家族へ送れます。</div>
+      <div class="howto-card"><b>📡 追い越しガイド</b>右上の小さな図に、自分の車（黄色）、前を走る車（白。配送トラックは色の縁取り）、対向車（赤）と中央線（黄色＝追い越し禁止、白の破線＝追い越し可）を表示。上に前の車の名前と車間、下に「追い越しOK」「対向車 ○秒」（片側2車線以上ではとなりの車線の空き「車線変更　左○　右×」）などの目安と、取締りまでの回数（線越え ○/8・信号無視 ○/5）。設定でオフにできます。左上には走っている国道の番号と車線、その下に小さな札で、違反なしで走った「無減点 ○ km」・降雪・坂の角度も出ます。</div>
+      <div class="howto-card"><b>🚶 まちなかの歩く人・自転車</b>山形市のまちなかでは、歩道や横断歩道を人が歩き、自転車レーンを自転車が走ります（七日町の右側のレーンは、こちらへ向かってきます）。赤信号では横断歩道を渡る人がいます。人や自転車に接触すると「歩行者との接触事故」としてその場で取締り（−3000）。郊外や山あいの道では、外側線の外のでこぼこ（ランブルストリップス）にタイヤが乗ると、音と振動で知らせます。他の車も左側通行で、追い越しが終わると左の車線に戻ります。</div>
+      <div class="howto-card"><b>🚌 芋煮交通のバス</b>米色と柿色の路線バスが山形市の七日町〜寒河江市を、えんじ色の長距離バスが山形〜鶴岡・酒田を走ります（架空のバス会社）。山形市内のバス停では、路線バスが左の路肩に寄って止まり、お客を乗せて、<b class="em">右の合図</b>を出してから車線に戻ります。スピードを落として待ち、道をゆずると +100。止まっているバスの横を 40 km/h 以下で通ると +50。</div>
+      <div class="howto-card"><b>🚃 列車と並んで走る</b>寒河江市から大江町の手前では左手に左沢線、遊佐町では右手に羽越本線の列車が走ります。同じ向きの列車と、制限速度を守ったまま5秒ほど並んで走ると +200。ゴールの遊佐に着くと、日本海に花火が上がります。</div>
+      <div class="howto-card"><b>🛣 中央線の見方</b>オレンジの実線＝はみ出し禁止。白の実線＝片側2車線以上の区間の中央線。白の破線＝片側1車線で、対向車がいなければ追い越しのためにはみ出せます。</div>
+      <div class="howto-card"><b>↰ 右左折</b>文翔館前（左折）、遊佐町の国道345号（左折）、十六羅漢岩（右折）の3か所で交差点を曲がります。30 km/h以下で車線の中を曲がると「ていねいな右左折」+200。</div>
+      <div class="howto-card"><b>⤷ 月山道路のカーブ</b>黄色のカーブ標識に推奨速度が出ます。路面の白い点線（減速マーク）が見えたら減速。推奨速度＋5 km/h以内で入り、車線をはみ出さずに抜けると「ナイスコーナリング」+50。速すぎると外へふくらみます。🔰操舵アシストがオンなら、ペダルを離すと推奨速度まで自動で下がります。</div>
+      <div class="howto-card"><b>⛰ 登坂車線と月山トンネル</b>月山道路の上りには登坂車線が2か所。坂でスピードが落ちたトラックを右の車線から追い越せます。片側1車線の区間も、白の破線なら月山トンネルの中を含めて追い越せます（下りのヘアピンが続く所は追い越し禁止）。車線の終わりで接触なく合流すると +100、月山トンネル（架空名称）を安全に通過すると +300、西川町・鶴岡市を無事故で走りきると +1000。</div>
+      <div class="howto-card"><b>🖼 名所カード</b>沿道に名所の案内板が立ち、近づくと画面の上に絵と紹介文のカードが出ます。カードを押すと走行が止まり、くわしい紹介を読めます（時間は進みません）。出会ったカードは山形図鑑に集まります。</div>
+      <div class="howto-card"><b>🗺 沿線の景色</b>各市町村の沿道を、実際の並び（七日町の街並み・さくらんぼ畑・最上川・月山湖・月山道路・庄内平野の風車・日本海）に合わせて描いています。スタートの七日町大通りは、赤茶色の自転車レーン・車止め・2灯の街路灯・歩く人まで、実際に走った映像をもとに再現。文翔館の一つ手前の交差点の右には、ガラスと組子の「芋煮銀行」（架空）の本店ビル、その向かいの左の角には「カラオケ こまいぬ」（架空）。突き当たりの文翔館の前で左折します。標識は基本が国道112号と7号、山辺町・大江町は国道458号、庄内町は国道47号です。見どころは走行中に案内します。</div>
+      <div class="howto-card"><b>🔰 初心者向けの補助</b>設定の「操舵アシスト」で車線の中央へ戻り、「速度注意表示」で制限速度や推奨速度を案内します。タイトルの「はじめてのドライブ」で約5分の練習ができます。</div>
+      <div class="howto-card"><b>♪ BGM</b>走行中は、いま走っている市町村の歌（山形たびめぐり音楽帳）が流れ、新しいまちに入ると次の歌へ切り替わります。設定の「BGMの曲」で「んだんだ！やまがた」に変更できます。<span class="howto-links"><button class="btn small" data-nav="music">♪ 楽曲紹介を見る</button></span><small>市町村ソング 制作・発信：<a href="https://www.youtube.com/@ymgt_evelog" data-ext>山形イベログ</a></small></div>
+      <div class="howto-card" id="howto-about"><b>ℹ このアプリについて</b>「The Road to YUZA（山形ドライブ R112）」は山形イベログが個人で制作した<b class="em">非公式</b>のゲームです。山形県・各市町村・国・道の駅などの公式アプリではありません。道路・施設の配置や距離はゲーム用に構成したもので、実際の道路とは異なります。個人情報を集めず、外部へ送信もしません。遠景の山並み（月山・鳥海山・蔵王・朝日連峰・葉山など）は、国土地理院の標高タイルから沿線18地点の実際の見え方を計算して描いています（高さは約2倍に強調）。<small>出典：国土地理院（地理院タイル 標高タイル）</small><span class="howto-links"><a href="https://ymgtevelog.github.io/road_yuza/privacy.html" data-ext>プライバシーポリシー</a></span></div>
+      <div class="howto-card"><b>🏞 絶景ポイントと配送トラック</b>文翔館・月山湖大噴水・鳥海山・十六羅漢岩など9か所の絶景ポイントでは、カメラが少し引いて景色を映します。直前300 mを違反なく走っていれば +150。荷台に絵の描かれた「庄内青果便」「庄内鮮魚便」「庄内米穀便」のトラックを安全に追い越すと +100 上乗せ。登坂車線が狙いどころです。</div>
+      <div class="howto-card"><b>🐾 沿道の生きものと旅のアルバム</b>月山道路ののり面にはニホンカモシカ（国の特別天然記念物）、春・夏の田んぼにはシラサギ、秋の田んぼや冬の酒田の最上川には白鳥が。そばを通ると「発見」で +50〜120（出会える場所は毎回変わります）。絶景ポイントと生きものに出会った景色は自動で1枚ずつ撮れて、ゴール後の「旅のアルバム」に並びます。</div>
+      <div class="howto-card"><b>🌇🌌 景観とリプレイ</b>景観「時の移ろい」では、山形を昼過ぎに出発し、走るにつれて日が傾いて、十六羅漢岩で日本海に沈む夕日を迎えます。「星空の夜」では、前照灯で照らしながら、天の川の下を走ります。夏は赤川に花火、日本海には漁火も。ゴール後は「🎬 リプレイ」で、文翔館前・月山道路・トンネルの出口・庄内平野・十六羅漢岩の見どころを、中継カメラ風の映像で見返せます。</div>
+      <div class="howto-card"><b>⌨ PC操作</b>←→ / A D：操舵　Space / ↓：ブレーキ　Shift / ↑：アクセル　C：視点　Esc：戻る</div>
+    </div>
+    <p class="hint">道路・施設配置・距離・取締りはゲーム用に構成したものです。実際の道路では交通法規を守り、安全運転でお楽しみください。</p>
+  </div>
+</section>
+
+<!-- ================= HUD ================= -->
+<section id="hud" class="screen">
+  <div id="amb-glow" aria-hidden="true"></div>
+  <div class="hud-top">
+    <div class="hud-loc">
+      <div class="loc-shield" id="h-shield"><span>112</span></div>
+      <div class="loc-tx">
+        <div class="loc-region" id="h-region">山形</div>
+        <div class="loc-driver"><span id="h-lane">片側2車線</span>　<span id="h-driver">DRIVER</span></div>
+      </div>
+    </div>
+    <div class="hud-progress">
+      <div class="prog-label"><span id="h-next">次：高畠</span><span id="h-remain">残り 4.0 km</span></div>
+      <div class="prog-bar"><div id="h-prog"></div><div id="h-prog-car">🚗</div></div>
+      <div class="prog-sub"><span id="h-course">全行程</span><span id="h-segtime">区間 0:00.00 / 標準 3:37.71</span></div>
+    </div>
+    <div class="hud-score">
+      <div class="score-num" id="h-score">0</div>
+      <div class="score-sub"><span id="h-combo" class="combo">×1.0</span><span id="h-mis">✓0/3</span></div>
+    </div>
+    <div class="hud-buttons">
+      <button id="b-mission" class="hbtn">✓</button>
+      <button id="b-view" class="hbtn">◉</button>
+      <button id="b-pause" class="hbtn">Ⅱ</button>
+    </div>
+  </div>
+  <div class="hud-left" id="h-left"><div class="hud-chips" id="h-chips"></div><div class="hud-alerts" id="h-alerts"></div><div class="hud-vista" id="h-vista"></div></div>
+  <div class="hud-toasts" id="h-toasts"></div>
+  <div class="hud-banner" id="h-banner"></div>
+  <button class="hud-card" id="h-card" type="button" aria-label="名所カードの詳細を見る"></button>
+  <div class="hud-seg" id="h-seg"></div>
+  <div class="hud-ghost" id="h-ghost"></div>
+  <div class="hud-tut" id="h-tut"></div>
+  <div class="hud-advice" id="h-advice"></div>
+
+  <div class="hud-bottom">
+    <div class="meter">
+      <div class="m-speed"><span id="h-speed">0</span><small>km/h</small></div>
+      <div class="m-gear" id="h-gear">N</div>
+      <div class="m-bars">
+        <div class="bar-row"><label>耐久</label><div class="bar"><div id="h-dur"></div></div><span id="h-dur-t">100</span></div>
+        <div class="bar-row"><label>燃料</label><div class="bar fuel"><div id="h-fuel"></div></div><span id="h-fuel-t">5.00 L</span></div>
+      </div>
+      <div class="m-eco"><span id="h-kmpl">-- km/L</span><div class="steer"><div id="h-steer"></div></div></div>
+    </div>
+  </div>
+
+  <div id="pedal-brake" class="pedal brake"><span>BRAKE</span></div>
+  <div id="pedal-accel" class="pedal accel"><span>ACCEL</span></div>
+  <div id="steer-left" class="steerbtn left">◀</div>
+  <div id="steer-right" class="steerbtn right">▶</div>
+</section>
+
+<!-- ================= OVERLAYS ================= -->
+<div id="ov-count" class="overlay">
+  <div class="count-box">
+    <div class="count-course" id="c-course"></div>
+    <div class="count-num" id="c-num">3</div>
+    <div class="count-calib" id="c-calib">端末を持ちやすい角度で構えてください</div>
+    <div class="count-missions" id="c-missions"></div>
+  </div>
+</div>
+
+<div id="ov-pause" class="overlay modal">
+  <div class="dialog">
+    <h2>一時停止</h2>
+    <div class="pause-info" id="p-info"></div>
+    <button class="btn big primary" id="p-resume">▶ 走行を再開</button>
+    <div class="row">
+      <button class="btn" id="p-view">視点切替</button>
+      <button class="btn" id="p-photo">📷 写真モード</button>
+      <button class="btn" id="p-settings">設定</button>
+      <button class="btn" id="p-music">♪ 楽曲紹介</button>
+      <button class="btn" id="p-title">保存してタイトルへ</button>
+    </div>
+  </div>
+</div>
+
+<div id="ov-mission" class="overlay modal">
+  <div class="dialog">
+    <h2>旅のミッション</h2>
+    <div id="m-list" class="mission-list"></div>
+    <button class="btn primary" id="m-close">閉じて走行を続ける</button>
+  </div>
+</div>
+
+<div id="ov-sight" class="overlay modal top">
+  <div class="dialog wide sight" id="sight-box"></div>
+</div>
+
+<div id="ov-police" class="overlay police">
+  <div class="police-box">
+    <div class="police-lights"><i></i><i></i></div>
+    <div class="police-title">🚓 取締り</div>
+    <div class="police-reason" id="pol-reason"></div>
+    <div class="police-pen" id="pol-pen"></div>
+    <div class="police-note">安全運転でドライブを続けましょう</div>
+  </div>
+</div>
+
+<div id="ov-service" class="overlay modal">
+  <div class="dialog service" id="svc-box"></div>
+</div>
+
+<div id="ov-event" class="overlay modal">
+  <div class="dialog" id="ev-box"></div>
+</div>
+
+<div id="ov-result" class="overlay modal">
+  <div class="dialog wide result" id="res-box"></div>
+</div>
+
+<div id="ov-card" class="overlay modal top">
+  <div class="dialog wide card" id="card-box"></div>
+</div>
+
+<div id="photo-ui" class="photo-ui">
+  <div class="photo-hint">ドラッグで視点を回転　スライダーで距離・高さ　📷で端末に保存</div>
+  <div class="photo-bar">
+    <button class="btn" id="ph-back">‹ 戻る</button>
+    <label>距離<input type="range" id="ph-dist" min="3" max="40" step="0.5" value="9"></label>
+    <label>高さ<input type="range" id="ph-pitch" min="-5" max="75" step="1" value="14"></label>
+    <label>画角<input type="range" id="ph-fov" min="25" max="80" step="1" value="50"></label>
+    <button class="btn" id="ph-hud">表示：なし</button>
+    <button class="btn primary shutter" id="ph-shot">📷</button>
+  </div>
+</div>
+
+<div id="ov-confirm" class="overlay modal top">
+  <div class="dialog" id="cf-box"></div>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="js/route-data.js"></script>
+<script src="js/web-host.js"></script>
+<script src="js/garage.js"></script>
+<script src="js/journey.js"></script>
+<script src="js/cargo.js"></script>
+<script src="js/imoni.js"></script>
+<script src="js/traffic-rules.js"></script>
+<script src="js/records.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/sights.js"></script>
+<script src="sights/photos.js"></script>
+<script src="js/bus.js"></script>
+<script src="js/crossroads.js"></script>
+<script src="js/events.js"></script>
+<script src="js/roadwork.js"></script>
+<script src="js/simulation.js"></script>
+<script src="js/signplan.js"></script>
+<script src="js/ghost.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/terrain-data.js"></script>
+<script src="js/skyline.js"></script>
+<script src="js/postfx.js"></script>
+<script src="js/bodykit.js"></script>
+<script src="js/parked.js"></script>
+<script src="js/carmodel.js"></script>
+<script src="js/npcmodels.js"></script>
+<script src="js/bus-view.js"></script>
+<script src="js/crossroads-view.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/canopy-data.js"></script>
+<script src="js/landscape.js"></script>
+<script src="js/wildlife.js"></script>
+<script src="js/city-hero.js"></script>
+<script src="js/city-karaoke.js"></script>
+<script src="js/city.js"></script>
+<script src="js/nature.js"></script>
+<script src="js/flora-data.js"></script>
+<script src="js/flora.js"></script>
+<script src="js/town-data.js"></script>
+<script src="js/townscape.js"></script>
+<script src="js/roadside.js"></script>
+<script src="js/gassan.js"></script>
+<script src="js/cargo-view.js"></script>
+<script src="js/imoni-view.js"></script>
+<script src="js/radar.js"></script>
+<script src="js/timeofday.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/audio-engine.js"></script>
+<script src="js/ambience.js"></script>
+<script src="js/events-audio.js"></script>
+<script src="js/music.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/vendor/qrcode-generator.js"></script>
+<script src="js/verify-code.js"></script>
+<script src="js/data-control.js"></script>
+<script src="js/train.js"></script>
+<script src="js/finale.js"></script>
+<script src="js/seasonal.js"></script>
+<script src="js/night.js"></script>
+<script src="js/events-view.js"></script>
+<script src="js/wind-view.js"></script>
+<script src="js/roadwork-view.js"></script>
+<script src="js/game.js"></script>
+<script src="js/trial.js"></script>
+<script src="js/replay.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":  + tok + }'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
