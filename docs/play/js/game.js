@@ -246,7 +246,7 @@
       if (differs) html += '<p class="hint season-warn">⚠ 途中の旅は「' + ts.icon + ' ' + ts.name + '」で始めた旅です。再開すると' + ts.name + 'の景色・路面のまま続きます。いま選んでいる「' + cs.icon + ' ' + cs.name + '」で走るには「新しく出発」を選んでください。</p>';
       html += '<button class="btn big primary" id="dr-resume">▶ 続きから再開<small>' + ts.icon + ts.name + '　' + esc(tc.name) + '　' + esc(RT.regionAt(d.trip.s).name) + 'から' + (loadTx ? '　' + loadTx : '') + '</small></button>';
       html += '<button class="btn big" id="dr-new">🚗 新しく出発…<small>' + cs.icon + cs.name + '　' + esc(c.name) + '　荷を選んで、はじめから</small></button>';
-      if (load) html += '<p class="carry">' + (load.img ? '<img src="' + load.img + '" alt="">' : '<i>' + load.icon + '</i>') + '<span>運んでいる荷<b>' + esc(load.name) + '</b>' + load.left + '</span><small>再開すると、この荷のまま続きます。<br>選べるのは「新しく出発」のときです。</small></p>';
+      if (load) html += '<p class="carry">' + (load.img ? '<img src="' + load.img + '" alt="">' : '<i>' + load.icon + '</i>') + '<span>運んでいる荷<b>' + esc(load.name) + '</b>' + load.left + '</span><small>再開すると、この荷のまま続きます。<br>荷は「新しく出発」で選べます。</small></p>';
     } else {
       html += '<button class="btn big primary" id="dr-new">🚗 出発する<small>' + RT.seasonById(this.settings.season).icon + RT.seasonById(this.settings.season).name + '　' + esc(c.name) + '　' + esc(c.label) + '</small></button>';
     }
