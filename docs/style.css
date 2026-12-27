@@ -42,3 +42,8 @@ a.play.video { background: #c4302b; box-shadow: 0 3px 0 #8e211d; font-size: 16px
 /* 紹介ページの先頭の絵と、すぐ遊べるボタン */
 .hero { display: block; width: 100%; height: auto; border-radius: 14px; margin: 4px 0 12px; }
 .hero-play { margin: 0 0 16px; }
+/* 英語の説明ページ（e/） */
+html[lang=en] body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", sans-serif; line-height: 1.65; }
+html[lang=en] nav.lang a[lang=ja] { font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", sans-serif; }
+table.towns small { display: block; color: var(--muted); } table.towns td:first-child, table.towns td:nth-child(2), table.towns th { white-space: nowrap; } table.towns th { width: auto; } table.towns th:last-child { width: 100%; }
+@media (max-width: 520px) { table.towns { font-size: 14px; } table.towns th, table.towns td { padding: 6px 5px; } }

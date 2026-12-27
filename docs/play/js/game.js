@@ -499,14 +499,14 @@
     if (host || !R13.web) return;
     const W = R13.web, self = this;
     document.documentElement.classList.add('web');
-    $('ver-line').innerHTML = JE('<a class="ver-about" href="../">ℹ このゲームについて（紹介ページ）</a><br>The Road to YUZA ver 1.0.0　ブラウザ版・非公式<br>広告／課金なし', '<a class="ver-about" href="../#en">ℹ About this game</a><br>The Road to YUZA ver 1.0.0 (browser)<br>Unofficial · no ads, no purchases');
+    $('ver-line').innerHTML = JE('<a class="ver-about" href="../">ℹ このゲームについて（紹介ページ）</a><br>The Road to YUZA ver 1.0.0　ブラウザ版・非公式<br>広告／課金なし', '<a class="ver-about" href="../e/">ℹ About this game</a><br>The Road to YUZA ver 1.0.0 (browser)<br>Unofficial · no ads, no purchases');
     // 縦持ちで開いたとき：いきなり「横向きに」だけ出すと初見では分かりにくいので、何のゲームかと紹介ページへの道を添える
     $('rotate-hint').innerHTML = '<div class="rh-web">' +
       JE('<div class="rh-logo"><span class="rh-shield"><small>国道</small>112</span><span class="rh-title">The Road to <em>YUZA</em></span></div>', '<div class="rh-logo"><span class="rh-shield"><small>ROUTE</small>112</span><span class="rh-title">The Road to <em>YUZA</em></span></div>') +
       JE('<p class="rh-lead">山形市から月山を越えて遊佐町の十六羅漢岩まで、国道112号・7号の11市町村をめぐる無料の3Dドライブゲームです。</p>', '<p class="rh-lead">A free 3D driving game from Yamagata City over Mt. Gassan to the Juroku Rakan Rocks in Yuza, through 11 towns along Japan’s National Routes 112 and 7.</p>') +
       JE('<div class="rh-turn"><div class="rh-icon">📱↻</div><b>端末を横向きにすると始まります</b>', '<div class="rh-turn"><div class="rh-icon">📱↻</div><b>Turn your device sideways to start</b>') +
       JE('<small>スマホを横に持ち、傾けてハンドル操作します。iPhone で向きが変わらないときは、コントロールセンターで「画面縦向きのロック」を解除してください。</small></div>', '<small>Hold your phone sideways and tilt it to steer. If the screen doesn’t rotate on your iPhone, turn off Portrait Orientation Lock in Control Center.</small></div>') +
-      JE('<div class="rh-links"><a class="rh-btn" href="../">ℹ ゲームの紹介・遊び方を見る</a>', '<div class="rh-links"><a class="rh-btn" href="../#en">ℹ About the game and how to play</a>') +
+      JE('<div class="rh-links"><a class="rh-btn" href="../">ℹ ゲームの紹介・遊び方を見る</a>', '<div class="rh-links"><a class="rh-btn" href="../e/">ℹ About the game and how to play</a>') +
       '</div>' +
       JE('<p class="rh-note">無料・広告／課金なし　非公式・個人制作</p></div>', '<p class="rh-note">Free · no ads, no purchases · unofficial, made by one person</p></div>');
     // ブラウザ版は紹介ページと同じアクセス解析（Cloudflare Web Analytics）を読み込むので、「通信しない」の表記を直す
@@ -1554,7 +1554,7 @@
   };
   Game._cardText = function (D) {
     return JE('The Road to YUZA「', 'I finished The Road to YUZA: ') + D.courseName + JE('（', ', ') + D.courseLabel + JE('）」を完走！ ', '! ') + Math.floor(D.score).toLocaleString('ja-JP') + JE('点　タイム ', ' pts, time ') + RU.formatTime(D.time) +
-      JE(' #TheRoadToYUZA #国道112号 #月山道路 #山形県 ', ' #TheRoadToYUZA #Yamagata #Japan #RoadTrip ') + ((R13.QR_SITE && R13.QR_SITE.url) || R13.music.SITE) + JE('', '#en');
+      JE(' #TheRoadToYUZA #国道112号 #月山道路 #山形県 ', ' #TheRoadToYUZA #Yamagata #Japan #RoadTrip ') + ((R13.QR_SITE && R13.QR_SITE.url) || R13.music.SITE);
   };
   Game.openCard = function () {
     const D = this._cardData, self = this;

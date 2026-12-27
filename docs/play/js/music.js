@@ -27,7 +27,7 @@
   };
   // このアプリのプライバシーポリシー（GitHub Pages）
   const SITE = 'https://ymgtevelog.github.io/road_yuza/';
-  const PRIVACY = SITE + 'privacy.html';
+  const PRIVACY = SITE + JE('privacy.html', 'privacy.html#en');
   // 開いてよいリンク（YouTube と、このアプリの GitHub Pages・リポジトリのみ）
   function allowed(url) { return /^https:\/\/(www\.|m\.)?youtube\.com\/[^\s"'<>]*$/.test(url) || /^https:\/\/youtu\.be\/[^\s"'<>]*$/.test(url) ||
     /^https:\/\/(ymgtevelog\.github\.io|github\.com\/ymgtevelog)\/(road_yuza|yamagata_r13)(\/[^\s"'<>]*)?$/.test(url); }

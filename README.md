@@ -4,12 +4,13 @@
 芋煮・さくらんぼ・月山の雪・米俵から荷を選んで、遊佐まで運びます。見せ場だけを走る「5分のおためし便」もあります。
 無料・広告なし・アプリ内購入なし。iPhone・Android のブラウザで遊べます。画面の文字は日本語と英語です。
 
-**In English:** a free 3D driving game from Yamagata City over Mt. Gassan to the Juroku Rakan Rocks in Yuza, on the Sea of Japan coast of northern Japan. No ads, no purchases. Menus and guides are in English; road signs, shops and vehicles stay in Japanese. Play: https://ymgtevelog.github.io/road_yuza/play/?lang=en · About: https://ymgtevelog.github.io/road_yuza/#en
+**In English:** a free 3D driving game from Yamagata City over Mt. Gassan to the Juroku Rakan Rocks in Yuza, on the Sea of Japan coast of northern Japan. No ads, no purchases. Menus and guides are in English; road signs, shops and vehicles stay in Japanese. Play: https://ymgtevelog.github.io/road_yuza/play/?lang=en · About: https://ymgtevelog.github.io/road_yuza/e/
 
 > 公開に向けて作りこみ中です。内容は変わることがあります。
 
 - ブラウザで遊ぶ：https://ymgtevelog.github.io/road_yuza/play/
 - ゲームの紹介：https://ymgtevelog.github.io/road_yuza/
+- 英語の説明ページ（English）：https://ymgtevelog.github.io/road_yuza/e/
 - プライバシーポリシー：https://ymgtevelog.github.io/road_yuza/privacy.html
 - Android の APK：準備中
 - BGM：[山形たびめぐり音楽帳](https://www.youtube.com/playlist?list=PLCg-62_Qkruc)（制作・発信：[山形イベログ](https://www.youtube.com/@ymgt_evelog)）
@@ -24,6 +25,7 @@
 | パス | 内容 |
 |---|---|
 | `docs/` | GitHub Pages で公開するページ（ゲームの紹介・プライバシーポリシー） |
+| `docs/e/` | 英語の説明ページ |
 | `docs/play/` | ブラウザ版のゲーム本体（Android アプリ版と同じ内容を、ブラウザで動くようにしたもの） |
 | `docs/v/` | 結果カードの「記録の確認用」QR コードの内容を確かめるページ |
 | `docs/download/` | 紹介ページから配布する Android 版の APK（最新版のみ置く。まだありません） |
