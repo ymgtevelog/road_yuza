@@ -4,6 +4,7 @@
    記録と結果はゴールした瞬間に保存し、エンディングはそのあとに見せる（途中で閉じても記録は残る）。 */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13, THREE = G.THREE, RT = R13 && R13.route;
   if (!R13 || !R13.Renderer || !R13.renderer || !THREE) return;
   const P = R13.Renderer.prototype, SC = R13.renderer.SCENERY;
@@ -106,7 +107,7 @@
   function dom() {
     let el = document.getElementById('finale'); if (el) return el;
     const st = document.createElement('style'); st.textContent = '#finale{position:fixed;inset:0;z-index:60;display:none;color:#fff;font-family:inherit;overflow:hidden;touch-action:manipulation}#finale.on{display:block}#finale .b{position:absolute;left:0;right:0;height:9.5%;background:#05070d}#finale .b.t{top:0}#finale .b.m{bottom:0}#finale .fd{position:absolute;inset:0;background:#05070d;opacity:0}#finale .tx{position:absolute;left:0;right:0;bottom:15%;text-align:center;opacity:0;text-shadow:0 2px 14px rgba(0,0,0,.75)}#finale .tx b{display:block;font-size:min(8.6vh,5.2vw);letter-spacing:.06em;font-weight:900;line-height:1.25}#finale .tx span{display:block;font-size:min(4.4vh,2.6vw);margin-top:.35em;opacity:.95;font-weight:700}#finale .sk{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:1.4%;font-size:min(3.6vh,13px);opacity:.75}body.finale-on #hud,body.finale-on #ov-result{visibility:hidden!important}';
-    document.head.appendChild(st); el = document.createElement('div'); el.id = 'finale'; el.innerHTML = '<div class="fd"></div><div class="b t"></div><div class="b m"></div><div class="tx"><b></b><span></span></div><div class="sk">画面をタップすると、とばします</div>'; document.body.appendChild(el); return el;
+    document.head.appendChild(st); el = document.createElement('div'); el.id = 'finale'; el.innerHTML = JE('<div class="fd"></div><div class="b t"></div><div class="b m"></div><div class="tx"><b></b><span></span></div><div class="sk">画面をタップすると、とばします</div>', '<div class="fd"></div><div class="b t"></div><div class="b m"></div><div class="tx"><b></b><span></span></div><div class="sk">Tap the screen to skip</div>'); document.body.appendChild(el); return el;
   }
   // カメラ：[位置（s, 横, 高さ）, 見る所（s, 横, 高さ）, 画角]
   function camAt(t, st) {
@@ -119,7 +120,7 @@
     LEN: LEN, camAt: camAt,
     begin: function (game, done) {
       const r = game.renderer, st = game.sim.st, el = dom(), self = this, fake = Object.create(game.sim); fake.st = Object.create(st); fake.npcs = []; fake.weather = null; fake.st.s = st.s; fake.st.x = st.x; fake.st.speed = Math.min(12, Math.max(6, st.speed || 0));
-      const v0 = fake.st.speed, q = this.on = { t: 0, a: v0 * v0 / 2 / Math.max(6, RT.TOTAL + 13.5 - fake.st.s), game: game, fake: fake, done: done, v: fake.st.speed, el: el, shot: false, boom: 0, prev: r.sceneryId, soup: st.pot ? st.pot.soup : null, left: st.pot && R13.cargo ? R13.cargo.of(st.pot).left : '残った汁' };
+      const v0 = fake.st.speed, q = this.on = { t: 0, a: v0 * v0 / 2 / Math.max(6, RT.TOTAL + 13.5 - fake.st.s), game: game, fake: fake, done: done, v: fake.st.speed, el: el, shot: false, boom: 0, prev: r.sceneryId, soup: st.pot ? st.pot.soup : null, left: st.pot && R13.cargo ? R13.cargo.of(st.pot).left : JE('残った汁', 'Broth left') };
       document.body.classList.add('finale-on'); el.classList.add('on'); el.querySelector('.fd').style.opacity = 1;
       r.setScenery(game.settings.scenery === 'night' ? 'night' : 'dusk'); r.clearChunks(); r.warm(RT.TOTAL - 1); if (!r._fw) { r._fw = fireworks(); } r.scene.add(r._fw); r._fw.material.uniforms.uT.value = 0; q.hemi = r.hemi.intensity; r.camInit = false;
       q.tap = function (e) { if (q.t > 0.8) { if (e && e.preventDefault) e.preventDefault(); self.end(); } }; el.addEventListener('pointerdown', q.tap);
@@ -131,7 +132,7 @@
       const fw = r._fw, U = fw.material.uniforms; U.uT.value = t; U.uP.value = r.r.getPixelRatio() * r.r.domElement.clientHeight / 560;
       let fl = 0; SHOW.forEach(function (s, i) { const d = t - s[0]; if (d > 0 && d < 1.2) fl += Math.exp(-d * 4) * 0.55; if (d >= 0 && i >= q.boom) { q.boom = i + 1; if (g.audio) g.audio.sfx('firework', s[4] / 40); } }); r.hemi.intensity = q.hemi * (1 + fl * 0.8);
       const fd = q.el.querySelector('.fd'), tx = q.el.querySelector('.tx'), B = tx.querySelector('b'), S = tx.querySelector('span'); fd.style.opacity = t < 0.6 ? 1 - ease(t / 0.6) : (t > 3.45 && t < 3.95 ? 1 - Math.abs(t - 3.7) / 0.25 : 0);
-      const cap = t < 3.7 ? [0.7, 3.4, 'ゴール！', '遊佐町　十六羅漢岩'] : (t < 8.2 ? [4.5, 8.0, 'The Road to YUZA', '月山を越えて、日本海へ。'] : [8.5, LEN - 0.3, q.game.sim.course.full ? '山形市 → 遊佐町　34 km 完走' : q.game.sim.course.name + '　完走', q.soup != null ? q.left + ' ' + Math.round(q.soup) + '％　おつかれさまでした！' : 'おつかれさまでした！']);
+      const cap = t < 3.7 ? [0.7, 3.4, JE('ゴール！', 'Goal!'), JE('遊佐町　十六羅漢岩', 'Juroku Rakan Rocks, Yuza Town')] : (t < 8.2 ? [4.5, 8.0, 'The Road to YUZA', JE('月山を越えて、日本海へ。', 'Over Mt. Gassan, to the Sea of Japan.')] : [8.5, LEN - 0.3, q.game.sim.course.full ? JE('山形市 → 遊佐町　34 km 完走', 'Yamagata City → Yuza Town · 34 km complete') : q.game.sim.course.name + JE('　完走', ': complete'), q.soup != null ? q.left + ' ' + Math.round(q.soup) + JE('％　おつかれさまでした！', '% · Great driving!') : JE('おつかれさまでした！', 'Great driving!')]);
       if (B.textContent !== cap[2]) { B.textContent = cap[2]; S.textContent = cap[3]; } tx.style.opacity = clamp((t - cap[0]) / 0.5, 0, 1) * clamp((cap[1] - t) / 0.4, 0, 1);
       if (t > 10.75 && !q.shot) { q.shot = true; if (g._cardData) try { g._cardData.shot = r.capture(q.fake, { brake: true, shakeOn: false, cine: camAt(t, st) }); g._cardUri = null; g._cardJpeg = null; } catch (e) { /* 写真はゴールの瞬間のまま */ } }
       if (t >= LEN) { this.end(); return null; }

@@ -3,6 +3,7 @@
    計算は imoni.js。鍋の形は city-hero.js と共用。 */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13, THREE = G.THREE, IM = R13 && R13.imoni;
   if (!R13 || !R13.Renderer || !THREE || !IM || !R13.hero) return;
   const RT = R13.route, P = R13.Renderer.prototype, $ = function (id) { return document.getElementById(id); };
@@ -124,7 +125,7 @@
   let hud = null;
   function buildHud() {
     const bars = document.querySelector('.m-bars'), sub = document.querySelector('.prog-sub'); if (!bars || !sub) return null;
-    const row = document.createElement('div'); row.className = 'bar-row pot'; row.id = 'h-pot-row'; row.innerHTML = '<label id="h-pot-n">芋煮</label><div class="bar soup"><div id="h-pot"></div></div><span id="h-pot-t">100 %</span>'; bars.appendChild(row);
+    const row = document.createElement('div'); row.className = 'bar-row pot'; row.id = 'h-pot-row'; row.innerHTML = JE('<label id="h-pot-n">芋煮</label><div class="bar soup"><div id="h-pot"></div></div><span id="h-pot-t">100 %</span>', '<label id="h-pot-n">Imoni</label><div class="bar soup"><div id="h-pot"></div></div><span id="h-pot-t">100 %</span>'); bars.appendChild(row);
     const sl = document.createElement('span'); sl.className = 'pot-slots'; sl.id = 'h-slots'; sub.insertBefore(sl, sub.lastElementChild);
     const ch = document.createElement('div'); ch.className = 'hud-chapter'; ch.id = 'h-chapter'; $('hud').appendChild(ch);
     return { row: row, bar: $('h-pot'), tx: $('h-pot-t'), slots: sl, key: '', ch: ch };
@@ -141,28 +142,28 @@
   // 章のはじまり
   function chapterStart(game, c) {
     if (!hud && !(hud = buildHud())) return;
-    game._stageAdd('chapter', hud.ch, '<span class="ck">第 ' + c.n + ' 章</span><span class="cn">' + c.name + '</span><span class="cs">' + c.sub + '</span><span class="ct">💡 ' + c.tip + '</span>', 4.0, 0.9);
+    game._stageAdd('chapter', hud.ch, JE('<span class="ck">第 ', '<span class="ck">Chapter ') + c.n + JE(' 章</span><span class="cn">', '</span><span class="cn">') + c.name + '</span><span class="cs">' + c.sub + '</span><span class="ct">💡 ' + c.tip + '</span>', 4.0, 0.9);
   }
   function starStr(b) { return b.map(function (x) { return x ? '<i class="st on">★</i>' : '<i class="st">★</i>'; }).join(''); }
   function chapterCard(e) {
     const ck = IM.CHECKS(e.pot, e.ch.id, e.season);
-    return '<div class="segcard chap"><h4>第 ' + e.ch.n + ' 章　' + e.ch.name + '</h4><div class="stars">' + starStr(e.stars) + '</div>' + e.stars.map(function (x, i) { return '<div class="line ' + (x ? '' : 'off') + '"><span>' + (x ? '✓' : '－') + ' ' + ck[i] + '</span></div>'; }).join('') + '<div class="line tot"><span>章ボーナス</span><span>+' + e.pts + '</span></div></div>';
+    return JE('<div class="segcard chap"><h4>第 ', '<div class="segcard chap"><h4>Ch. ') + e.ch.n + JE(' 章　', ' · ') + e.ch.name + '</h4><div class="stars">' + starStr(e.stars) + '</div>' + e.stars.map(function (x, i) { return '<div class="line ' + (x ? '' : 'off') + '"><span>' + (x ? '✓' : JE('－', '–')) + ' ' + ck[i] + '</span></div>'; }).join('') + JE('<div class="line tot"><span>章ボーナス</span><span>+', '<div class="line tot"><span>Chapter bonus</span><span>+') + e.pts + '</span></div></div>';
   }
   function chapterEnd(game, e) {
     const el = $('h-seg'), now = Date.now(), join = el.classList.contains('on') && now - (game._segAt || 0) < 1500;
     if (join) el.innerHTML += chapterCard(e); else el.innerHTML = chapterCard(e);
     el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); clearTimeout(game._segTO); game._segTO = setTimeout(function () { el.classList.remove('on'); }, join ? 8000 : 6000);
   }
-  const WHY = { brake: '急ブレーキ', accel: '急発進', side: '横揺れ', crash: '衝撃', corner: 'カーブが速い', speed: '70 km/h をこえる振動', rough: '道の端のでこぼこ', shift: '横揺れ' };
+  const WHY = { brake: JE('急ブレーキ', 'hard braking'), accel: JE('急発進', 'fast start'), side: JE('横揺れ', 'sideways sway'), crash: JE('衝撃', 'impact'), corner: JE('カーブが速い', 'bend taken too fast'), speed: JE('70 km/h をこえる振動', 'vibration above 70 km/h'), rough: JE('道の端のでこぼこ', 'bumps at the road’s edge'), shift: JE('横揺れ', 'sideways sway') };
   function onEvent(game, e) {
     const A = game.audio, IMG = function (k) { return IM.KINDS[k].name; }, DF = CG.of(game.sim && game.sim.st.pot);
     switch (e.type) {
-      case 'potPick': { game._toast('+' + e.pts + '　' + IMG(e.k) + 'をゲット（' + e.have + '/5）' + (e.soup > 0.4 ? '　' + DF.gain + ' +' + Math.round(e.soup) + '%' : ''), 'plus'); A.sfx('ingredient'); game.vibrate(25); return true; }
-      case 'potSet': game._toast(DF.icon + ' ' + (DF.id === 'imoni' ? e.name : '') + DF.setWord + (e.soup > 0.4 ? ' ' + DF.gain + ' +' + Math.round(e.soup) + '%' : '') + '　+' + e.pts, 'plus big', 2600); A.sfx('mission'); game.vibrate(80); return true;
-      case 'potSpill': if (e.amount >= 1.2) { game._toast(DF.lost + ' −' + Math.round(e.amount) + '%　' + (WHY[e.why] || ''), 'minus'); A.sfx(DF.id === 'imoni' ? 'splash' : 'thud'); game.vibrate(50); } return true;
-      case 'potStyle': game._toast('🍲 トンネルを抜けて ' + e.name + 'に！　' + e.sub, 'plus big', 3600); A.sfx('vista'); return true;
+      case 'potPick': { game._toast('+' + e.pts + JE('　', ' ') + IMG(e.k) + JE('をゲット（', ' collected (') + e.have + JE('/5）', '/5)') + (e.soup > 0.4 ? JE('　', ' · ') + DF.gain + ' +' + Math.round(e.soup) + '%' : ''), 'plus'); A.sfx('ingredient'); game.vibrate(25); return true; }
+      case 'potSet': game._toast(DF.icon + ' ' + (DF.id === 'imoni' ? e.name : '') + DF.setWord + (e.soup > 0.4 ? ' ' + DF.gain + ' +' + Math.round(e.soup) + '%' : '') + JE('　+', ' · +') + e.pts, 'plus big', 2600); A.sfx('mission'); game.vibrate(80); return true;
+      case 'potSpill': if (e.amount >= 1.2) { game._toast(DF.lost + ' −' + Math.round(e.amount) + JE('%　', '% · ') + (WHY[e.why] || ''), 'minus'); A.sfx(DF.id === 'imoni' ? 'splash' : 'thud'); game.vibrate(50); } return true;
+      case 'potStyle': game._toast(JE('🍲 トンネルを抜けて ', '🍲 Out of the tunnel, now it’s ') + e.name + JE('に！　', ': ') + e.sub, 'plus big', 3600); A.sfx('vista'); return true;
       case 'chapterStart': chapterStart(game, e.ch); return true;
-      case 'chapterEnd': chapterEnd(game, e); A.sfx(e.n === 3 ? 'mission' : 'segment'); if (e.fresh) game._toast('★ 新しい★ ' + e.fresh + ' こ', 'plus'); return true;
+      case 'chapterEnd': chapterEnd(game, e); A.sfx(e.n === 3 ? 'mission' : 'segment'); if (e.fresh) game._toast(JE('★ 新しい★ ', '★ New stars: ') + e.fresh + JE(' こ', ''), 'plus'); return true;
     }
     return false;
   }
@@ -172,8 +173,8 @@
   function starsOf(bits) { return [1, 2, 4].map(function (b) { return !!((bits || 0) & b); }); }
   function resultHtml(st, course) {
     const p = st.pot, r = p && p.result, list = IM.chaptersOf(course), DF = CG.of(p); let h = '';
-    if (r) h += '<div class="imoni-res"><canvas id="im-res-cv" width="360" height="230"></canvas><div class="im-tx"><div class="im-t">' + DF.icon + ' 十六羅漢岩の' + DF.goal + '</div><div class="im-n"><b>' + r.servings + '</b> ' + DF.unit + ' ' + DF.done + '</div><p>' + esc(r.rank) + '</p><div class="im-s"><span>' + DF.left + ' ' + r.soup + '%</span><span>' + DF.item + ' ' + r.n + ' / ' + r.total + '</span><span>5つそろえた ' + r.sets + ' 回</span><b>+' + r.pts.toLocaleString('ja-JP') + ' 点</b></div></div></div>'.replace('十六羅漢岩の', course.end >= RT.TOTAL ? '十六羅漢岩の' : 'ゴールの');
-    if (list.length) h += '<div class="chap-row">' + list.map(function (c) { const b = st.stars && st.stars[c.id]; return '<div class="chap-chip"><small>第 ' + c.n + ' 章</small><b>' + c.name + '</b><span>' + starStr(starsOf(b)) + '</span></div>'; }).join('') + '</div>';
+    if (r) h += '<div class="imoni-res"><canvas id="im-res-cv" width="360" height="230"></canvas><div class="im-tx"><div class="im-t">' + DF.icon + ' ' + (course.end >= RT.TOTAL ? JE('十六羅漢岩の' + DF.goal, DF.goal + ' at Juroku Rakan') : JE('ゴールの' + DF.goal, DF.goal + ' at the goal')) + '</div><div class="im-n"><b>' + r.servings + '</b> ' + (R13.en && r.servings === 1 ? { bowls: 'bowl', packs: 'pack', people: 'person', 'rice balls': 'rice ball' }[DF.unit] || DF.unit : DF.unit) + ' ' + DF.done + '</div><p>' + esc(r.rank) + '</p><div class="im-s"><span>' + DF.left + ' ' + r.soup + '%</span><span>' + DF.item + ' ' + r.n + ' / ' + r.total + '</span><span>' + JE('5つそろえた ' + r.sets + ' 回', 'Sets of five: ' + r.sets) + '</span><b>+' + r.pts.toLocaleString('ja-JP') + JE(' 点', ' pts') + '</b></div></div></div>';
+    if (list.length) h += '<div class="chap-row">' + list.map(function (c) { const b = st.stars && st.stars[c.id]; return JE('<div class="chap-chip"><small>第 ', '<div class="chap-chip"><small>Chapter ') + c.n + JE(' 章</small><b>', '</small><b>') + c.name + '</b><span>' + starStr(starsOf(b)) + '</span></div>'; }).join('') + '</div>';
     return h;
   }
   function drawResult(st) {
@@ -187,16 +188,16 @@
   }
   function driverHtml(name, course) {
     const dr = R13.records.getDriver(name), st = dr && dr.stars || {}, list = IM.CHAPTERS, n = R13.records.starCount(name);
-    return '<div class="chap-map"><div class="cm-h">章の★ <b>' + n + '</b> / ' + list.length * 3 + '<small>　走破・無事故無違反・荷を守る</small></div>' + list.map(function (c) { const inC = IM.chaptersOf(course).indexOf(c) >= 0; return '<div class="chap-chip' + (inC ? '' : ' dim') + '"><small>第 ' + c.n + ' 章</small><b>' + c.name + '</b><span>' + starStr(starsOf(st[c.id])) + '</span></div>'; }).join('') + '</div>';
+    return JE('<div class="chap-map"><div class="cm-h">章の★ <b>', '<div class="chap-map"><div class="cm-h">Chapter ★ <b>') + n + '</b> / ' + list.length * 3 + JE('<small>　走破・無事故無違反・荷を守る</small></div>', '<small> reach the end · no accidents or violations · protect the load</small></div>') + list.map(function (c) { const inC = IM.chaptersOf(course).indexOf(c) >= 0; return '<div class="chap-chip' + (inC ? '' : ' dim') + JE('"><small>第 ', '"><small>Chapter ') + c.n + JE(' 章</small><b>', '</small><b>') + c.name + '</b><span>' + starStr(starsOf(st[c.id])) + '</span></div>'; }).join('') + '</div>';
   }
-  function introChip(sim) { const p = sim.st.pot, DF = CG.of(p); return p ? '<div class="mchip pot"><b>' + DF.icon + ' ' + DF.title + '</b>' + DF.intro(sim.course.full ? '遊佐の芋煮会' : 'ゴール') + '</div>' : ''; }
+  function introChip(sim) { const p = sim.st.pot, DF = CG.of(p); return p ? '<div class="mchip pot"><b>' + DF.icon + ' ' + DF.title + '</b>' + DF.intro(sim.course.full ? JE('遊佐の芋煮会', 'the imoni party in Yuza') : JE('ゴール', 'the goal')) + '</div>' : ''; }
   // 旅で運んでいる荷と残り（途中の旅・一時停止の画面）
-  function carrying(pot) { if (!pot) return { icon: '🚗', name: '荷なし', left: '', img: '' }; const D = CG.of(pot); return { icon: D.icon, name: D.name, left: 'のこり ' + Math.round(pot.soup) + '%', img: CV.emblemUrl(D.id) }; }
+  function carrying(pot) { if (!pot) return { icon: '🚗', name: JE('荷なし', 'No load'), left: '', img: '' }; const D = CG.of(pot); return { icon: D.icon, name: D.name, left: JE('のこり ' + Math.round(pot.soup) + '%', Math.round(pot.soup) + '% left'), img: CV.emblemUrl(D.id) }; }
   // 荷を選ぶ（新しく出発するとき）：4つの荷と「荷なし」。now は選んでいる荷（null は荷なし）
   function pickerHtml(name, now) {
     const dl = (R13.records.getDriver(name) || {}).deliver || {}, tile = function (id, img, nm, tag, best) { return '<button class="cargo' + ((now || 'none') === id ? ' on' : '') + '" data-cargo="' + id + '">' + img + '<b>' + nm + '</b><small>' + tag + '</small>' + (best ? '<i>' + best + '</i>' : '') + '</button>'; };
     const cur = now ? CG.def(now) : null;
-    return '<div class="cargo-box"><div class="cm-h">運ぶ荷を選ぶ</div><div class="cargo-row">' + CG.LIST.map(function (id) { const d = CG.def(id), q = dl[id]; return tile(id, '<img src="' + CV.emblemUrl(id) + '" alt="">', d.name, d.tag, q ? '最高 ' + q.best + '%' : ''); }).join('') + tile('none', '<span class="nocargo">🚗</span>', '荷なし', '気ままに', '') + '</div><div class="cargo-tip">' + (cur ? cur.icon + ' ' + cur.tip : '🚗 荷を積まずに走ります。') + '</div></div>';
+    return JE('<div class="cargo-box"><div class="cm-h">運ぶ荷を選ぶ</div><div class="cargo-row">', '<div class="cargo-box"><div class="cm-h">Choose a load</div><div class="cargo-row">') + CG.LIST.map(function (id) { const d = CG.def(id), q = dl[id]; return tile(id, '<img src="' + CV.emblemUrl(id) + '" alt="">', d.name, d.tag, q ? JE('最高 ', 'Best ') + q.best + '%' : ''); }).join('') + tile('none', '<span class="nocargo">🚗</span>', JE('荷なし', 'No load'), JE('気ままに', 'Just drive'), '') + '</div><div class="cargo-tip">' + (cur ? cur.icon + ' ' + cur.tip : JE('🚗 荷を積まずに走ります。', '🚗 Drive without a load.')) + '</div></div>';
   }
 
   // 追い越しガイドの図に具材の位置を出す

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>記録の確認 — The Road to YUZA</title>
+<title data-en='Verify a record — The Road to YUZA'>記録の確認 — The Road to YUZA</title>
 <meta name="description" content="The Road to YUZA の結果カードにある「記録の確認用」QRコードの内容が正しいかを確かめるページです。">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../style.css">
@@ -22,62 +22,63 @@
 <body>
 <main>
   <header class="site">
-    <div class="shield" aria-hidden="true"><small>国道</small><b>112</b></div>
-    <h1>記録の確認<small>The Road to YUZA の結果カード</small></h1>
+    <div class="shield" aria-hidden="true" data-en='<small>ROUTE</small><b>112</b>'><small>国道</small><b>112</b></div>
+    <h1 data-en='Verify a record<small>Result cards of The Road to YUZA</small>'>記録の確認<small>The Road to YUZA の結果カード</small></h1>
   </header>
 
-  <div id="verdict" class="verdict none">結果カードの「✔ 記録の確認用」QR コードを読み取ると、ここに確認結果が出ます。</div>
+  <div id="verdict" class="verdict none"></div>
   <table id="detail" hidden>
-    <tr><th>得点</th><td><span class="score" id="d-score"></span> 点</td></tr>
-    <tr><th>完走タイム</th><td id="d-time"></td></tr>
-    <tr><th>完走した日</th><td id="d-date"></td></tr>
-    <tr><th>ドライバー</th><td id="d-name"></td></tr>
-    <tr><th>ソフト</th><td id="d-game"></td></tr>
-    <tr><th>バージョン</th><td id="d-ver"></td></tr>
-    <tr><th>コース</th><td id="d-course">全行程</td></tr>
-    <tr><th>確認コード</th><td><code class="cd" id="d-code"></code></td></tr>
+    <tr data-en='<th>Score</th><td><span class="score" id="d-score"></span> pts</td>'><th>得点</th><td><span class="score" id="d-score"></span> 点</td></tr>
+    <tr><th data-en='Total time'>完走タイム</th><td id="d-time"></td></tr>
+    <tr><th data-en='Date'>完走した日</th><td id="d-date"></td></tr>
+    <tr><th data-en='Driver'>ドライバー</th><td id="d-name"></td></tr>
+    <tr><th data-en='Game'>ソフト</th><td id="d-game"></td></tr>
+    <tr><th data-en='Version'>バージョン</th><td id="d-ver"></td></tr>
+    <tr><th data-en='Course'>コース</th><td id="d-course">全行程</td></tr>
+    <tr><th data-en='Code'>確認コード</th><td><code class="cd" id="d-code"></code></td></tr>
   </table>
 
-  <h2>コードを入力して確認</h2>
-  <p class="note">QR コードを読み取れないときは、コード（S で始まる 74 文字）を入力してください。</p>
+  <h2 data-en='Enter a code'>コードを入力して確認</h2>
+  <p class="note" data-en='If you can’t scan the QR code, enter the code (74 characters, starting with S).'>QR コードを読み取れないときは、コード（S で始まる 74 文字）を入力してください。</p>
   <textarea id="in" rows="2" placeholder="S0098765xD20261125xT02393801xN00000000ABCDEFGHxVYD30106x…" spellcheck="false" autocomplete="off"></textarea>
-  <button id="go">確認する</button>
+  <button id="go" data-en='Verify'>確認する</button>
 
-  <h2>この確認でわかること</h2>
+  <h2 data-en='What this check tells you'>この確認でわかること</h2>
   <ul>
-    <li>結果カードの得点・タイム・日付・ドライバー名と、ソフトの種類・バージョンは、ゲームが完走時に作る確認用の値（18 文字）と組み合わせて記録しています。どれか 1 文字でも書き換えると「一致しません」と表示されます。</li>
-    <li>画像の数字を加工した結果カードは、カードの表示と、ここに出る内容が食い違うことで見分けられます。<b>カードの表示と、上の得点・タイム・名前が同じか</b>も見比べてください。</li>
-    <li>このゲームは通信をせずに動くため、確認はゲームの中の計算と同じ方法で行っています。プログラムを解析すれば偽のコードを作れるため、完全な証明ではありません。高得点の紹介では、運営が必要に応じて追加の確認をお願いすることがあります。</li>
-    <li>このページは入力されたコードをどこにも送信しません（確認はお使いの端末の中だけで行います）。</li>
+    <li data-en='When you finish, the game stores the score, time, date, driver name, game and version together with a check value (18 characters). Change a single character and this page reports a mismatch.'>結果カードの得点・タイム・日付・ドライバー名と、ソフトの種類・バージョンは、ゲームが完走時に作る確認用の値（18 文字）と組み合わせて記録しています。どれか 1 文字でも書き換えると「一致しません」と表示されます。</li>
+    <li data-en='If someone edits the numbers in the picture, the card no longer matches what you see here. <b>Compare the score, time and name on the card with those above.</b>'>画像の数字を加工した結果カードは、カードの表示と、ここに出る内容が食い違うことで見分けられます。<b>カードの表示と、上の得点・タイム・名前が同じか</b>も見比べてください。</li>
+    <li data-en='The game works offline, so this page repeats the calculation made in the game. Someone who analyzes the program could forge a code, so this is not absolute proof. We may ask for more checks before featuring a high score.'>このゲームは通信をせずに動くため、確認はゲームの中の計算と同じ方法で行っています。プログラムを解析すれば偽のコードを作れるため、完全な証明ではありません。高得点の紹介では、運営が必要に応じて追加の確認をお願いすることがあります。</li>
+    <li data-en='This page doesn’t send the code anywhere (the check runs on your device only).'>このページは入力されたコードをどこにも送信しません（確認はお使いの端末の中だけで行います）。</li>
   </ul>
 
-  <p style="margin-top:24px"><a class="play" href="../play/">▶ The Road to YUZA をブラウザで遊ぶ</a></p>
-  <footer><a href="../">The Road to YUZA の紹介ページ</a>　／　<a href="../privacy.html">プライバシーポリシー</a></footer>
+  <p style="margin-top:24px"><a class="play" href="../play/" data-en='▶ Play The Road to YUZA in your browser'>▶ The Road to YUZA をブラウザで遊ぶ</a></p>
+  <footer data-en='<a href="../#en">About The Road to YUZA</a> · <a href="../privacy.html#en">Privacy policy</a>'><a href="../">The Road to YUZA の紹介ページ</a>　／　<a href="../privacy.html">プライバシーポリシー</a></footer>
 </main>
+<script src="i18n.js"></script>
 <script src="verify-code.js"></script>
 <script>
 (function () {
   'use strict';
-  var V = window.R13 && R13.verify;
+  var V = window.R13 && R13.verify, JE = R13.JE, en = R13.en;      // JE('日本語', 'English')
   function $(id) { return document.getElementById(id); }
   function show(code) {
     var vd = $('verdict'), dt = $('detail');
-    if (!code) { vd.className = 'verdict none'; vd.textContent = '結果カードの「✔ 記録の確認用」QR コードを読み取ると、ここに確認結果が出ます。'; dt.hidden = true; return; }
+    if (!code) { vd.className = 'verdict none'; vd.textContent = JE('結果カードの「✔ 記録の確認用」QR コードを読み取ると、ここに確認結果が出ます。', 'Scan the “✔ Verify record” QR code on a result card and the result appears here.'); dt.hidden = true; return; }
     var r = V.parse(code);
     if (!r.format) {
-      vd.className = 'verdict ng'; vd.innerHTML = '確認コードの形が正しくありません。<small>読み取りや入力の途中で欠けていないか確かめてください。</small>'; dt.hidden = true; return;
+      vd.className = 'verdict ng'; vd.innerHTML = JE('確認コードの形が正しくありません。<small>読み取りや入力の途中で欠けていないか確かめてください。</small>', 'This code is not in the right format.<small>Please check that no part of it is missing.</small>'); dt.hidden = true; return;
     }
     $('d-score').textContent = r.score.toLocaleString('ja-JP');
     $('d-time').textContent = r.timeText;
-    $('d-date').textContent = r.year + '年' + r.month + '月' + r.day + '日';
-    $('d-name').textContent = r.name || '（なし）';
-    $('d-game').textContent = (r.gameName || '不明なソフト') + '（' + r.game + '）';
+    $('d-date').textContent = en ? r.year + '-' + ('0' + r.month).slice(-2) + '-' + ('0' + r.day).slice(-2) : r.year + '年' + r.month + '月' + r.day + '日';
+    $('d-name').textContent = r.name || JE('（なし）', '(none)');
+    $('d-game').textContent = (r.gameName || JE('不明なソフト', 'Unknown game')) + JE('（', ' (') + r.game + JE('）', ')');
     $('d-ver').textContent = 'ver ' + r.versionText;
-    $('d-course').textContent = r.game === 'YD3' ? '全行程（米沢 → 金山 53 km）' : '全行程';
+    $('d-course').textContent = r.game === 'YD3' ? JE('全行程（米沢 → 金山 53 km）', 'Full route (Yonezawa → Kaneyama, 53 km)') : JE('全行程', 'Full Route');
     $('d-code').textContent = r.code;
     dt.hidden = false;
-    if (r.ok) { vd.className = 'verdict ok'; vd.innerHTML = '✔ 記録の内容と確認用の値が一致しました。<small>結果カードの表示が、下の得点・タイム・日付・名前と同じか見比べてください。</small>'; }
-    else { vd.className = 'verdict ng'; vd.innerHTML = '✖ 記録の内容と確認用の値が一致しません。<small>得点・タイム・日付・名前・ソフト・バージョンのいずれかが書き換えられている可能性があります。</small>'; }
+    if (r.ok) { vd.className = 'verdict ok'; vd.innerHTML = JE('✔ 記録の内容と確認用の値が一致しました。<small>結果カードの表示が、下の得点・タイム・日付・名前と同じか見比べてください。</small>', '✔ This record matches its check value.<small>Compare the score, time, date and name below with the card.</small>'); }
+    else { vd.className = 'verdict ng'; vd.innerHTML = JE('✖ 記録の内容と確認用の値が一致しません。<small>得点・タイム・日付・名前・ソフト・バージョンのいずれかが書き換えられている可能性があります。</small>', '✖ This record does not match its check value.<small>The score, time, date, name, game or version may have been changed.</small>'); }
   }
   function fromHash() { var h = location.hash.replace(/^#/, ''); if (h) $('in').value = decodeURIComponent(h); show(h); }
   $('go').onclick = function () { show($('in').value); };

@@ -2,14 +2,15 @@
    沿道の固定カメラ・ヘリ・並走・正面などのテレビ中継風のカメラで再生する。 */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13, THREE = G.THREE, RT = R13 && R13.route, Game = G.R13Game;
   if (!R13 || !Game || !THREE) return;
   const CLIPS = [
-    { name: '文翔館前の交差点', from: 1180, to: 1700 },
-    { name: '月山道路のワインディング', from: 14550, to: 15250 },
-    { name: '月山トンネルを抜けて', from: 16460, to: 17340 },
-    { name: '庄内平野の風車', from: 23150, to: 24000 },
-    { name: '十六羅漢岩へ', from: 33480, to: 33990 }
+    { name: JE('文翔館前の交差点', 'The junction at Bunshokan'), from: 1180, to: 1700 },
+    { name: JE('月山道路のワインディング', 'Winding Gassan Road'), from: 14550, to: 15250 },
+    { name: JE('月山トンネルを抜けて', 'Out of Gassan Tunnel'), from: 16460, to: 17340 },
+    { name: JE('庄内平野の風車', 'Wind turbines of the Shonai Plain'), from: 23150, to: 24000 },
+    { name: JE('十六羅漢岩へ', 'To the Juroku Rakan Rocks'), from: 33480, to: 33990 }
   ];
   const MAX_CLIP = 28;                                   // 1つの区間は長くても28秒に収める（早送り）
   const SHOTS = ['track', 'heli', 'side', 'front', 'track', 'chase', 'low'];
@@ -20,7 +21,7 @@
     if (o) return o;
     o = document.createElement('div'); o.id = 'ov-replay';
     o.innerHTML = '<div class="rp-bar rp-top"><span class="rp-rec">● REPLAY</span><span class="rp-title" id="rp-title"></span></div>' +
-      '<div class="rp-bar rp-bot"><span class="rp-cap" id="rp-cap"></span><span class="rp-btns"><button class="btn" id="rp-cam">🎥 カメラ</button><button class="btn" id="rp-next">⏭ 次へ</button><button class="btn primary" id="rp-exit">終了</button></span></div>';
+      JE('<div class="rp-bar rp-bot"><span class="rp-cap" id="rp-cap"></span><span class="rp-btns"><button class="btn" id="rp-cam">🎥 カメラ</button><button class="btn" id="rp-next">⏭ 次へ</button><button class="btn primary" id="rp-exit">終了</button></span></div>', '<div class="rp-bar rp-bot"><span class="rp-cap" id="rp-cap"></span><span class="rp-btns"><button class="btn" id="rp-cam">🎥 Camera</button><button class="btn" id="rp-next">⏭ Next</button><button class="btn primary" id="rp-exit">Exit</button></span></div>');
     document.body.appendChild(o);
     return o;
   }
@@ -38,7 +39,7 @@
     });
     if (!out.length) {                                    // 見どころがないコース：最後の 600 m
       const end = sMax[n - 1], t1 = R13.ghost.timeAtS(g, end), t0 = R13.ghost.timeAtS(g, Math.max(sMax[0], end - 600));
-      if (t0 != null && t1 != null && t1 > t0) out.push({ name: 'ゴール', t0: t0, t1: t1, rate: Math.max(1, (t1 - t0) / MAX_CLIP), g: g });
+      if (t0 != null && t1 != null && t1 > t0) out.push({ name: JE('ゴール', 'Goal'), t0: t0, t1: t1, rate: Math.max(1, (t1 - t0) / MAX_CLIP), g: g });
     }
     return out;
   }
@@ -66,7 +67,7 @@
   Game._rpWarm = function () { const c = this.rp.clips[this.rp.ci]; this.renderer.warm(R13.ghost.posAt(c.g, c.t0).s); };      // 場面が変わる前に、その場所の景色を用意する
   Game._rpTitle = function () {
     const c = this.rp.clips[this.rp.ci];
-    el('rp-title').textContent = (this.rp.ci + 1) + ' / ' + this.rp.clips.length + '　' + c.name;
+    el('rp-title').textContent = (this.rp.ci + 1) + ' / ' + this.rp.clips.length + JE('　', '  ') + c.name;
   };
   Game._rpNextClip = function () {
     const rp = this.rp; rp.ci++;
@@ -128,7 +129,7 @@
     fake.st = Object.create(sim.st); fake.st.s = s; fake.st.x = x; fake.st.speed = rp.sm.v; fake.st.maxS = s;
     fake.npcs = []; fake._evN = null; fake._amb = null; fake._work = null; fake.weather = RT.weatherAt(sim.st.season, s); fake.wind = R13.events ? R13.events.windAt(sim.st.season, s, rp.t, rp.sm.v) : null; fake.vx = vx * 0.3; fake.steer = Math.max(-1, Math.min(1, vx * 0.4)); fake.shoulder = false;
     r.render(fake, dt, { brake: speed < rp.sm.v - 0.5, shakeOn: false, cine: { pos: pos, look: target, fov: fov } });
-    el('rp-cap').textContent = Math.round(rp.sm.v * 3.6) + ' km/h' + (c.rate > 1.05 ? '　▶▶ ×' + c.rate.toFixed(1) : '');
+    el('rp-cap').textContent = Math.round(rp.sm.v * 3.6) + ' km/h' + (c.rate > 1.05 ? JE('　▶▶ ×', '  ▶▶ ×') + c.rate.toFixed(1) : '');
   };
 
   const origFrame = Game._frame;
@@ -146,7 +147,7 @@
     try {
       const box = el('res-box'), act = box && box.querySelector('.actions');
       if (act && this.sim && !this.sim.practice && clipsFor(this.sim).length) {
-        const b = document.createElement('button'); b.className = 'btn'; b.id = 'res-replay'; b.textContent = '🎬 リプレイ';
+        const b = document.createElement('button'); b.className = 'btn'; b.id = 'res-replay'; b.textContent = JE('🎬 リプレイ', '🎬 Replay');
         const self = this; b.onclick = function () { self.startReplay(); };
         act.insertBefore(b, act.firstChild);
       }

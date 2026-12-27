@@ -9,21 +9,22 @@
    芋煮銀行・芋煮会はゲーム用の架空の設定。 */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13 = G.R13 || {}, RT = R13.route, CG = R13.cargo;
 
   const KINDS = {
-    satoimo:  { name: '里芋',       note: 'ねっとりした、芋煮の主役' },
-    gyu:      { name: '牛肉',       note: '内陸の芋煮は牛肉としょうゆ味' },
-    konnyaku: { name: 'こんにゃく', note: '手でちぎると味がしみる' },
-    negi:     { name: 'ねぎ',       note: '仕上げにたっぷり' },
-    kinoko:   { name: 'きのこ',     note: '山の秋の香り' },
-    buta:     { name: '豚肉',       note: '庄内の芋煮は豚肉とみそ味' },
-    atsuage:  { name: '厚揚げ',     note: '庄内の芋煮に入る' },
-    miso:     { name: 'みそ',       note: '庄内風の味の決め手' }
+    satoimo:  { name: JE('里芋', 'Taro'),       note: JE('ねっとりした、芋煮の主役', 'Soft and sticky, the star of imoni') },
+    gyu:      { name: JE('牛肉', 'Beef'),       note: JE('内陸の芋煮は牛肉としょうゆ味', 'Inland imoni is beef and soy sauce') },
+    konnyaku: { name: JE('こんにゃく', 'Konjac'), note: JE('手でちぎると味がしみる', 'Torn by hand to soak up the flavor') },
+    negi:     { name: JE('ねぎ', 'Green onion'),       note: JE('仕上げにたっぷり', 'Plenty of it, to finish') },
+    kinoko:   { name: JE('きのこ', 'Mushrooms'),     note: JE('山の秋の香り', 'The scent of the autumn hills') },
+    buta:     { name: JE('豚肉', 'Pork'),       note: JE('庄内の芋煮は豚肉とみそ味', 'Shonai imoni is pork and miso') },
+    atsuage:  { name: JE('厚揚げ', 'Fried tofu'),     note: JE('庄内の芋煮に入る', 'Goes into Shonai imoni') },
+    miso:     { name: JE('みそ', 'Miso'),       note: JE('庄内風の味の決め手', 'The key to the Shonai flavor') }
   };
   const STYLES = {
-    inland: { name: '内陸風', sub: '牛肉・しょうゆ味', set: ['satoimo', 'gyu', 'konnyaku', 'negi', 'kinoko'] },
-    shonai: { name: '庄内風', sub: '豚肉・みそ味・厚揚げ', set: ['satoimo', 'buta', 'atsuage', 'negi', 'miso'] }
+    inland: { name: JE('内陸風', 'Inland-style'), sub: JE('牛肉・しょうゆ味', 'beef and soy sauce'), set: ['satoimo', 'gyu', 'konnyaku', 'negi', 'kinoko'] },
+    shonai: { name: JE('庄内風', 'Shonai-style'), sub: JE('豚肉・みそ味・厚揚げ', 'pork, miso and fried tofu'), set: ['satoimo', 'buta', 'atsuage', 'negi', 'miso'] }
   };
   if (CG) { Object.assign(KINDS, CG.KINDS); CG.LIST.forEach(function (k) { const d = CG.def(k); if (d.set) STYLES[k] = { name: d.name, sub: d.sub, set: d.set }; }); }
   const SWITCH_S = 16640;            // 月山トンネルを抜けた所で味が変わる
@@ -31,12 +32,12 @@
   const PICK_SOUP = 2, SET_SOUP = 10;          // 具材1つで汁が 2%、5つ（1セット）そろうとさらに 10% 戻る
 
   const CHAPTERS = [
-    { id: 'c1', n: 1, start: 0,     end: 3000,  name: '城下町を発つ',       sub: '七日町から文翔館を左へ',         tip: '信号が多い区間。早めのブレーキでゆっくり止まろう' },
-    { id: 'c2', n: 2, start: 3000,  end: 12000, name: '最上川と果樹の里',   sub: '山辺・中山・寒河江・大江',       tip: '前の車との間をあけて、一定の速さで' },
-    { id: 'c3', n: 3, start: 12000, end: 16640, name: '月山越え',           sub: '月山湖から登坂車線、月山トンネルへ', tip: '黄色い標識の推奨速度でカーブへ' },
-    { id: 'c4', n: 4, start: 16640, end: 21000, name: '庄内へ下る',         sub: '下り坂のカーブを抜けて鶴岡へ',   tip: '下りは速度が出やすい。手前でゆっくり減速' },
-    { id: 'c5', n: 5, start: 21000, end: 30000, name: '庄内平野を北へ',     sub: '三川・庄内・酒田、風車と最上川', tip: '広い2車線。遅い車は落ち着いて追い抜こう' },
-    { id: 'c6', n: 6, start: 30000, end: 34000, name: '鳥海山と日本海',     sub: '芋煮会の待つ十六羅漢岩へ',       tip: '最後の右左折もていねいに。芋煮会はもうすぐ' }
+    { id: 'c1', n: 1, start: 0,     end: 3000,  name: JE('城下町を発つ', 'Out of the Castle Town'),       sub: JE('七日町から文翔館を左へ', 'Nanoka-machi, then left at Bunshokan'),         tip: JE('信号が多い区間。早めのブレーキでゆっくり止まろう', 'Lots of traffic lights. Brake early and stop gently') },
+    { id: 'c2', n: 2, start: 3000,  end: 12000, name: JE('最上川と果樹の里', 'River and Orchards'),   sub: JE('山辺・中山・寒河江・大江', 'Yamanobe, Nakayama, Sagae and Oe'),       tip: JE('前の車との間をあけて、一定の速さで', 'Leave space ahead and keep a steady speed') },
+    { id: 'c3', n: 3, start: 12000, end: 16640, name: JE('月山越え', 'Over Mt. Gassan'),           sub: JE('月山湖から登坂車線、月山トンネルへ', 'Lake Gassan to Gassan Tunnel'), tip: JE('黄色い標識の推奨速度でカーブへ', 'Take the bends at the speed on the yellow signs') },
+    { id: 'c4', n: 4, start: 16640, end: 21000, name: JE('庄内へ下る', 'Down to Shonai'),         sub: JE('下り坂のカーブを抜けて鶴岡へ', 'Downhill bends to Tsuruoka'),   tip: JE('下りは速度が出やすい。手前でゆっくり減速', 'Speed builds up downhill. Slow down early and gently') },
+    { id: 'c5', n: 5, start: 21000, end: 30000, name: JE('庄内平野を北へ', 'The Shonai Plain'),     sub: JE('三川・庄内・酒田、風車と最上川', 'Wind turbines and the Mogami River'), tip: JE('広い2車線。遅い車は落ち着いて追い抜こう', 'Two wide lanes. Pass slower cars calmly') },
+    { id: 'c6', n: 6, start: 30000, end: 34000, name: JE('鳥海山と日本海', 'Mt. Chokai and the Sea'),     sub: JE('芋煮会の待つ十六羅漢岩へ', 'On to the imoni party at Juroku Rakan'),       tip: JE('最後の右左折もていねいに。芋煮会はもうすぐ', 'Take the last turns with care. The party is close') }
   ];
 
   // コースに7割以上含まれる章だけを数える
@@ -174,10 +175,10 @@
     sim.emit('chapterEnd', { ch: c, stars: r.stars, n: n, pts: PTS.star * n, spilt: r.spilt, pot: st.pot || null, season: st.season, fresh: fresh });
     sim.requestSave = true;
   }
-  const CHECKS = function (pot, chapterId, season) { return ['走破', '無事故・無違反', pot ? (CG && pot.cargo ? CG.checkText(pot, chapterId, season) : 'こぼさず運ぶ（−8% まで）') : 'コンボ 1.3 倍以上']; };
+  const CHECKS = function (pot, chapterId, season) { return [JE('走破', 'Reach the end'), JE('無事故・無違反', 'No accidents or violations'), pot ? (CG && pot.cargo ? CG.checkText(pot, chapterId, season) : JE('こぼさず運ぶ（−8% まで）', 'No spills (max −8%)')) : JE('コンボ 1.3 倍以上', 'Combo 1.3× or more')]; };
 
   // ---------------------------------------------------------------- ゴール：芋煮会
-  const RANKS = [[195, '大にぎわい！ おかわりの列ができました'], [160, 'みんな笑顔。湯気の向こうに日本海'], [115, 'ほっこり。体も心もあたたまりました'], [65, 'ちょっと少なめ。それでも喜ばれました'], [0, '汁はわずか…。次はゆっくり運ぼう']];
+  const RANKS = [[195, JE('大にぎわい！ おかわりの列ができました', 'A roaring success! People lined up for seconds')], [160, JE('みんな笑顔。湯気の向こうに日本海', 'Smiles all around, and the sea beyond the steam')], [115, JE('ほっこり。体も心もあたたまりました', 'Cozy. It warmed body and soul')], [65, JE('ちょっと少なめ。それでも喜ばれました', 'A little short, but everyone was grateful')], [0, JE('汁はわずか…。次はゆっくり運ぼう', 'Hardly any broth… Carry it gently next time')]];
   function finish(sim) {
     const st = sim.st, p = st.pot;
     if (st.ch) endChapter(sim, CHAPTERS[st.ch.n - 1]);

@@ -1,7 +1,8 @@
 /* simulation.js — 走行、一般車、追突防止、衝突、燃料、区間確定、保存復元 */
 (function (G) {
   'use strict';
-  const R13 = G.R13 = G.R13 || {};
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
+  const R13 = G.R13 = G.R13 || {}, N = R13.nm || function (o) { return o.name; };      // N：画面に出す名前（英語のときは ui）
   const RT = R13.route, RU = R13.rules, J = R13.journey, GA = R13.garage;
   const EV = R13.events || null, RW = R13.roadwork || null, CG = R13.cargo || null, NOPHYS = { acc: 1, brk: 1, hill: 1, lat: 1, fuel: 1 };      // 道の出来事・片側交互通行の工事・運ぶ荷
   const SC = RU.SCORE;
@@ -69,6 +70,7 @@
     this.saveTimer = 0;
     this.lastViolation = null;
     this.st.season = this.st.season || 'autumn';
+    this.st.segResults.forEach(function (r) { const g = this.segments[r.idx]; if (g) r.name = N(g); }, this);      // 言語を変えて続きから走るとき：区間の名前を、いまの言語にそろえる
     this.practice = !!this.course.practice;
     this.weather = RT.weatherAt(this.st.season, this.st.s);
     this.slip = 0;              // 0..1 how much the car is sliding (for HUD/FX)
@@ -395,7 +397,7 @@
     this.comboReset(kind);
     const near = !!(EV && EV.patrolNear(this)), caught = near || RU.regCaught(st.regCount); if (near) EV.caughtByPatrol(this);      // パトカーの前では、1回目でも取締り
     this.emit('violation', { kind: kind, count: st.regCount, caught: caught });
-    if (caught) this._police(kind === 'hamidashi' ? 'はみ出し禁止違反' : '追い越し禁止違反', SC.PEN_REG);
+    if (caught) this._police(kind === 'hamidashi' ? JE('はみ出し禁止違反', 'Crossed the center line where it is not allowed') : JE('追い越し禁止違反', 'Passed in a no-passing zone'), SC.PEN_REG);
     this.requestSave = true;
   };
   // まちなかで歩く人・自転車に接触（人の動きは描画側の city.js が持つので、そこから呼ばれる）
@@ -410,7 +412,7 @@
     if (this.tun) this.tun.clean = false;
     this.comboReset('pedestrian');
     this.emit('violation', { kind: 'pedestrian', who: kind, caught: true });
-    this._police(kind === 'bike' ? '自転車との接触事故' : '歩行者との接触事故', SC.PEN_PEDESTRIAN);
+    this._police(kind === 'bike' ? JE('自転車との接触事故', 'Hit a cyclist') : JE('歩行者との接触事故', 'Hit a pedestrian'), SC.PEN_PEDESTRIAN);
     return true;
   };
   Sim.prototype._police = function (reason, penalty) {
@@ -446,7 +448,7 @@
     const fb = RU.fuelBonus(kmpl);
     this.addScore(tb.bonus, 'segment');
     this.addScore(fb, 'fuel');
-    const res = { idx: st.segIdx, name: seg.name, length: seg.length, time: time, std: tb.std, stdOk: tb.stdOk,
+    const res = { idx: st.segIdx, name: N(seg), length: seg.length, time: time, std: tb.std, stdOk: tb.stdOk,
       rank: tb.rank, provisional: tb.provisional, timeBonus: tb.bonus, kmpl: kmpl, fuelBonus: fb, totalBonus: tb.bonus + fb,
       pastCount: past.length };
     st.segResults.push(res);
@@ -887,7 +889,7 @@
         if (cv.turn) {
           const ok = b.clean && b.max <= 30;
           if (ok) { this.addScore(SC.TURN, 'bend'); this._missionDone('turn'); }
-          this.emit('turn', { ok: ok, name: cv.name, dir: cv.dir, pts: ok ? SC.TURN : 0, fast: b.max > 30 });
+          this.emit('turn', { ok: ok, name: N(cv), dir: cv.dir, pts: ok ? SC.TURN : 0, fast: b.max > 30 });
         } else {
           const ok = b.clean && b.entry <= cv.adv + 5 && b.max <= cv.adv + 10;
           if (ok) {
@@ -907,7 +909,7 @@
     if (this.tun) {
       if (laneOut || edgeOut) this.tun.clean = false;
       if (st.s >= this.tun.t.end) {
-        if (this.tun.clean) { this.addScore(SC.TUNNEL, 'bend'); this.emit('tunnel', { name: this.tun.t.name, pts: SC.TUNNEL }); }
+        if (this.tun.clean) { this.addScore(SC.TUNNEL, 'bend'); this.emit('tunnel', { name: N(this.tun.t), pts: SC.TUNNEL }); }
         this.tun = null;
       }
     }
@@ -946,7 +948,7 @@
           this.comboReset('signal');
           const near = !!(EV && EV.patrolNear(this)), caught = near || RU.signalCaught(st.sigCount); if (near) EV.caughtByPatrol(this);
           this.emit('violation', { kind: 'signal', count: st.sigCount, caught: caught });
-          if (caught) this._police('信号無視', SC.PEN_SIGNAL);
+          if (caught) this._police(JE('信号無視', 'Ran a red light'), SC.PEN_SIGNAL);
           this.requestSave = true; st.wave = 0;
         } else if (this.signalArmed[sg.id]) {
           st.wave = 0;
@@ -974,7 +976,7 @@
           st.camHit[c.id] = true;
           this.comboReset('camera');
           this.emit('violation', { kind: 'camera', kmh: kmh, caught: true });
-          this._police('速度超過（自動速度取締り ' + Math.round(kmh) + ' km/h）', SC.PEN_CAMERA);
+          this._police(JE('速度超過（自動速度取締り ', 'Speeding (speed camera, ') + Math.round(kmh) + JE(' km/h）', ' km/h)'), SC.PEN_CAMERA);
         } else {
           this.emit('cameraPass', { kmh: kmh, ok: kmh <= RT.CAMERA_TRIGGER_KMH });
         }
@@ -1003,7 +1005,7 @@
         this._missionDone('refuel');
         this.hold = { type: 'service', station: inside, kind: 'fuel', added: TANK - before, returnS: ret };
         this.emit('refuel', { station: inside, added: TANK - before });
-      } else this.emit('serviceInfo', { text: '燃料はほぼ満タンです' });
+      } else this.emit('serviceInfo', { text: JE('燃料はほぼ満タンです', 'Your tank is almost full') });
     } else {
       if (!st.stationsUsed[inside.id]) {
         st.stationsUsed[inside.id] = true;
@@ -1017,7 +1019,7 @@
         this.hold = { type: 'service', station: inside, kind: 'eki', item: inside.item, newItem: isNew,
           repaired: st.dur - before, returnS: ret, quiz: !this.practice && !!(R13.quiz && R13.quiz.forStation(inside.id).length) };
         this.emit('souvenir', { station: inside, item: inside.item, isNew: isNew });
-      } else this.emit('serviceInfo', { text: 'この旅ではすでに立ち寄り済みです' });
+      } else this.emit('serviceInfo', { text: JE('この旅ではすでに立ち寄り済みです', 'You have already stopped here on this trip') });
     }
     this.requestSave = true;
   };
@@ -1040,15 +1042,15 @@
     const region = RT.regionAt(st.s);
     const out = { region: region, lanes: RT.lanesAt(st.s), oneWay: RT.isOneWay(st.s) };
     const bd = RT.nextBend(st.s, 320);
-    out.bend = bd ? { d: Math.max(0, bd.start - st.s), inside: st.s >= bd.start, adv: bd.adv, right: bd.right, turn: !!bd.turn, name: bd.name || '', loop: !!bd.loop } : null;
+    out.bend = bd ? { d: Math.max(0, bd.start - st.s), inside: st.s >= bd.start, adv: bd.adv, right: bd.right, turn: !!bd.turn, name: N(bd) || '', loop: !!bd.loop } : null;
     out.climb = RT.lanesAt(st.s) === 2 && RT.oppLanesAt(st.s) === 1;
     out.tunnel = RT.tunnelAt(st.s);
     // next region or goal
     let next = null;
     for (const r of RT.REGIONS) if (r.start > st.s && r.start < c.end) { next = r; break; }
-    out.nextName = next ? next.name : c.name + ' ゴール';
+    out.nextName = next ? N(next) : JE('ゴール', 'Goal');
     out.nextDist = next ? next.start - st.s : c.end - st.s;
-    if (c.legs) { const i = st.leg || 0, l = c.legs[i + 1]; out.nextName = l ? l.name : '十六羅漢岩 ゴール'; out.nextDist = c.legs[i].b - st.s; }
+    if (c.legs) { const i = st.leg || 0, l = c.legs[i + 1]; out.nextName = l ? JE(l.name.replace(/を抜けて$/, ''), l.short) : JE('ゴール', 'Goal'); out.nextDist = c.legs[i].b - st.s; }
     out.remain = RT.courseLength(c) - RT.courseDist(c, st.s);
     out.progress = Math.max(0, Math.min(1, RT.courseDist(c, st.s) / RT.courseLength(c)));
     // signal ahead

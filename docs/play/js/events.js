@@ -7,17 +7,18 @@
    描くのは events-view.js。 */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13 = G.R13 || {}, RT = R13.route; if (!RT) return;
   const PTS = { ambulance: 300, tractor: 100, combine: 100, plow: 150, broken: 100, cyclist: 100, patrol: 150, wind: 200, blizzard: 200, work: 200 };
   // v：走る速さ km/h、lead：何 m 手前まで来たら現れるか
   const KIND = {
-    ambulance: { name: '救急車',     icon: '🚑', len: 5.6, wid: 1.9,  hgt: 2.6,  color: '#ffffff', lead: 0 },
-    tractor:   { name: 'トラクター', icon: '🚜', len: 3.9, wid: 1.9,  hgt: 2.65, color: '#c8382a', v: [17, 21], lead: 460 },
-    combine:   { name: 'コンバイン', icon: '🌾', len: 4.9, wid: 2.1,  hgt: 2.6,  color: '#d8452c', v: [14, 17], lead: 460 },
-    plow:      { name: '除雪車',     icon: '❄', len: 8.4, wid: 2.55, hgt: 3.3,  color: '#f0b41e', v: [36, 41], lead: 420 },
-    broken:    { name: '故障車',     icon: '⚠', len: 4.5, wid: 1.76, hgt: 1.45, color: '#7f9bb0', v: [0, 0],   lead: 430 },
-    cyclist:   { name: '自転車',     icon: '🚴', len: 1.8, wid: 0.62, hgt: 1.75, color: '#2f7fd0', v: [18, 22], lead: 400, n: 2 },
-    patrol:    { name: 'パトカー',   icon: '🚓', len: 4.9, wid: 1.8,  hgt: 1.62, color: '#f4f4f2', v: [50, 53], lead: 430 }
+    ambulance: { name: JE('救急車', 'Ambulance'),     icon: '🚑', len: 5.6, wid: 1.9,  hgt: 2.6,  color: '#ffffff', lead: 0 },
+    tractor:   { name: JE('トラクター', 'Tractor'), icon: '🚜', len: 3.9, wid: 1.9,  hgt: 2.65, color: '#c8382a', v: [17, 21], lead: 460 },
+    combine:   { name: JE('コンバイン', 'Combine'), icon: '🌾', len: 4.9, wid: 2.1,  hgt: 2.6,  color: '#d8452c', v: [14, 17], lead: 460 },
+    plow:      { name: JE('除雪車', 'Snowplow'),     icon: '❄', len: 8.4, wid: 2.55, hgt: 3.3,  color: '#f0b41e', v: [36, 41], lead: 420 },
+    broken:    { name: JE('故障車', 'Stalled car'),     icon: '⚠', len: 4.5, wid: 1.76, hgt: 1.45, color: '#7f9bb0', v: [0, 0],   lead: 430 },
+    cyclist:   { name: JE('自転車', 'Cyclist'),     icon: '🚴', len: 1.8, wid: 0.62, hgt: 1.75, color: '#2f7fd0', v: [18, 22], lead: 400, n: 2 },
+    patrol:    { name: JE('パトカー', 'Police car'),   icon: '🚓', len: 4.9, wid: 1.8,  hgt: 1.62, color: '#f4f4f2', v: [50, 53], lead: 430 }
   };
   const SLOW = { tractor: 1, combine: 1, plow: 1 }, SIDE = { broken: 1, cyclist: 1 };
 
@@ -87,7 +88,7 @@
     e.st = 1; e.t = 0; e.q = 0;
     if (e.k === 'ambulance') {
       const n = L[0]; put(sim, n, Math.max(0, st.s - 165), 20); n.s = st.s - 165; n.x = RT.lanesAt(n.s) > 1 ? RT.lateralOfLane(0, 1) : -0.3; n.lane = 0; n.push = 0; n.done = false;
-      say(sim, { k: e.k, what: 'start', text: '🚑 後ろから救急車　左へ寄って、ゆっくり', cls: 'minus' }); return;
+      say(sim, { k: e.k, what: 'start', text: JE('🚑 後ろから救急車　左へ寄って、ゆっくり', '🚑 Ambulance behind you! Move left and slow down'), cls: 'minus' }); return;
     }
     const v = rand(K.v[0], K.v[1]) / 3.6; L.forEach(function (n, i) { put(sim, n, st.s + K.lead + i * 4.2, v); });
   }
@@ -121,14 +122,14 @@
     if (e.k === 'patrol') {
       // パトカーの近く：違反なしで 18 秒走れば「安全運転」。速度超過が続くと、その場で取締り
       if (Math.abs(n.s - st.s) < 120) {
-        e.q += dt; if (kmh > 72) { e.f = (e.f || 0) + dt; if (e.f > 1.6 && !sim.hold) { end(sim, e, null); n.siren = 6; sim._police('速度超過（パトカーの前で ' + Math.round(kmh) + ' km/h）', R13.rules.SCORE.PEN_CAMERA); return; } } else e.f = 0;
-        if (e.q > 18) { end(sim, e, true, '🚓 パトカーのそばで安全運転'); return; }
+        e.q += dt; if (kmh > 72) { e.f = (e.f || 0) + dt; if (e.f > 1.6 && !sim.hold) { end(sim, e, null); n.siren = 6; sim._police(JE('速度超過（パトカーの前で ', 'Speeding (in front of a police car, ') + Math.round(kmh) + JE(' km/h）', ' km/h)'), R13.rules.SCORE.PEN_CAMERA); return; } } else e.f = 0;
+        if (e.q > 18) { end(sim, e, true, JE('🚓 パトカーのそばで安全運転', '🚓 Safe driving near the police car')); return; }
       }
-      if (n.s - st.s < -160) end(sim, e, e.q > 6 ? true : null, '🚓 パトカーを安全に追い越し'); return;
+      if (n.s - st.s < -160) end(sim, e, e.q > 6 ? true : null, JE('🚓 パトカーを安全に追い越し', '🚓 Passed the police car safely')); return;
     }
     if (SLOW[e.k]) {
       if (gap > 0 && gap < 120) n.follow += dt;
-      if (e.k === 'plow' && gap > 8 && gap < 80) { e.q += dt; if (e.q > 11 && !e.g) { e.g = 1; end(sim, e, true, '❄ 除雪車のうしろを、落ち着いて走った'); return; } }
+      if (e.k === 'plow' && gap > 8 && gap < 80) { e.q += dt; if (e.q > 11 && !e.g) { e.g = 1; end(sim, e, true, JE('❄ 除雪車のうしろを、落ち着いて走った', '❄ Stayed calm behind the snowplow')); return; } }
       return;                                                               // 追い越したときの判定は passed()
     }
     // 故障車・自転車：横を通るあいだの速さと間（最後の1台で判定）
@@ -136,19 +137,19 @@
     L.forEach(function (o) { const ds = Math.abs(o.s - st.s); if (ds < (o.len + sim.dims.len) / 2 + 0.6) { const g = Math.abs(o.x - st.x) - (o.wid + sim.dims.wid) / 2; e.g = Math.min(e.g == null ? 9 : e.g, g); e.v = Math.max(e.v || 0, kmh); } });
     if (st.s - last.s > (last.len + sim.dims.len) / 2 + 2 && e.g != null) {
       const g = e.g, v = e.v || 0;
-      if (e.k === 'broken') end(sim, e, v <= 46 && g > 0.5, v <= 46 && g > 0.5 ? '⚠ 故障車の横を、ゆっくり通過' : '故障車の横は、40 km/h くらいまで落とそう');
-      else if (g < 0.75 && v > 38) { sim.comboReset('bike'); end(sim, e, false, '⚠ 自転車に近すぎ！　1.5 m 以上あけよう'); }
-      else end(sim, e, g >= 1.35 || v <= 31, g >= 1.35 || v <= 31 ? '🚴 自転車との間をあけて追い抜き' : '自転車とは 1.5 m 以上あけるか、30 km/h 以下で');
+      if (e.k === 'broken') end(sim, e, v <= 46 && g > 0.5, v <= 46 && g > 0.5 ? JE('⚠ 故障車の横を、ゆっくり通過', '⚠ Eased past the stalled car') : JE('故障車の横は、40 km/h くらいまで落とそう', 'Slow to about 40 km/h beside a stalled car'));
+      else if (g < 0.75 && v > 38) { sim.comboReset('bike'); end(sim, e, false, JE('⚠ 自転車に近すぎ！　1.5 m 以上あけよう', '⚠ Too close to the cyclist! Leave at least 1.5 m')); }
+      else end(sim, e, g >= 1.35 || v <= 31, g >= 1.35 || v <= 31 ? JE('🚴 自転車との間をあけて追い抜き', '🚴 Gave the cyclists plenty of room') : JE('自転車とは 1.5 m 以上あけるか、30 km/h 以下で', 'Leave cyclists at least 1.5 m, or pass at 30 km/h or less'));
     }
   }
   // 農機・除雪車・パトカーを追い越した（simulation.js の追い越しの判定から）。clean：反則なし
   function passed(sim, n, clean) {
     const E = sim.st.ev, e = E && E.list.find(function (q) { return q.k === n.ev && q.st === 1; }); if (!e || !SLOW[n.ev]) return;
     const g = Math.abs(n.x - sim.st.x) - (n.wid + sim.dims.wid) / 2, kmh = sim.st.speed * 3.6;
-    if (!clean) { end(sim, e, false, '追い越し禁止の所では、ゆずってくれるまで待とう'); return; }
-    if (n.aside) end(sim, e, true, KIND[n.ev].icon + ' ゆずってもらった！　ありがとう');
-    else if (g > 0.55 && kmh < 66) end(sim, e, true, KIND[n.ev].icon + ' ' + KIND[n.ev].name + 'を、ていねいに追い越し');
-    else end(sim, e, false, '追い越しは、間をあけて落ち着いて');
+    if (!clean) { end(sim, e, false, JE('追い越し禁止の所では、ゆずってくれるまで待とう', 'In a no-passing zone, wait until they let you by')); return; }
+    if (n.aside) end(sim, e, true, KIND[n.ev].icon + JE(' ゆずってもらった！　ありがとう', ' They let you by. Thank you!'));
+    else if (g > 0.55 && kmh < 66) end(sim, e, true, KIND[n.ev].icon + ' ' + KIND[n.ev].name + JE('を、ていねいに追い越し', ' passed with care'));
+    else end(sim, e, false, JE('追い越しは、間をあけて落ち着いて', 'Pass calmly and leave plenty of room'));
   }
 
   // ---------------------------------------------------------------- 救急車
@@ -157,10 +158,10 @@
     if (!n.done) {
       const near = back < 60, two = RT.lanesAt(st.s) > 1, left = two ? st.x < RT.lateralOfLane(0, 1) - 1.6 : st.x < -2.15;
       e.left = left; if (near && !left && st.speed > 1) n.push += dt;
-      if (n.push > 5 && !e.w) { e.w = 1; say(sim, { k: e.k, what: 'tip', text: '🚑 救急車「左へ寄って、ゆずってください」', cls: 'minus' }); }
-      if (n.s > st.s) { n.done = true; const ok = left && st.speed * 3.6 <= 46; end(sim, e, ok, ok ? '🚑 救急車に道をゆずった！' : (left ? '救急車が来たら、もう少しゆっくり' : '救急車が来たら、左へ寄ろう')); e.st = 1; }      // 見えなくなるまでは走らせておく
+      if (n.push > 5 && !e.w) { e.w = 1; say(sim, { k: e.k, what: 'tip', text: JE('🚑 救急車「左へ寄って、ゆずってください」', '🚑 Ambulance: “Please move to the left and let us through”'), cls: 'minus' }); }
+      if (n.s > st.s) { n.done = true; const ok = left && st.speed * 3.6 <= 46; end(sim, e, ok, ok ? JE('🚑 救急車に道をゆずった！', '🚑 You let the ambulance through!') : (left ? JE('救急車が来たら、もう少しゆっくり', 'For an ambulance, slow down a little more') : JE('救急車が来たら、左へ寄ろう', 'For an ambulance, move to the left'))); e.st = 1; }      // 見えなくなるまでは走らせておく
     } else if (n.s - st.s > 560) { hide(n); e.st = 2; }
-    if (e.t > 75 && !n.done) { end(sim, e, false, '救急車が来たら、左へ寄ろう'); hide(n); }
+    if (e.t > 75 && !n.done) { end(sim, e, false, JE('救急車が来たら、左へ寄ろう', 'For an ambulance, move to the left')); hide(n); }
   }
   // 救急車の動き：1車線の道ではまん中寄り、2車線以上では右の車線を通る。前がふさがっていれば待ち、対向車がいなければ右から抜く
   function ambMove(sim, n, dt) {
@@ -202,7 +203,7 @@
       // うしろに車が続いていたら、しばらくして路肩へ。追い越し禁止の所では早めに
       const one = RT.lanesAt(n.s) === 1, near = rel > 0 && rel < 150, often = n.ev === 'plow', wait = often ? 4 : 8;      // うしろに車が来たら早めに寄る。除雪車はとくに頻繁に
       n.tailT = tail ? (n.tailT || 0) + dt : 0;                          // ほかの車が続いているとき（自分の車がまだ遠くても）も、寄って先へ通す
-      if (!n.aside && one && ((near && n.follow > wait) || n.tailT > (often ? 4 : 6)) && okAside(n.s)) { n.aside = 1; n.t0 = 0; if (n.follow > 3 && near) say(sim, { k: n.ev, what: 'tip', text: KIND[n.ev].icon + ' ' + KIND[n.ev].name + 'が左へ寄ってくれました', cls: 'sight' }); }
+      if (!n.aside && one && ((near && n.follow > wait) || n.tailT > (often ? 4 : 6)) && okAside(n.s)) { n.aside = 1; n.t0 = 0; if (n.follow > 3 && near) say(sim, { k: n.ev, what: 'tip', text: KIND[n.ev].icon + ' ' + KIND[n.ev].name + JE('が左へ寄ってくれました', ' moved left to let you by'), cls: 'sight' }); }
       if (n.aside) {
         n.blink = 0.5; n.side = -1; const there = Math.abs(n.x - targetX(sim, n, 0)) < 0.25; if (there) { n.t0 += dt; n.side = 0; } n.v0 = there ? 0.01 : 2.4;
         if (there && (rel < -25 || n.t0 > (near ? 22 : 5))) { const lx = RT.lateralOfLane(n.lane, 1), clear = !sim.npcs.some(function (o) { return o !== n && !o.hidden && !o.free && !o.cross && o.dir > 0 && Math.abs(o.x - lx) < 2.2 && n.s - o.s > -8 && n.s - o.s < 30; }) && !(rel < 34 && rel > -18 && Math.abs(st.x - lx) < 3.2); if (clear)      /* 自分の車が横にいる間も戻らない */ { n.aside = 0; n.follow = often ? -4 : -8; n.age = often ? 0 : -10; n.v0 = n.v1; n.side = 1; n.tailT = 0; } }
@@ -245,15 +246,15 @@
   }
   function windTick(sim, dt, prevS, off) {
     const st = sim.st, w = sim.wind, E = st.ev; if (!w || w.e < 0.05) { if (E.w && !E.w.done) windEnd(sim); return; }
-    if (!E.w) { E.w = { in: 1, bad: 0, k: w.k }; say(sim, { k: w.k, what: 'start', text: w.k === 'wind' ? '🌬 清川だし（強い横風）　ハンドルをしっかり' : '🌫 地吹雪　前の車との間をあけて、ゆっくり', cls: 'sight' }); }
+    if (!E.w) { E.w = { in: 1, bad: 0, k: w.k }; say(sim, { k: w.k, what: 'start', text: w.k === 'wind' ? JE('🌬 清川だし（強い横風）　ハンドルをしっかり', '🌬 Kiyokawa-dashi, a strong crosswind! Hold the wheel firmly') : JE('🌫 地吹雪　前の車との間をあけて、ゆっくり', '🌫 Ground blizzard! Leave space and go slowly'), cls: 'sight' }); }
     if (E.w.done) return; const out = off || (st.x > 0.2 && RT.oppLanesAt(st.s) > 0);
     if (out && !E.w.o) E.w.bad++; E.w.o = out ? 1 : 0; if (w.k === 'blizzard' && w.vis > 0.6 && st.speed * 3.6 > 62) E.w.f = (E.w.f || 0) + dt;
     const leg = sim.course.legs && sim.course.legs[st.leg || 0]; if ((leg && st.s > leg.b - 30) || st.s > W.b) windEnd(sim);
   }
   function windEnd(sim) {
     const E = sim.st.ev, q = E.w; if (q.done) return; q.done = 1; const ok = q.bad === 0 && !(q.f > 2) && sim.st.s - sim.lastHitS > 300; E.n++;
-    if (ok) { E.ok++; reward(sim, q.k, q.k === 'wind' ? '🌬 清川だしの横風を、まっすぐ走りぬけた' : '🌫 地吹雪を、落ち着いて走りぬけた'); }
-    else say(sim, { k: q.k, what: 'ng', text: q.k === 'wind' ? '横風では、速度を落とすと流されにくい' : '地吹雪では、50 km/h くらいまで落とそう', cls: 'info' });
+    if (ok) { E.ok++; reward(sim, q.k, q.k === 'wind' ? JE('🌬 清川だしの横風を、まっすぐ走りぬけた', '🌬 Held your line through the Kiyokawa-dashi crosswind') : JE('🌫 地吹雪を、落ち着いて走りぬけた', '🌫 Drove calmly through the ground blizzard')); }
+    else say(sim, { k: q.k, what: 'ng', text: q.k === 'wind' ? JE('横風では、速度を落とすと流されにくい', 'In a crosswind, slowing down helps you hold your line') : JE('地吹雪では、50 km/h くらいまで落とそう', 'In a ground blizzard, slow to about 50 km/h'), cls: 'info' });
     sim.requestSave = true;
   }
 
@@ -262,14 +263,14 @@
     const st = sim.st, E = st.ev; if (!E) return null; let out = null;
     for (const e of E.list) {
       if (e.st !== 1 || !sim._evN) continue; const L = sim._evN[e.k], n = L && L[0]; if (!n || n.hidden) continue; const d = n.s - st.s, K = KIND[e.k];
-      if (e.k === 'ambulance') { if (!n.done) { const bk = Math.max(5, Math.round((st.s - n.s - (n.len + sim.dims.len) / 2) / 5) * 5) + ' m'; out = e.left ? (st.speed * 3.6 > 46 ? { cls: 'yel', icon: K.icon, text: 'うしろ ' + bk + '　もう少しゆっくり' } : { cls: 'green', icon: K.icon, text: 'うしろ ' + bk + '　✓ そのまま左で' }) : { cls: 'red', icon: K.icon, text: 'うしろ ' + bk + '　◀ 左へ寄って徐行' }; } continue; }
+      if (e.k === 'ambulance') { if (!n.done) { const bk = Math.max(5, Math.round((st.s - n.s - (n.len + sim.dims.len) / 2) / 5) * 5) + ' m'; out = e.left ? (st.speed * 3.6 > 46 ? { cls: 'yel', icon: K.icon, text: JE('うしろ ', 'Behind ') + bk + JE('　もう少しゆっくり', ' · slow down more') } : { cls: 'green', icon: K.icon, text: JE('うしろ ', 'Behind ') + bk + JE('　✓ そのまま左で', ' · ✓ stay left') }) : { cls: 'red', icon: K.icon, text: JE('うしろ ', 'Behind ') + bk + JE('　◀ 左へ寄って徐行', ' · ◀ move left, slow') }; } continue; }
       if (d < -12 || d > 330) continue;
-      if (e.k === 'broken') out = { cls: 'yel', icon: K.icon, text: '路肩に故障車　ゆっくり', d: d };
-      else if (e.k === 'cyclist') out = { cls: 'yel', icon: K.icon, text: '自転車　間を 1.5 m', d: d };
-      else if (e.k === 'patrol') out = { cls: 'blue', icon: K.icon, text: 'パトカー　違反は即取締り', d: d };
-      else out = n.aside ? { cls: 'green', icon: K.icon, text: 'ゆずってくれています', d: d } : { cls: 'yel', icon: K.icon, text: K.name + (e.k === 'plow' ? '　うしろは走りやすい' : ''), d: d };
+      if (e.k === 'broken') out = { cls: 'yel', icon: K.icon, text: JE('路肩に故障車　ゆっくり', 'Stalled car · slow'), d: d };
+      else if (e.k === 'cyclist') out = { cls: 'yel', icon: K.icon, text: JE('自転車　間を 1.5 m', 'Cyclists · leave 1.5 m'), d: d };
+      else if (e.k === 'patrol') out = { cls: 'blue', icon: K.icon, text: JE('パトカー　違反は即取締り', 'Police car · no violations!'), d: d };
+      else out = n.aside ? { cls: 'green', icon: K.icon, text: JE('ゆずってくれています', 'Letting you by'), d: d } : { cls: 'yel', icon: K.icon, text: K.name + (e.k === 'plow' ? JE('　うしろは走りやすい', ' · good grip behind it') : ''), d: d };
     }
-    const w = sim.wind; if (!out && w && w.e > 0.05) out = w.k === 'wind' ? { cls: w.g > 0.55 ? 'red' : 'yel', icon: '🌬', text: w.g > 0.55 ? '突風！　▶ 右へ当てて' : '横風注意（清川だし）' } : { cls: w.vis > 0.6 ? 'red' : 'yel', icon: '🌫', text: w.vis > 0.6 ? '視界不良　40 km/h 以下で' : '地吹雪　車間をあけて' };
+    const w = sim.wind; if (!out && w && w.e > 0.05) out = w.k === 'wind' ? { cls: w.g > 0.55 ? 'red' : 'yel', icon: '🌬', text: w.g > 0.55 ? JE('突風！　▶ 右へ当てて', 'Gust! ▶ Steer right') : JE('横風注意（清川だし）', 'Crosswind (Kiyokawa-dashi)') } : { cls: w.vis > 0.6 ? 'red' : 'yel', icon: '🌫', text: w.vis > 0.6 ? JE('視界不良　40 km/h 以下で', 'Low visibility · 40 km/h or less') : JE('地吹雪　車間をあけて', 'Ground blizzard · leave space') };
     return out;
   }
   // 除雪車のうしろは、雪がどけてあって滑りにくい

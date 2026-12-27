@@ -4,9 +4,10 @@
    取締りまでの回数（線越え n/8・信号無視 n/5）。描画は 0.1 秒ごと（Game._hud から呼ばれる）。 */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13 = G.R13 || {};
-  const NAMES = { seika: '庄内青果便', sengyo: '庄内鮮魚便', beikoku: '庄内米穀便' };
-  const KINDS = { sedan: '乗用車', kei: '軽自動車', van: 'ワゴン車', suv: 'SUV', truck: 'トラック' };
+  const NAMES = { seika: JE('庄内青果便', 'Produce'), sengyo: JE('庄内鮮魚便', 'Fish'), beikoku: JE('庄内米穀便', 'Rice') };
+  const KINDS = { sedan: JE('乗用車', 'Car'), kei: JE('軽自動車', 'Mini car'), van: JE('ワゴン車', 'Minivan'), suv: 'SUV', truck: JE('トラック', 'Truck') };
   const LIVERY = { seika: '#57b04a', sengyo: '#2b7cc4', beikoku: '#c9952a' };
   const EVC = { ambulance: ['#ffffff', '#e8202a'], patrol: ['#ffffff', '#111111'], tractor: ['#e0482c', '#ffe08a'], combine: ['#e0482c', '#ffe08a'], plow: ['#f6b81e', '#7a4a00'], broken: ['#8fa6b8', '#ff5a3c'], cyclist: ['#4aa0ff', '#ffffff'] };      // 道の出来事の車
   const AHEAD = 170, BEHIND = 28;        // 図に入れる範囲（m）
@@ -51,14 +52,14 @@
     // 見出し
     if (sc.lead && sc.lead.gap < 220) {
       const n = sc.lead.n;
-      hd.n.textContent = n.ev && R13.events ? R13.events.KIND[n.ev].icon + ' ' + R13.events.KIND[n.ev].name : n.bus ? (n.bus === 'route' ? '🚌 路線バス ' : '🚌 高速バス ') + '芋煮交通' : (n.livery ? '🚚 ' + NAMES[n.livery] : (R13.parked && R13.parked.isKeitora(n) ? '軽トラ' : KINDS[n.kind]) || '車');
+      hd.n.textContent = n.ev && R13.events ? R13.events.KIND[n.ev].icon + ' ' + R13.events.KIND[n.ev].name : n.bus ? (n.bus === 'route' ? JE('🚌 芋煮交通', '🚌 Bus') : JE('🚌 高速バス', '🚌 Coach')) : (n.livery ? '🚚 ' + NAMES[n.livery] : (R13.parked && R13.parked.isKeitora(n) ? JE('軽トラ', 'Mini truck') : KINDS[n.kind]) || JE('車', 'Car'));
       hd.d.textContent = Math.max(0, Math.round(sc.lead.gap)) + ' m';
       hd.d.className = 'rd-d' + (sc.lead.gap < Math.max(8, st.speed * 1.2) ? ' near' : '');
-    } else { hd.n.textContent = '前方'; hd.d.textContent = 'クリア'; hd.d.className = 'rd-d ok'; }
+    } else { hd.n.textContent = JE('前方', 'Ahead'); hd.d.textContent = JE('クリア', 'Clear'); hd.d.className = 'rd-d ok'; }
 
     // 追い越しの目安
     let msg = '', cls = ''; const RW = R13.roadwork, wk = RW && RW.blocks(sim, st.s);
-    if (wk) { msg = '🚧 片側交互通行'; cls = 'warn'; }
+    if (wk) { msg = JE('🚧 片側交互通行', '🚧 One-lane traffic'); cls = 'warn'; }
     else if (O === 0 || (L >= 2 && O !== 1)) {
       // 片側2車線以上：となりの車線が空いているか（左・右とも。○＝空き、×＝車がいる、－＝車線なし）
       if (L >= 2) {
@@ -69,28 +70,28 @@
           for (const n of sim.npcs) { if (n.hidden || n.dir < 0 || n.cross) continue; const d = n.s - st.s; if (Math.abs(n.x - lx) < 1.6 && d > -14 && d < 22) return false; }
           return true;
         };
-        const mk = function (v) { return v === null ? '－' : (v ? '○' : '×'); };
+        const mk = function (v) { return v === null ? JE('－', '–') : (v ? '○' : '×'); };
         const lf = free(me + 1), rf = free(me - 1);
-        msg = '車線変更　左' + mk(lf) + '　右' + mk(rf);
+        msg = JE('車線変更　左', 'Lane change: L') + mk(lf) + JE('　右', '  R') + mk(rf);
         cls = (lf === false || rf === false) ? 'warn' : 'info';
-      } else { msg = '一方通行'; cls = 'info'; }
+      } else { msg = JE('一方通行', 'One-way'); cls = 'info'; }
     }
-    else if (L >= 2) { msg = '登坂車線　遅い車は左へ'; cls = 'info'; }
-    else if (yellow) { msg = '🚫 追い越し禁止'; cls = 'ng'; }
+    else if (L >= 2) { msg = JE('登坂車線　遅い車は左へ', 'Slow cars keep left'); cls = 'info'; }
+    else if (yellow) { msg = JE('🚫 追い越し禁止', '🚫 No passing'); cls = 'ng'; }
     else {
       let yAhead = 0; for (let d = 20; d <= 260; d += 20) if (RT.isYellow(st.s + d)) { yAhead = d; break; }
       const o = sc.onc;
       const close = o ? Math.max(1, st.speed + o.n.v) : 1, t = o ? (o.d - sim.dims.len) / close : Infinity;
-      if (o && o.d < 520 && t < 7) { msg = '✕ 対向車 ' + Math.max(0, t).toFixed(1) + ' 秒　待って'; cls = 'ng'; }
-      else if (o && o.d < 520 && t < 12) { msg = '⚠ 対向車 ' + t.toFixed(0) + ' 秒'; cls = 'warn'; }
-      else if (yAhead && yAhead < 200) { msg = '⚠ ' + yAhead + ' m 先から追い越し禁止'; cls = 'warn'; }
-      else { msg = '✓ 追い越しOK' + (o && o.d < 900 ? '　対向 ' + Math.round(o.d / 50) * 50 + 'm' : ''); cls = 'ok'; }
+      if (o && o.d < 520 && t < 7) { msg = JE('✕ 対向車 ', '✕ Oncoming ') + Math.max(0, t).toFixed(1) + JE(' 秒　待って', ' s · wait'); cls = 'ng'; }
+      else if (o && o.d < 520 && t < 12) { msg = JE('⚠ 対向車 ', '⚠ Oncoming ') + t.toFixed(0) + JE(' 秒', ' s'); cls = 'warn'; }
+      else if (yAhead && yAhead < 200) { msg = JE('⚠ ', '⚠ No passing in ') + yAhead + JE(' m 先 追越し禁止', ' m'); cls = 'warn'; }
+      else { msg = JE('✓ 追い越しOK', '✓ OK to pass') + (o && o.d < 900 ? JE('　対向 ', ' · car ') + Math.round(o.d / 50) * 50 + 'm' : ''); cls = 'ok'; }
     }
     if (ft.textContent !== msg) ft.textContent = msg;
     ft.className = 'rd-f ' + cls;
     const RU = R13.rules;
     const reg = RU ? st.regCount % RU.REG_EVERY : 0, sig = RU ? st.sigCount % RU.SIGNAL_EVERY : 0;
-    const m2 = '線越え ' + reg + '/' + (RU ? RU.REG_EVERY : 8) + '　信号無視 ' + sig + '/' + (RU ? RU.SIGNAL_EVERY : 5) + (st.pedHits ? '　人身 ' + st.pedHits : '');
+    const m2 = JE('線越え ', 'Line ') + reg + '/' + (RU ? RU.REG_EVERY : 8) + JE('　信号無視 ', ' · Light ') + sig + '/' + (RU ? RU.SIGNAL_EVERY : 5) + (st.pedHits ? JE(' 🚶', ' · 🚶') + st.pedHits : '');
     if (ft2.textContent !== m2) ft2.textContent = m2;
 
     // 図

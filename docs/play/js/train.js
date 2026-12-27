@@ -3,12 +3,13 @@
    車両は実在の形式の写しではなく、このゲームの色（さくらんぼ色・稲穂色）。 */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13 = G.R13 || {}, RT = R13.route; if (!RT) return;
   const CAR = 20.4, PTS = 200, NEED = 5;
   // a〜b：線路が道に沿う範囲。off：路肩からの距離。lead：並んで走るとき、車より前に見える距離（m）
   const LINES = [
-    { id: 'aterazawa', name: '左沢線', a: 9040, b: 10480, side: -1, off: 36, lead: 85, v: 15.6, cars: 2, livery: 'cherry' },
-    { id: 'uetsu', name: '羽越本線', a: 30150, b: 32170, side: 1, off: 50, lead: 105, v: 19.0, cars: 5, livery: 'rice' }
+    { id: 'aterazawa', name: JE('左沢線', 'Aterazawa Line'), a: 9040, b: 10480, side: -1, off: 36, lead: 85, v: 15.6, cars: 2, livery: 'cherry' },
+    { id: 'uetsu', name: JE('羽越本線', 'Uetsu Main Line'), a: 30150, b: 32170, side: 1, off: 50, lead: 105, v: 19.0, cars: 5, livery: 'rice' }
   ];
   function latAt(L, s) { return L.side * (RT.edgeW(Math.max(0, Math.min(RT.TOTAL - 1, L.a + 200)), L.side) + RT.SHOULDER + L.off); }
   function near(s, lat, r) { for (const L of LINES) if (s > L.a - 14 && s < L.b + 14 && (lat < 0) === (L.side < 0) && Math.abs(lat - latAt(L, s)) < 3.6 + (r || 0)) return true; return false; }

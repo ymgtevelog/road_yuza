@@ -2,9 +2,10 @@
    ゲーム自体は通信しない。リンクは端末の YouTube アプリまたはブラウザで開く。 */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13 = G.R13 || {};
-  const CHANNEL = { name: '山形イベログ', handle: '@ymgt_evelog', url: 'https://www.youtube.com/@ymgt_evelog' };
-  const PLAYLIST = { name: '山形たびめぐり音楽帳', url: 'https://www.youtube.com/playlist?list=PLCg-62_Qkruc' };
+  const CHANNEL = { name: JE('山形イベログ', 'Yamagata Evelog'), handle: '@ymgt_evelog', url: 'https://www.youtube.com/@ymgt_evelog' };
+  const PLAYLIST = { name: JE('山形たびめぐり音楽帳', 'Yamagata Journey Songbook'), url: 'https://www.youtube.com/playlist?list=PLCg-62_Qkruc' };
   // 市町村ソングの MV（ルートの並び順。自治体ソング／山形たびめぐり音楽帳_R112ピックアップ.xlsx より）
   const MV = {
     yamagata:  'https://www.youtube.com/watch?v=MbpH4DH5yM0',   // やまがた日和（びより）
@@ -37,8 +38,8 @@
     if (host && host.openUrl) { try { return host.openUrl(url) !== false; } catch (e) { return false; } }
     try { const w = G.open(url, '_blank', 'noopener'); return !!w || true; } catch (e) { return false; }
   }
-  const AREA = { yamagata: '村山', yamanobe: '村山', nakayama: '村山', sagae: '村山', oe: '村山', nishikawa: '村山',
-    tsuruoka: '庄内', mikawa: '庄内', shonai: '庄内', sakata: '庄内', yuza: '庄内' };
+  const AREA = { yamagata: JE('村山', 'Murayama'), yamanobe: JE('村山', 'Murayama'), nakayama: JE('村山', 'Murayama'), sagae: JE('村山', 'Murayama'), oe: JE('村山', 'Murayama'), nishikawa: JE('村山', 'Murayama'),
+    tsuruoka: JE('庄内', 'Shonai'), mikawa: JE('庄内', 'Shonai'), shonai: JE('庄内', 'Shonai'), sakata: JE('庄内', 'Shonai'), yuza: JE('庄内', 'Shonai') };
   const TUTORIAL = 'https://www.youtube.com/watch?v=udiu85Q-stQ';   // 操作説明の動画（約2分。山形ドライブ R13 と操作は共通）
   R13.music = { SITE: SITE, TITLE: TITLE, CHANNEL: CHANNEL, PLAYLIST: PLAYLIST, PRIVACY: PRIVACY, TUTORIAL: TUTORIAL, MV: MV, AREA: AREA, allowed: allowed, open: open };
   if (typeof module !== 'undefined') module.exports = R13;

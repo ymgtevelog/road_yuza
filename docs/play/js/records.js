@@ -1,6 +1,7 @@
 /* records.js — ドライバー登録、コース別記録、総合順位、図鑑、設定、保存と消去 */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13 = G.R13 || {};
 
   const KEY = 'rty.data.v1';
@@ -10,6 +11,7 @@
 
   const DEFAULT_SETTINGS = {
     steer: 'tilt', sens: 1.0, invert: false, quality: 'standard', scenery: 'journey',
+    lang: 'auto',  // 画面の言語：auto＝端末に合わせる / ja / en（i18n.js）
     bgm: true, se: true, vibe: true, shake: true, view: 'chase',
     season: 'autumn', assist: false, speedWarn: false, tutorialDone: false, bgmMode: 'town',
     card: 'full',  // 名所カード：full=イラスト付き / brief=最初だけイラスト / name=名前だけ
@@ -120,11 +122,11 @@
   function getDriver(name) { return getData().drivers[name] || null; }
   function addDriver(raw) {
     const n = normalizeName(raw);
-    if (!n) return { ok: false, error: 'アルファベットA～Zの1～16文字で入力してください。' };
+    if (!n) return { ok: false, error: JE('アルファベットA～Zの1～16文字で入力してください。', 'Enter 1–16 letters (A–Z).') };
     const d = getData();
     if (d.drivers[n]) return { ok: true, name: n, existing: true };
     if (Object.keys(d.drivers).length >= MAX_DRIVERS)
-      return { ok: false, error: '登録は最大20名です。既存の名前を整理してください。' };
+      return { ok: false, error: JE('登録は最大20名です。既存の名前を整理してください。', 'Up to 20 drivers can be registered. Please remove one first.') };
     d.drivers[n] = newDriver(n);
     save();
     return { ok: true, name: n };

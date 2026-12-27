@@ -6,6 +6,7 @@
    場所は route-data.js の WORK。描くのは roadwork-view.js。 */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13 = G.R13 || {}, RT = R13.route; if (!RT || !RT.WORK) return;
   const W = RT.WORK, NEAR = 330, GREEN = 15, YEL = 2, OPP = 9, PASS = 1.75;          // PASS：通り道の中心（道路の中心線から右へ）
   function smooth(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
@@ -55,7 +56,7 @@
     // 停止線を越えた
     const f0 = prevS + half, f1 = st.s + half;
     if (f0 < W.sA && f1 >= W.sA) {
-      if (state(sim, 1) === 2) { w.red = 1; st.sigCount++; sim.comboReset('signal'); const caught = R13.rules.signalCaught(st.sigCount) || !!(R13.events && R13.events.patrolNear(sim)); sim.emit('violation', { kind: 'signal', count: st.sigCount, caught: caught }); if (caught) sim._police('信号無視（片側交互通行）', R13.rules.SCORE.PEN_SIGNAL); }
+      if (state(sim, 1) === 2) { w.red = 1; st.sigCount++; sim.comboReset('signal'); const caught = R13.rules.signalCaught(st.sigCount) || !!(R13.events && R13.events.patrolNear(sim)); sim.emit('violation', { kind: 'signal', count: st.sigCount, caught: caught }); if (caught) sim._police(JE('信号無視（片側交互通行）', 'Ran a red light (one-lane roadwork)'), R13.rules.SCORE.PEN_SIGNAL); }
       else if (w.wait > 1 && !w.paid) { w.paid = 1; sim.addScore(R13.rules.SCORE.SIGNAL_WAIT, 'signal'); sim.emit('signalBonus', { pts: R13.rules.SCORE.SIGNAL_WAIT }); sim._missionDone('signal'); }
     }
     if (inside(st.s)) {
@@ -64,7 +65,7 @@
       if (st.x < lim) { st.x = lim; if (sim.vx < 0) sim.vx = Math.min(1.6, -sim.vx * 0.3 + 0.5); if (st.speed > 1.5 && !w.cool) { w.cool = 1.1; w.hit++; st.dur = Math.max(0, st.dur - 6); st.speed *= 0.72; sim.comboReset('cone'); if (R13.imoni) R13.imoni.bump(sim, 3.5); sim.emit('work', { what: 'cone', s: st.s }); } }
     } else if (w.in && st.s >= W.t1 && !w.done) {
       w.done = 1; const E = st.ev, ok = !w.red && !w.hit && w.max <= 47; if (E) { E.n++; if (ok) E.ok++; }
-      if (ok && R13.events) R13.events.reward(sim, 'work', '🚧 片側交互通行を、ルールどおり通過'); else sim.emit('road', { k: 'work', what: 'ng', text: w.red ? '赤信号の間は、停止線で待とう' : (w.hit ? 'コーンに沿って、右へゆったり寄ろう' : '工事の区間は 40 km/h 以下で'), cls: 'info' }); sim.requestSave = true;
+      if (ok && R13.events) R13.events.reward(sim, 'work', JE('🚧 片側交互通行を、ルールどおり通過', '🚧 Went through the one-lane work zone by the rules')); else sim.emit('road', { k: 'work', what: 'ng', text: w.red ? JE('赤信号の間は、停止線で待とう', 'While the light is red, wait at the stop line') : (w.hit ? JE('コーンに沿って、右へゆったり寄ろう', 'Follow the cones and ease over to the right') : JE('工事の区間は 40 km/h 以下で', 'Keep to 40 km/h or less in the work zone')), cls: 'info' }); sim.requestSave = true;
     }
   }
 
@@ -83,10 +84,10 @@
   // 画面の案内（HUD の1件）
   function alert(sim) {
     if (!active(sim)) return null; const st = sim.st, d = W.sA - st.s - sim.dims.len / 2; if (d > 340 || st.s > W.t1) return null;
-    if (d <= 0) return { cls: 'yel', icon: '🚧', text: st.speed * 3.6 > 45 ? '工事区間　40 km/h 以下に' : 'コーンに沿って、右の車線をゆっくり' };
-    const s = state(sim, 1), w = sim._work; if (d > 210) return { cls: 'yel', icon: '🚧', text: 'この先 片側交互通行', d: d };
-    if (s === 2) return { cls: 'red', icon: '🚧', text: '赤　停止線で待とう' + (w && w.est > 0.4 ? '　あと ' + Math.ceil(w.est) + ' 秒' : ''), d: d }; if (s === 1) return { cls: 'red', icon: '🚧', text: 'まもなく赤　止まろう', d: d };
-    return { cls: 'green', icon: '🚧', text: '青　右へ寄って通ろう', d: d };
+    if (d <= 0) return { cls: 'yel', icon: '🚧', text: st.speed * 3.6 > 45 ? JE('工事区間　40 km/h 以下に', 'Work zone · slow to 40 km/h') : JE('コーンに沿って、右の車線をゆっくり', 'Follow the cones, right lane, slowly') };
+    const s = state(sim, 1), w = sim._work; if (d > 210) return { cls: 'yel', icon: '🚧', text: JE('この先 片側交互通行', 'One-lane traffic ahead'), d: d };
+    if (s === 2) return { cls: 'red', icon: '🚧', text: JE('赤　停止線で待とう', 'Red · wait at the line') + (w && w.est > 0.4 ? JE('　あと ', ' · ') + Math.ceil(w.est) + JE(' 秒', ' s') : ''), d: d }; if (s === 1) return { cls: 'red', icon: '🚧', text: JE('まもなく赤　止まろう', 'Red soon · stop'), d: d };
+    return { cls: 'green', icon: '🚧', text: JE('青　右へ寄って通ろう', 'Green · go, keep right'), d: d };
   }
 
   R13.roadwork = { alert: alert, W: W, NEAR: NEAR, shift: shift, inside: inside, coneX: coneX, active: active, state: state, tick: tick, stopGap: stopGap, laneX: laneX, limit: limit, blocks: blocks, assistX: assistX };

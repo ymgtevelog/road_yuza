@@ -556,7 +556,7 @@
     if (course.legs) { course.legs.forEach(function (l) { segs.push({ region: regionAt(l.a + 1).id, name: l.name, start: l.a, end: l.b, length: l.b - l.a }); }); return segs; }
     REGIONS.forEach(function (r) {
       const a = Math.max(r.start, course.start), b = Math.min(r.end, course.end);
-      if (b - a > 1) segs.push({ region: r.id, name: r.name, start: a, end: b, length: b - a });
+      if (b - a > 1) segs.push({ region: r.id, name: r.name, ui: r.ui, start: a, end: b, length: b - a });
     });
     return segs;
   }

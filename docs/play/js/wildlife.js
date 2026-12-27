@@ -5,12 +5,13 @@
    通りかかると「発見」で加点（シミュレーションが判定）。見た目は renderer に重ねて描く。 */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13 = G.R13 || {};
 
   const KINDS = {
-    serow: { name: 'ニホンカモシカ', icon: '🐐', pts: 120, note: '国の特別天然記念物。月山の森にすむ、ヤギに近いウシ科の動物' },
-    heron: { name: 'シラサギ', icon: '🐦', pts: 50, note: '田んぼでカエルや小魚をねらう白い鳥' },
-    swan: { name: '白鳥', icon: '🦢', pts: 80, note: 'シベリアから渡ってくるオオハクチョウ。酒田の最上川は日本有数の飛来地' }
+    serow: { name: JE('ニホンカモシカ', 'Japanese serow'), icon: '🐐', pts: 120, note: JE('国の特別天然記念物。月山の森にすむ、ヤギに近いウシ科の動物', 'A goat-like animal of the forests of Mt. Gassan, and a Special Natural Monument of Japan') },
+    heron: { name: JE('シラサギ', 'White egret'), icon: '🐦', pts: 50, note: JE('田んぼでカエルや小魚をねらう白い鳥', 'Hunting frogs and small fish in the rice paddies') },
+    swan: { name: JE('白鳥', 'Swans'), icon: '🦢', pts: 80, note: JE('シベリアから渡ってくるオオハクチョウ。酒田の最上川は日本有数の飛来地', 'Whooper swans from Siberia. The Mogami River in Sakata is one of their great wintering places in Japan') }
   };
   // 出会える場所（道路上の距離 s）。カモシカはトンネルの手前と先の山側（どちらも右）
   // 擁壁とスノーシェッドのない、森が道まで下りている所

@@ -17,11 +17,12 @@
    プログラムを解析すれば作れてしまう。高得点の紹介など大事な場面では、運営による追加の確認（画面録画など）と組み合わせる。 */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13 = G.R13 || {};
   const VERSION = 'R13V2';
   // このソフトの記号とバージョン（versionCode）。バージョンを上げるときはここも直す（build.sh の VER と同じ）
   const GAME = 'RTY', VERSION_CODE = 100;
-  const GAMES = { YD3: '山形ドライブ R13', RTY: 'The Road to YUZA（山形ドライブ R112）' };
+  const GAMES = { YD3: JE('山形ドライブ R13', 'Yamagata Drive R13'), RTY: JE('The Road to YUZA（山形ドライブ R112）', 'The Road to YUZA (Yamagata Drive R112)') };
   const PAGE = 'https://ymgtevelog.github.io/road_yuza/v/';
 
   // ---------------------------------------------------------------- SHA-256（同期・依存なし）
@@ -122,7 +123,7 @@
     return {
       ok: ok, format: true, code: code,
       score: parseInt(m[1], 10), year: +m[2], month: +m[3], day: +m[4],
-      time: +m[5] * 3600 + +m[6] * 60 + +m[7] + +m[8] / 100, timeText: (+m[5] ? +m[5] + '時間' : '') + +m[6] + '分' + m[7] + '秒' + m[8],
+      time: +m[5] * 3600 + +m[6] * 60 + +m[7] + +m[8] / 100, timeText: (+m[5] ? +m[5] + JE('時間', ' h ') : '') + +m[6] + JE('分', ' min ') + m[7] + JE('秒', '.') + m[8],
       name: name, game: m[10], gameName: GAMES[m[10]] || null, versionCode: +m[11], versionText: vcText(m[11])
     };
   }

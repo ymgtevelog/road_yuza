@@ -7,64 +7,65 @@
    荷を預ける「芋煮銀行」と、ゴールの芋煮会はゲーム用の架空の設定。 */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13 = G.R13 || {}, RT = R13.route;
 
   const LIST = ['imoni', 'cherry', 'snow', 'rice'];
   // 道の上で集める物（荷ごとに5種類。芋煮の具材は imoni.js）
   const KINDS = {
-    sato:     { name: '佐藤錦',       note: '東根市の佐藤栄助さんが育てた、さくらんぼの代表' },
-    shuho:    { name: '紅秀峰',       note: '山形県が育てた、大粒で甘いおそめの品種' },
-    sayaka:   { name: '紅さやか',     note: '山形県生まれ。いちばん早くとれる' },
-    napoleon: { name: 'ナポレオン',   note: '佐藤錦の親にあたる、昔からの品種' },
-    beniou:   { name: 'やまがた紅王', note: '紅秀峰から生まれた、とびきり大きな品種' },
-    baketsu:  { name: 'バケツの帽子', note: '雪だるまの帽子に' },
-    ninjin:   { name: 'にんじんの鼻', note: 'これで顔がきまる' },
-    sumi:     { name: '炭の目',       note: '黒くて丸い、つぶらな目' },
-    muffler:  { name: 'マフラー',     note: '溶けそうでも、おしゃれに' },
-    tebukuro: { name: '手ぶくろ',     note: '枝の手に、はめてあげよう' },
-    ume:      { name: '梅干し',       note: 'おにぎりの定番' },
-    sake:     { name: '鮭',           note: '遊佐の月光川は、秋に鮭がのぼる川' },
-    nori:     { name: 'のり',         note: 'ぱりっと巻いて' },
-    yakimiso: { name: 'みそ',         note: '庄内には、みそおにぎりを青菜漬で包んであぶる「弁慶めし」がある' },
-    seisai:   { name: '青菜漬',       note: '「せいさいづけ」。山形の冬の漬物' }
+    sato:     { name: JE('佐藤錦', 'Sato Nishiki'),       note: JE('東根市の佐藤栄助さんが育てた、さくらんぼの代表', 'Bred by Eisuke Sato of Higashine, the classic Yamagata cherry') },
+    shuho:    { name: JE('紅秀峰', 'Beni Shuho'),       note: JE('山形県が育てた、大粒で甘いおそめの品種', 'A large, sweet late cherry bred in Yamagata') },
+    sayaka:   { name: JE('紅さやか', 'Beni Sayaka'),     note: JE('山形県生まれ。いちばん早くとれる', 'Bred in Yamagata, the first to ripen') },
+    napoleon: { name: JE('ナポレオン', 'Napoleon'),   note: JE('佐藤錦の親にあたる、昔からの品種', 'An old favorite and a parent of Sato Nishiki') },
+    beniou:   { name: JE('やまがた紅王', 'Yamagata Beniou'), note: JE('紅秀峰から生まれた、とびきり大きな品種', 'Born from Beni Shuho, an extra-large cherry') },
+    baketsu:  { name: JE('バケツの帽子', 'Bucket hat'), note: JE('雪だるまの帽子に', 'A hat for the snowman') },
+    ninjin:   { name: JE('にんじんの鼻', 'Carrot nose'), note: JE('これで顔がきまる', 'Now it has a face') },
+    sumi:     { name: JE('炭の目', 'Charcoal eyes'),       note: JE('黒くて丸い、つぶらな目', 'Round, black and bright') },
+    muffler:  { name: JE('マフラー', 'Scarf'),     note: JE('溶けそうでも、おしゃれに', 'Stylish, even while melting') },
+    tebukuro: { name: JE('手ぶくろ', 'Mittens'),     note: JE('枝の手に、はめてあげよう', 'For its twig hands') },
+    ume:      { name: JE('梅干し', 'Pickled plum'),       note: JE('おにぎりの定番', 'The classic rice ball filling') },
+    sake:     { name: JE('鮭', 'Salmon'),           note: JE('遊佐の月光川は、秋に鮭がのぼる川', 'Salmon run up the Gakko River in Yuza every autumn') },
+    nori:     { name: JE('のり', 'Nori seaweed'),         note: JE('ぱりっと巻いて', 'Wrapped nice and crisp') },
+    yakimiso: { name: JE('みそ', 'Miso'),         note: JE('庄内には、みそおにぎりを青菜漬で包んであぶる「弁慶めし」がある', 'In Shonai, miso rice balls are wrapped in pickled greens and grilled: “Benkei-meshi”') },
+    seisai:   { name: JE('青菜漬', 'Pickled greens'),       note: JE('「せいさいづけ」。山形の冬の漬物', 'Seisai-zuke, Yamagata’s winter pickle') }
   };
 
   // phys：車への影響（1＝変わらない）。acc 加速、brk ブレーキ、hill 坂の重力、lat 曲がるときのふくらみ、fuel 燃費
   const NONE = { acc: 1, brk: 1, hill: 1, lat: 1, fuel: 1 };
   const DEF = {
     imoni: {
-      name: '芋煮', icon: '🍲', bar: '芋煮', title: '芋煮をとどけよう', tag: 'こぼさない', phys: NONE,
-      tip: '急ブレーキ・急発進・急ハンドルで汁がこぼれます。',
-      intro: function (goal) { return '芋煮銀行から預かった大鍋を' + goal + 'へ。急ブレーキ・急ハンドルでこぼれます。道の上の具材も集めよう'; },
-      third: 'こぼさず運ぶ', lost: '芋煮がこぼれた', gain: '汁', left: '残った汁', item: '具材', setWord: 'の具材がそろった！',
-      goal: '芋煮会', unit: '杯', done: 'くばれました', limit: 8
+      name: JE('芋煮', 'Imoni'), icon: '🍲', bar: JE('芋煮', 'Imoni'), title: JE('芋煮をとどけよう', 'Deliver the imoni!'), tag: JE('こぼさない', 'Don’t spill it'), phys: NONE,
+      tip: JE('急ブレーキ・急発進・急ハンドルで汁がこぼれます。', 'Hard braking, fast starts and sharp steering spill the broth.'),
+      intro: function (goal) { return JE('芋煮銀行から預かった大鍋を', 'Carry the big pot from Imoni Bank to ') + goal + JE('へ。急ブレーキ・急ハンドルでこぼれます。道の上の具材も集めよう', '. Hard braking and sharp steering spill it. Collect the ingredients on the road, too'); },
+      third: JE('こぼさず運ぶ', 'No spills'), lost: JE('芋煮がこぼれた', 'Imoni spilled'), gain: JE('汁', 'Broth'), left: JE('残った汁', 'Broth left'), item: JE('具材', 'Ingredients'), setWord: JE('の具材がそろった！', ' ingredients complete!'),
+      goal: JE('芋煮会', 'Imoni party'), unit: JE('杯', 'bowls'), done: JE('くばれました', 'served'), limit: 8
     },
     cherry: {
-      name: 'さくらんぼ', icon: '🍒', bar: '果実', title: 'さくらんぼをとどけよう', tag: '揺らさない', phys: NONE,
-      tip: 'カーブの速さと、でこぼこの揺れで傷みます。ブレーキには少し強い荷です。',
-      intro: function (goal) { return '木箱に並べたさくらんぼを' + goal + 'へ。カーブは推奨速度で、ゆったりと。道の端のでこぼこや、70 km/h をこえる振動でも傷みます'; },
-      third: '傷めず運ぶ', lost: 'さくらんぼが傷んだ', gain: '果実', left: 'きれいな実', item: '集めた品種', setWord: '5品種の詰め合わせができた！',
-      goal: '芋煮会のデザート', unit: 'パック', done: 'とどきました', limit: 8,
-      sub: '5つの品種', set: ['sato', 'shuho', 'sayaka', 'napoleon', 'beniou'],
-      ranks: ['粒ぞろい！ つやつやのまま届きました', '「まっかだね」と、みんな笑顔', '少し傷んだけれど、甘さはそのまま', '傷んだ実は、ジャムにしました', 'ほとんどジャムに…。次はカーブをゆっくり']
+      name: JE('さくらんぼ', 'Cherries'), icon: '🍒', bar: JE('果実', 'Fruit'), title: JE('さくらんぼをとどけよう', 'Deliver the cherries!'), tag: JE('揺らさない', 'Don’t shake it'), phys: NONE,
+      tip: JE('カーブの速さと、でこぼこの揺れで傷みます。ブレーキには少し強い荷です。', 'Fast bends and bumps bruise them. They can take a little more braking.'),
+      intro: function (goal) { return JE('木箱に並べたさくらんぼを', 'Carry the boxed cherries to ') + goal + JE('へ。カーブは推奨速度で、ゆったりと。道の端のでこぼこや、70 km/h をこえる振動でも傷みます', '. Ease through the bends at the advised speed. Bumps at the road’s edge and vibration above 70 km/h bruise them, too'); },
+      third: JE('傷めず運ぶ', 'No bruises'), lost: JE('さくらんぼが傷んだ', 'Cherries bruised'), gain: JE('果実', 'Fruit'), left: JE('きれいな実', 'Perfect cherries'), item: JE('集めた品種', 'Varieties'), setWord: JE('5品種の詰め合わせができた！', 'Five-variety gift box complete!'),
+      goal: JE('芋煮会のデザート', 'Dessert for the imoni party'), unit: JE('パック', 'packs'), done: JE('とどきました', 'delivered'), limit: 8,
+      sub: JE('5つの品種', 'Five varieties'), set: ['sato', 'shuho', 'sayaka', 'napoleon', 'beniou'],
+      ranks: [JE('粒ぞろい！ つやつやのまま届きました', 'Flawless! They arrived shiny and fresh'), JE('「まっかだね」と、みんな笑顔', '“So red!” Smiles all around'), JE('少し傷んだけれど、甘さはそのまま', 'A little bruised, but just as sweet'), JE('傷んだ実は、ジャムにしました', 'The bruised ones became jam'), JE('ほとんどジャムに…。次はカーブをゆっくり', 'Mostly jam… Take the bends slowly next time')]
     },
     snow: {
-      name: '月山の雪', icon: '⛄', bar: '雪', title: '月山の雪をとどけよう', tag: '溶ける前に', phys: NONE,
-      tip: '時間がたつほど溶けます。青信号をつないで、止まらずに走りましょう。',
-      intro: function (goal) { return '雪室で守っていた月山の雪だるまを' + goal + 'へ。時間がたつほど溶けます。青信号をつないで、止まらずに走ろう'; },
-      third: '溶かさず運ぶ', lost: '雪がくずれた', gain: '雪', left: '残った雪', item: '集めた部品', setWord: '雪だるまの身じたくが完成！',
-      goal: '海辺の雪だるま', unit: '人', done: 'と記念写真', limit: null,
-      sub: '身じたくの5つ', set: ['baketsu', 'ninjin', 'sumi', 'muffler', 'tebukuro'],
-      ranks: ['月山から、そのまま来たみたい！', '海辺の子どもたちが大よろこび', '少し小さくなったけれど、にっこり', '手のひらにのる大きさで到着', 'バケツの水に…。次は止まらずに走ろう']
+      name: JE('月山の雪', 'Gassan snow'), icon: '⛄', bar: JE('雪', 'Snow'), title: JE('月山の雪をとどけよう', 'Deliver the Gassan snow!'), tag: JE('溶ける前に', 'Before it melts'), phys: NONE,
+      tip: JE('時間がたつほど溶けます。青信号をつないで、止まらずに走りましょう。', 'It melts as time goes by. Link the green lights and keep rolling.'),
+      intro: function (goal) { return JE('雪室で守っていた月山の雪だるまを', 'Carry the snowman from Mt. Gassan’s snow cellar to ') + goal + JE('へ。時間がたつほど溶けます。青信号をつないで、止まらずに走ろう', '. It melts as time goes by, so link the green lights and keep rolling'); },
+      third: JE('溶かさず運ぶ', 'Don’t let it melt'), lost: JE('雪がくずれた', 'Snow crumbled'), gain: JE('雪', 'Snow'), left: JE('残った雪', 'Snow left'), item: JE('集めた部品', 'Parts'), setWord: JE('雪だるまの身じたくが完成！', 'The snowman is fully dressed!'),
+      goal: JE('海辺の雪だるま', 'Snowman by the sea'), unit: JE('人', 'people'), done: JE('と記念写真', 'posed for a photo'), limit: null,
+      sub: JE('身じたくの5つ', 'Five things to wear'), set: ['baketsu', 'ninjin', 'sumi', 'muffler', 'tebukuro'],
+      ranks: [JE('月山から、そのまま来たみたい！', 'As if it came straight from the mountain!'), JE('海辺の子どもたちが大よろこび', 'The children on the beach are thrilled'), JE('少し小さくなったけれど、にっこり', 'A bit smaller, but still smiling'), JE('手のひらにのる大きさで到着', 'It arrived palm-sized'), JE('バケツの水に…。次は止まらずに走ろう', 'Just a bucket of water… Keep rolling next time')]
     },
     rice: {
-      name: '米俵', icon: '🌾', bar: '米俵', title: '米俵をとどけよう', tag: '早めのブレーキ', phys: { acc: 0.66, brk: 0.58, hill: 1.32, lat: 1.28, fuel: 1.18 },
-      tip: '重くて止まりにくく、曲がるとふくらみます。横に振ると荷くずれします。',
-      intro: function (goal) { return '山形の米をつめた俵を' + goal + 'へ。重いので、止まるのも曲がるのも早めに。横に振ると荷くずれします'; },
-      third: '荷くずれなし', lost: '荷くずれ', gain: '米', left: 'きれいな俵', item: '集めた具', setWord: 'おにぎりの具がそろった！',
-      goal: '芋煮会のおにぎり', unit: 'こ', done: 'にぎれました', limit: 8,
-      sub: 'おにぎりの具', set: ['ume', 'sake', 'nori', 'yakimiso', 'seisai'],
-      ranks: ['ほかほかの山盛り！ おかわり続出', '芋煮のおともに大人気', 'みんなに1こずつ行きわたりました', 'ちょっと小さめのおにぎりに', '俵がくずれて数こだけ…。カーブは手前で減速を']
+      name: JE('米俵', 'Rice bales'), icon: '🌾', bar: JE('米俵', 'Rice'), title: JE('米俵をとどけよう', 'Deliver the rice!'), tag: JE('早めのブレーキ', 'Brake early'), phys: { acc: 0.66, brk: 0.58, hill: 1.32, lat: 1.28, fuel: 1.18 },
+      tip: JE('重くて止まりにくく、曲がるとふくらみます。横に振ると荷くずれします。', 'Heavy: slow to stop and wide in the bends. Swinging sideways shifts the bales.'),
+      intro: function (goal) { return JE('山形の米をつめた俵を', 'Carry the bales of Yamagata rice to ') + goal + JE('へ。重いので、止まるのも曲がるのも早めに。横に振ると荷くずれします', '. They are heavy, so brake and turn early. Swinging sideways shifts the load'); },
+      third: JE('荷くずれなし', 'No shifting'), lost: JE('荷くずれ', 'Load shifted'), gain: JE('米', 'Rice'), left: JE('きれいな俵', 'Intact bales'), item: JE('集めた具', 'Fillings'), setWord: JE('おにぎりの具がそろった！', 'All the rice ball fillings found!'),
+      goal: JE('芋煮会のおにぎり', 'Rice balls for the imoni party'), unit: JE('こ', 'rice balls'), done: JE('にぎれました', 'made'), limit: 8,
+      sub: JE('おにぎりの具', 'Rice ball fillings'), set: ['ume', 'sake', 'nori', 'yakimiso', 'seisai'],
+      ranks: [JE('ほかほかの山盛り！ おかわり続出', 'A steaming mountain of them! Everyone wants seconds'), JE('芋煮のおともに大人気', 'A big hit alongside the imoni'), JE('みんなに1こずつ行きわたりました', 'Just enough for one each'), JE('ちょっと小さめのおにぎりに', 'On the small side'), JE('俵がくずれて数こだけ…。カーブは手前で減速を', 'The bales fell apart, so only a few… Slow down before the bends')]
     }
   };
   LIST.forEach(function (k) { DEF[k].id = k; });
@@ -105,7 +106,7 @@
   // 雪は「その章をすいすい走ったときに溶ける量」を季節ごとに見込んで決める。PAR：章のめやすの秒数（涼しい区間は短く数える）
   const PAR = { c1: 300, c2: 700, c3: 285, c4: 345, c5: 680, c6: 370 };
   function limit(pot, chapterId, season) { const d = of(pot); if (d.limit != null) return d.limit; return Math.round((MELT[season] || MELT.autumn) * (PAR[chapterId] || 300) * 10) / 10; }
-  function checkText(pot, chapterId, season) { return of(pot).third + '（−' + String(limit(pot, chapterId, season)).replace(/\.0$/, '') + '% まで）'; }
+  function checkText(pot, chapterId, season) { return of(pot).third + JE('（−', ' (max −') + String(limit(pot, chapterId, season)).replace(/\.0$/, '') + JE('% まで）', '%)'); }
 
   R13.cargo = { LIST: LIST, KINDS: KINDS, def: def, of: of, valid: valid, chosen: chosen, loss: loss, melt: melt, hit: hit, phys: phys, limit: limit, checkText: checkText, PAR: PAR, MELT: MELT, NONE: NONE };
   if (typeof module !== 'undefined') module.exports = R13;

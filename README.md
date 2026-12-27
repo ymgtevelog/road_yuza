@@ -2,9 +2,11 @@
 
 山形市の文翔館から月山を越えて、遊佐町の十六羅漢岩まで。国道112号・7号の 11 市町村をめぐる 3D ドライブゲームです（「[山形ドライブ R13](https://github.com/ymgtevelog/yamagata_r13)」の続編）。
 芋煮・さくらんぼ・月山の雪・米俵から荷を選んで、遊佐まで運びます。見せ場だけを走る「5分のおためし便」もあります。
-無料・広告なし・アプリ内購入なし。iPhone・Android のブラウザで遊べます。
+無料・広告なし・アプリ内購入なし。iPhone・Android のブラウザで遊べます。画面の文字は日本語と英語です。
 
-> **公開の準備中です。** 次の「ブラウザで遊ぶ」「ゲームの紹介」のページは、公開を始めるまで開けません。
+**In English:** a free 3D driving game from Yamagata City over Mt. Gassan to the Juroku Rakan Rocks in Yuza, on the Sea of Japan coast of northern Japan. No ads, no purchases. Menus and guides are in English; road signs, shops and vehicles stay in Japanese. Play: https://ymgtevelog.github.io/road_yuza/play/?lang=en · About: https://ymgtevelog.github.io/road_yuza/#en
+
+> 公開に向けて作りこみ中です。内容は変わることがあります。
 
 - ブラウザで遊ぶ：https://ymgtevelog.github.io/road_yuza/play/
 - ゲームの紹介：https://ymgtevelog.github.io/road_yuza/

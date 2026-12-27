@@ -1,25 +1,26 @@
 /* journey.js — コース、ミッション、コンボ */
 (function (G) {
   'use strict';
+  const JE = (G.R13 && G.R13.JE) || function (ja) { return ja; };      // 画面の言葉：JE('日本語', 'English')（i18n.js）
   const R13 = G.R13 = G.R13 || {};
 
   const MISSION_DEFS = {
-    careful: { title: '丁寧な連続走行', icon: '🛣' },
-    fuel:    { title: '区間燃費',       icon: '⛽' },
-    combo:   { title: 'コンボ',         icon: '✨' },
-    signal:  { title: '信号待ち',       icon: '🚦' },
-    souvenir:{ title: 'おみやげ',       icon: '🎁' },
-    refuel:  { title: '給油',           icon: '🛢' },
-    town:    { title: '次のまち',       icon: '🏘' },
-    corner:  { title: 'コーナリング',   icon: '↪' },
-    climb:   { title: '登坂車線',       icon: '⛰' },
-    turn:    { title: '右左折',         icon: '↰' },
-    truck:   { title: '配送トラック',   icon: '🚚' },
-    bus:     { title: '芋煮交通',       icon: '🚌' },
-    vista:   { title: '絶景ポイント',   icon: '🏞' },
-    wild:    { title: '生きもの',       icon: '🐾' },
-    wave:    { title: 'グリーンウェーブ', icon: '🚦' },
-    event:   { title: '道の出来事',     icon: '🚑' }
+    careful: { title: JE('丁寧な連続走行', 'Careful streak'), icon: '🛣' },
+    fuel:    { title: JE('区間燃費', 'Section economy'),       icon: '⛽' },
+    combo:   { title: JE('コンボ', 'Combo'),         icon: '✨' },
+    signal:  { title: JE('信号待ち', 'Red light'),       icon: '🚦' },
+    souvenir:{ title: JE('おみやげ', 'Souvenir'),       icon: '🎁' },
+    refuel:  { title: JE('給油', 'Refuel'),           icon: '🛢' },
+    town:    { title: JE('次のまち', 'Next town'),       icon: '🏘' },
+    corner:  { title: JE('コーナリング', 'Cornering'),   icon: '↪' },
+    climb:   { title: JE('登坂車線', 'Climbing lane'),       icon: '⛰' },
+    turn:    { title: JE('右左折', 'Turning'),         icon: '↰' },
+    truck:   { title: JE('配送トラック', 'Delivery trucks'),   icon: '🚚' },
+    bus:     { title: JE('芋煮交通', 'Imoni Kotsu bus'),       icon: '🚌' },
+    vista:   { title: JE('絶景ポイント', 'Scenic views'),   icon: '🏞' },
+    wild:    { title: JE('生きもの', 'Wildlife'),       icon: '🐾' },
+    wave:    { title: JE('グリーンウェーブ', 'Green wave'), icon: '🚦' },
+    event:   { title: JE('道の出来事', 'Road events'),     icon: '🚑' }
   };
   const MISSION_BONUS = 800;
 
@@ -29,22 +30,22 @@
 
   function missionText(m) {
     switch (m.id) {
-      case 'careful': return m.target.toLocaleString('ja-JP') + ' mを違反・事故なく連続走行';
-      case 'fuel': return '1区間で燃費 8 km/L以上';
-      case 'combo': return 'ドライブコンボ 1.1倍に到達';
-      case 'signal': return '赤信号で待ってから青で出発';
-      case 'wave': return '止まらずに、青信号を3つ続けて通過';
-      case 'souvenir': return '道の駅でおみやげを1つ取得';
-      case 'refuel': return '給油所で1回給油';
-      case 'town': return '新しい地域へ到達';
-      case 'corner': return 'カーブを ' + m.target + ' 回きれいに抜ける';
-      case 'climb': return '登坂車線で1台追い越す';
-      case 'turn': return '交差点を丁寧に右左折';
-      case 'truck': return '配送トラック（庄内青果便・鮮魚便・米穀便）を追い越す';
-      case 'bus': return '山形市内のバス停から出る路線バスに道をゆずる';
-      case 'vista': return '絶景ポイントを ' + m.target + ' か所、安全運転で通過';
-      case 'event': return '道の出来事（救急車・農機・工事・横風など）を ' + m.target + ' つ、ていねいに通る';
-      case 'wild': return '沿道の生きものを ' + m.target + ' 回見つける';
+      case 'careful': return m.target.toLocaleString('ja-JP') + JE(' mを違反・事故なく連続走行', ' m in a row without a violation or accident');
+      case 'fuel': return JE('1区間で燃費 8 km/L以上', '8 km/L or better in one section');
+      case 'combo': return JE('ドライブコンボ 1.1倍に到達', 'Reach a 1.1× drive combo');
+      case 'signal': return JE('赤信号で待ってから青で出発', 'Wait at a red light, then go on green');
+      case 'wave': return JE('止まらずに、青信号を3つ続けて通過', 'Pass three green lights in a row without stopping');
+      case 'souvenir': return JE('道の駅でおみやげを1つ取得', 'Get a souvenir at a Michi-no-Eki');
+      case 'refuel': return JE('給油所で1回給油', 'Refuel once at a gas station');
+      case 'town': return JE('新しい地域へ到達', 'Reach a new town');
+      case 'corner': return JE('カーブを ', 'Take ') + m.target + JE(' 回きれいに抜ける', ' bends cleanly');
+      case 'climb': return JE('登坂車線で1台追い越す', 'Pass a car on a climbing lane');
+      case 'turn': return JE('交差点を丁寧に右左折', 'Make a careful turn at a junction');
+      case 'truck': return JE('配送トラック（庄内青果便・鮮魚便・米穀便）を追い越す', 'Pass a delivery truck (Shonai Produce, Fish or Rice)');
+      case 'bus': return JE('山形市内のバス停から出る路線バスに道をゆずる', 'Give way to a bus leaving its stop in Yamagata City');
+      case 'vista': return JE('絶景ポイントを ', 'Pass ') + m.target + JE(' か所、安全運転で通過', ' scenic views while driving safely');
+      case 'event': return JE('道の出来事（救急車・農機・工事・横風など）を ', 'Handle ') + m.target + JE(' つ、ていねいに通る', ' road events with care (ambulance, farm vehicle, roadwork, wind…)');
+      case 'wild': return JE('沿道の生きものを ', 'Spot roadside wildlife: ') + m.target + JE(' 回見つける', ' times');
     }
     return '';
   }

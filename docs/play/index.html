@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>ブラウザで遊ぶ｜The Road to YUZA（山形ドライブ R112・無料3Dドライブゲーム）</title>
+<title data-en="Play The Road to YUZA (free 3D driving game)">ブラウザで遊ぶ｜The Road to YUZA（山形ドライブ R112・無料3Dドライブゲーム）</title>
 <meta name="robots" content="noindex">
 <meta property="og:title" content="ブラウザで遊ぶ｜The Road to YUZA">
 <meta property="og:url" content="https://ymgtevelog.github.io/road_yuza/play/">
@@ -23,7 +23,7 @@
 <body>
 <canvas id="gl"></canvas>
 <div id="vignette" aria-hidden="true"></div>
-<div id="rotate-hint" aria-live="polite"><div><div class="rh-icon">📱↻</div><b>端末を横向きにしてください</b><small>このゲームは横向きで遊びます</small></div></div>
+<div id="rotate-hint" aria-live="polite"><div data-en='<div class="rh-icon">📱↻</div><b>Please turn your device sideways</b><small>This game is played in landscape</small>'><div class="rh-icon">📱↻</div><b>端末を横向きにしてください</b><small>このゲームは横向きで遊びます</small></div></div>
 <div id="confetti" aria-hidden="true"></div>
 
 <!-- ================= TITLE ================= -->
@@ -32,167 +32,169 @@
   <div class="title-place" id="title-place"></div>
   <div class="title-wrap">
     <div class="logo">
-      <div class="logo-shield three"><small>国道</small>112</div>
+      <div class="logo-shield three" data-en='<small>ROUTE</small>112'><small>国道</small>112</div>
       <div class="logo-text">
-        <p class="logo-kicker">山形ドライブ R112</p>
+        <p class="logo-kicker" data-en='Yamagata Drive R112'>山形ドライブ R112</p>
         <h1>The Road to <span>YUZA</span></h1>
-        <p class="logo-sub">山形から月山を越えて遊佐へ　11のまちをめぐる34 kmの旅</p>
+        <p class="logo-sub" data-en='From Yamagata over Mt. Gassan to Yuza · 11 towns, 34 km'>山形から月山を越えて遊佐へ　11のまちをめぐる34 kmの旅</p>
       </div>
     </div>
     <div class="best-row"><div class="best">BEST SCORE <b id="title-best">0</b></div>
-      <div class="season-pick" id="season-pick" aria-label="季節"></div></div>
+      <div class="season-pick" id="season-pick" aria-label="季節" data-en-aria-label="Season"></div></div>
     <button class="title-trip" id="title-trip" style="display:none"></button>
     <div class="title-buttons">
       <div class="row two go">
-        <button class="btn big primary" data-go="full">🚗 全行程で出発<small>山形 → 遊佐　34 km・約45分</small></button>
-        <button class="btn big trial" id="btn-trial">🎬 5分のおためし便<small>5つの名場面を続けて走る</small></button>
+        <button class="btn big primary" data-go="full" data-en='🚗 Full Route<small>Yamagata → Yuza · 34 km · 45 min</small>'>🚗 全行程で出発<small>山形 → 遊佐　34 km・約45分</small></button>
+        <button class="btn big trial" id="btn-trial" data-en='🎬 5-Minute Trial<small>Five highlights, back to back</small>'>🎬 5分のおためし便<small>5つの名場面を続けて走る</small></button>
       </div>
       <div class="row two">
-        <button class="btn big" data-nav="courses">⏱ 区間チャレンジ<small>月山越えなど 8～12 km</small></button>
-        <button class="btn big tut" id="btn-tutorial">🔰 練習ドライブ<small>操作とルールを約5分で</small></button>
+        <button class="btn big" data-nav="courses" data-en='⏱ Section Challenge<small>Mt. Gassan and more, 7–11 km</small>'>⏱ 区間チャレンジ<small>月山越えなど 7～11 km</small></button>
+        <button class="btn big tut" id="btn-tutorial" data-en='🔰 Practice Drive<small>Controls and rules in 5 min</small>'>🔰 練習ドライブ<small>操作とルールを約5分で</small></button>
       </div>
       <div class="row">
-        <button class="btn" data-nav="garage">🔧 ガレージ</button>
-        <button class="btn" data-nav="zukan">📖 山形図鑑</button>
-        <button class="btn" data-nav="records">🏆 記録</button>
-        <button class="btn" data-nav="settings">⚙ 設定</button>
-        <button class="btn" data-nav="howto">❔ 遊び方</button>
-        <button class="btn" data-nav="music">♪ 楽曲紹介</button>
+        <button class="btn" data-nav="garage" data-en='🔧 Garage'>🔧 ガレージ</button>
+        <button class="btn" data-nav="zukan" data-en='📖 Collection'>📖 山形図鑑</button>
+        <button class="btn" data-nav="records" data-en='🏆 Records'>🏆 記録</button>
+        <button class="btn" data-nav="settings" data-en='⚙ Settings'>⚙ 設定</button>
+        <button class="btn" data-nav="howto" data-en='❔ How to play'>❔ 遊び方</button>
+        <button class="btn" data-nav="music" data-en='♪ Music'>♪ 楽曲紹介</button>
       </div>
     </div>
   </div>
-  <div class="version" id="ver-line">The Road to YUZA ver 1.0.0　非公式・個人制作<br>オフライン・通信／広告／課金なし</div>
-  <div class="a2hs" id="a2hs"><b>📲 ホーム画面に追加すると全画面で遊べます</b><span>Safari の共有ボタン <i>⎙</i> →「ホーム画面に追加」</span><button type="button" id="a2hs-close" aria-label="閉じる">×</button></div>
+  <div class="version" id="ver-line" data-en='The Road to YUZA ver 1.0.0 · unofficial<br>Works offline · no ads, no purchases'>The Road to YUZA ver 1.0.0　非公式・個人制作<br>オフライン・通信／広告／課金なし</div>
+  <div class="a2hs" id="a2hs"><b data-en='📲 Add to your Home Screen to play full screen'>📲 ホーム画面に追加すると全画面で遊べます</b><span data-en='In Safari: Share <i>⎙</i> → “Add to Home Screen”'>Safari の共有ボタン <i>⎙</i> →「ホーム画面に追加」</span><button type="button" id="a2hs-close" aria-label="閉じる" data-en-aria-label="Close">×</button></div>
+  <button type="button" class="lang-pill" id="lang-btn" data-en='🌐 <span lang="ja">日本語</span>'>🌐 <span lang="en">English</span></button>
 </section>
 
 <!-- ================= COURSES ================= -->
 <section id="scr-courses" class="screen panel-screen">
-  <header><button class="back" data-nav="title">‹ 戻る</button><h2>区間チャレンジ</h2></header>
+  <header><button class="back" data-nav="title" data-en='‹ Back'>‹ 戻る</button><h2 data-en='Section Challenge'>区間チャレンジ</h2></header>
   <div id="course-list" class="card-grid"></div>
 </section>
 
 <!-- ================= DRIVER ================= -->
 <section id="scr-driver" class="screen panel-screen">
-  <header><button class="back" data-nav="back-driver">‹ 戻る</button><h2>ドライバー選択　<small id="driver-course"></small></h2></header>
+  <header><button class="back" data-nav="back-driver" data-en='‹ Back'>‹ 戻る</button><h2 data-en='Choose a driver <small id="driver-course"></small>'>ドライバー選択　<small id="driver-course"></small></h2></header>
   <div class="driver-body">
     <div class="driver-left">
       <div id="driver-list" class="chips"></div>
       <div class="newname">
-        <input id="name-input" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="NEW NAME (A～Z)">
-        <button class="btn primary" id="name-add">登録</button>
+        <input id="name-input" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="NEW NAME (A～Z)" data-en-placeholder="NEW NAME (A–Z)">
+        <button class="btn primary" id="name-add" data-en='Add'>登録</button>
       </div>
-      <p class="hint" id="name-hint">名前はアルファベットA～Zの1～16文字（最大20名）。大文字に統一して保存します。</p>
+      <p class="hint" id="name-hint" data-en='Names use 1–16 letters, A–Z (up to 20 drivers). Saved in capital letters.'>名前はアルファベットA～Zの1～16文字（最大20名）。大文字に統一して保存します。</p>
     </div>
-    <div class="driver-right" id="driver-detail"><p class="hint">名前を選ぶか、新しく登録してください。</p></div>
+    <div class="driver-right" id="driver-detail"><p class="hint" data-en='Choose a name, or register a new one.'>名前を選ぶか、新しく登録してください。</p></div>
   </div>
 </section>
 
 <!-- ================= GARAGE ================= -->
 <section id="scr-garage" class="screen panel-screen see-through">
-  <header><button class="back" data-nav="title">‹ 戻る</button><h2>ガレージ</h2><select id="garage-driver"></select></header>
+  <header><button class="back" data-nav="title" data-en='‹ Back'>‹ 戻る</button><h2 data-en='Garage'>ガレージ</h2><select id="garage-driver"></select></header>
   <div class="garage-body">
     <div class="garage-panel">
       <div id="garage-points" class="points"></div>
-      <h3>車種</h3><div id="garage-cars" class="car-list"></div>
-      <h3>車体色</h3><div id="garage-colors" class="swatches"></div>
-      <p class="hint">選択は次の新しい旅に適用されます。保存中の旅は開始時の車種と色で再開します。</p>
+      <h3 data-en='Car'>車種</h3><div id="garage-cars" class="car-list"></div>
+      <h3 data-en='Color'>車体色</h3><div id="garage-colors" class="swatches"></div>
+      <p class="hint" data-en='Your choice applies from your next new trip. A saved trip continues with the car and color it started with.'>選択は次の新しい旅に適用されます。保存中の旅は開始時の車種と色で再開します。</p>
     </div>
   </div>
 </section>
 
 <!-- ================= ZUKAN ================= -->
 <section id="scr-zukan" class="screen panel-screen">
-  <header><button class="back" data-nav="title">‹ 戻る</button><h2>山形図鑑 <small id="zukan-count"></small></h2></header>
+  <header><button class="back" data-nav="title" data-en='‹ Back'>‹ 戻る</button><h2 data-en='Collection <small id="zukan-count"></small>'>山形図鑑 <small id="zukan-count"></small></h2></header>
   <div class="zukan-body">
-    <h3>まちのスタンプ</h3><div id="zukan-stamps" class="stamps"></div>
-    <h3>道の駅のおみやげ</h3><div id="zukan-items" class="items"></div>
-    <h3>道の駅 ご当地クイズ</h3><div id="zukan-quiz" class="quizprog"></div>
-    <h3>名所カード <small id="zukan-cards-n"></small></h3><p class="hint">走行中に出会った名所のカードです。カードを押すと紹介文を読めます。</p><div id="zukan-cards" class="cardgrid"></div>
-    <p class="hint">図鑑は端末共通です。別ドライバー・別コースの獲得状況を合算します。</p>
+    <h3 data-en='Town stamps'>まちのスタンプ</h3><div id="zukan-stamps" class="stamps"></div>
+    <h3 data-en='Michi-no-Eki souvenirs'>道の駅のおみやげ</h3><div id="zukan-items" class="items"></div>
+    <h3 data-en='Michi-no-Eki local quiz'>道の駅 ご当地クイズ</h3><div id="zukan-quiz" class="quizprog"></div>
+    <h3 data-en='Sight cards <small id="zukan-cards-n"></small>'>名所カード <small id="zukan-cards-n"></small></h3><p class="hint" data-en='Cards of the sights you have met on the road. Tap a card to read about it.'>走行中に出会った名所のカードです。カードを押すと紹介文を読めます。</p><div id="zukan-cards" class="cardgrid"></div>
+    <p class="hint" data-en='The collection is shared on this device: all drivers and courses count together.'>図鑑は端末共通です。別ドライバー・別コースの獲得状況を合算します。</p>
   </div>
 </section>
 
 <!-- ================= RECORDS ================= -->
 <section id="scr-records" class="screen panel-screen">
-  <header><button class="back" data-nav="title">‹ 戻る</button><h2>記録</h2></header>
+  <header><button class="back" data-nav="title" data-en='‹ Back'>‹ 戻る</button><h2 data-en='Records'>記録</h2></header>
   <div id="rec-tabs" class="tabs"></div>
   <div id="rec-body" class="rec-body"></div>
 </section>
 
 <!-- ================= SETTINGS ================= -->
 <section id="scr-settings" class="screen panel-screen">
-  <header><button class="back" data-nav="back-settings">‹ 戻る</button><h2>設定</h2></header>
+  <header><button class="back" data-nav="back-settings" data-en='‹ Back'>‹ 戻る</button><h2 data-en='Settings'>設定</h2></header>
   <div class="settings-body" id="settings-body"></div>
 </section>
 
 <!-- ================= MUSIC ================= -->
 <section id="scr-music" class="screen panel-screen">
-  <header><button class="back" data-nav="back-music">‹ 戻る</button><h2>♪ 楽曲紹介</h2></header>
+  <header><button class="back" data-nav="back-music" data-en='‹ Back'>‹ 戻る</button><h2 data-en='♪ Music'>♪ 楽曲紹介</h2></header>
   <div class="music-body">
     <div class="music-hero">
       <div class="mh-tx">
-        <div class="mh-tag">走行中の BGM</div>
-        <h3>山形たびめぐり音楽帳</h3>
-        <p>山形のまちの魅力を、POP なオリジナルソングでめぐるシリーズです。走行中は、いま走っている市町村の歌が流れ、新しいまちに入ると次の歌へ切り替わります。</p>
+        <div class="mh-tag" data-en='Music while you drive'>走行中の BGM</div>
+        <h3 data-en='Yamagata Journey Songbook'>山形たびめぐり音楽帳</h3>
+        <p data-en='Original pop songs about the towns of Yamagata (sung in Japanese). While you drive, you hear the song of the town you are in, and it changes when you enter a new one.'>山形のまちの魅力を、POP なオリジナルソングでめぐるシリーズです。走行中は、いま走っている市町村の歌が流れ、新しいまちに入ると次の歌へ切り替わります。</p>
         <div class="mh-btns">
-          <button class="btn yt" id="mu-playlist">▶ 再生リストを YouTube で見る</button>
-          <button class="btn" id="mu-channel">制作・発信：山形イベログ <small>@ymgt_evelog</small></button>
+          <button class="btn yt" id="mu-playlist" data-en='▶ Watch the playlist on YouTube'>▶ 再生リストを YouTube で見る</button>
+          <button class="btn" id="mu-channel" data-en='By Yamagata Evelog <small>@ymgt_evelog</small>'>制作・発信：山形イベログ <small>@ymgt_evelog</small></button>
         </div>
       </div>
     </div>
     <div class="music-now" id="mu-now"></div>
-    <h3 class="mu-h">国道112号・7号の 11 市町村の歌 <small>MV は YouTube で開きます</small></h3>
+    <h3 class="mu-h" data-en='Songs of the 11 towns on Routes 112 and 7 <small>Videos open on YouTube</small>'>国道112号・7号の 11 市町村の歌 <small>MV は YouTube で開きます</small></h3>
     <div class="music-grid" id="mu-list"></div>
-    <p class="hint">リンクは端末の YouTube アプリまたはブラウザで開きます（ゲームは通信しません）。走行中に開いたときは一時停止のままです。設定の「BGMの曲」で「んだんだ！やまがた」に切り替えられます。</p>
+    <p class="hint" data-en='Links open in your YouTube app or browser (the game itself never goes online). If you open one during a drive, the game stays paused. With “Songs” in Settings you can switch to “Nda Nda! Yamagata”.'>リンクは端末の YouTube アプリまたはブラウザで開きます（ゲームは通信しません）。走行中に開いたときは一時停止のままです。設定の「BGMの曲」で「んだんだ！やまがた」に切り替えられます。</p>
   </div>
 </section>
 
 <!-- ================= HOWTO ================= -->
 <section id="scr-howto" class="screen panel-screen">
-  <header><button class="back" data-nav="title">‹ 戻る</button><h2>遊び方</h2></header>
+  <header><button class="back" data-nav="title" data-en='‹ Back'>‹ 戻る</button><h2 data-en='How to play'>遊び方</h2></header>
   <div class="howto-body">
     <div class="howto-grid">
-      <div class="howto-card howto-video" id="howto-video"><b>▶ 操作説明の動画</b>ハンドル・ペダル・画面の見方・交通ルール・道の駅などを約2分の動画で紹介しています（YouTube。山形ドライブ R13 の動画ですが、操作は共通です）。<span class="howto-links"><a class="btn small" href="https://www.youtube.com/watch?v=udiu85Q-stQ" data-ext>▶ 動画を見る</a></span></div>
-      <div class="howto-card"><b>🎬 5分のおためし便</b>七日町と文翔館、月山道路、月山トンネルの出口、庄内平野の風車、十六羅漢岩の夕日と花火。<b class="em">5つの名場面だけ</b>を続けて走ります。名前の登録はいりません。荷も積めて、救急車や横風にも出会います。記録と解放ポイントには入りません（途中の旅の保存は、そのまま残ります）。</div>
-      <div class="howto-card"><b>📦 運ぶ荷を選ぶ</b>新しく出発するときに、屋根に載せる荷を選べます（途中の旅を続きから再開したときは、同じ荷のまま）。荷によって、気をつける運転が変わります。<b class="em">🍲 芋煮</b>＝急な動きでこぼれる。<b class="em">🍒 さくらんぼ</b>＝カーブの速さと、道の端のでこぼこで傷む（ブレーキには少し強い）。<b class="em">⛄ 月山の雪</b>＝時間がたつほど溶ける。夏は早く、冬はゆっくり（トンネルの中と月山のまわりは涼しい）。<b class="em">🌾 米俵</b>＝重くて止まりにくく、曲がるとふくらむ。道の上には荷に合った5種類の物（さくらんぼの品種、雪だるまの身じたく、おにぎりの具）が浮かび、5つそろうと荷の残りが戻ります。いちばんきれいに届けた割合が、荷ごとに残ります。「荷なし」でも走れます。</div>
-      <div class="howto-card"><b>🚑 道の出来事</b>2〜3 km ごとに、毎回ちがう場面に出会います。<b class="em">救急車</b>がうしろから来たら、左へ寄って 45 km/h 以下でゆずる +300。<b class="em">トラクター・コンバイン・除雪車</b>は、間をあけて追い越すか、寄ってくれるのを待つ +100〜150（除雪車のうしろは滑りにくい）。<b class="em">故障車</b>の横はゆっくり、<b class="em">自転車</b>とは 1.5 m 以上あけて +100。<b class="em">パトカー</b>の近くでは、違反はその場で取締り。違反なしで走れば +150。</div>
-      <div class="howto-card"><b>🚧 片側交互通行の工事</b>月山トンネルを抜けた先の下り坂に1か所。左の車線がふさがり、工事用の信号に合わせて右の車線を交互に通ります。赤のときは停止線で待ち（残りの秒数が出ます）、青になったらコーンに沿って右へ寄り、40 km/h 以下で。ルールどおりに通ると +200。コーンに当たると車が傷み、荷も揺れます。冬は、道幅を広げる除雪の作業に変わります。</div>
-      <div class="howto-card"><b>🌬 清川だしと地吹雪（庄内町）</b>春から秋は、東南東の強い風「清川だし」が車を左へ押します。突風のときはハンドルを右へ当てて。速度を落とすと流されにくくなります。冬は地吹雪で前が見えにくく、車は右へ押されます。国道の左の防雪柵が切れた所で、急に吹きつけます。対向車線や路肩へはみ出さずに抜けると +200。</div>
-      <div class="howto-card"><b>🍲 芋煮をとどけよう</b>芋煮銀行（架空）から預かった大鍋を屋根に載せて、遊佐の芋煮会へ。急ブレーキ・急発進・急ハンドルで汁が波立ち、縁を越えるとこぼれます。ペダルを離した自動の発進ならこぼれません。道の上に浮かぶ金色の具材を通って集めると +100。月山トンネルまでは内陸風（牛肉・しょうゆ味）、抜けると庄内風（豚肉・みそ味・厚揚げ）。具材1つで汁が <b class="em">2%</b>、5つ（1セット）そろえるとさらに <b class="em">10%</b> 戻って +1,000。セットは何度でもそろえられます。汁は 90% を下回ると、減るほどこぼれにくくなり、50% 以下ではあまりこぼれません。</div>
-      <div class="howto-card"><b>★ 六つの章</b>全行程は6つの章に分かれ、章ごとに ★ が3つ（走破／無事故・無違反／荷を守る）。荷を守るめやすは −8% まで（月山の雪だけは、季節と章の長さで変わります）。★ は出発前の画面に記録され、6・12・18 こで新しい車体色が増えます。途中でやめても、次は続きから走れます。</div>
-      <div class="howto-card"><b>📱 ハンドル</b>端末を左右に傾けて操舵。出発直前の約1.2秒で持ちやすい角度を中立にします。設定でタッチボタンに切替できます。</div>
-      <div class="howto-card"><b>🦶 ペダル</b>右下 ACCEL で加速、左下 BRAKE で減速・停止。両方離すと 60 km/h（冬の月山道路では 50 km/h）で巡航し、交差点で曲がる手前では自動で徐行します。止まり続けるときは BRAKE を押し続けます。</div>
-      <div class="howto-card"><b>🚦 交通ルール</b>左側通行。オレンジ色の中央線は追い越し・はみ出し禁止。赤信号の停止線を越えると信号無視。自動速度取締りは 63 km/h を超えると減点。</div>
-      <div class="howto-card"><b>🟢 青信号ガイドとグリーンウェーブ</b>信号に近づくと左上に、<b class="em">青のうちに通れる速さ</b>（例：青 42〜55 km/h）が出ます。緑の字に ✓ が付いていれば、その速さのままで青。止まらずに青で通過した信号が続くと、2つめから +50・+100・+150・+200（上限）。赤で止まっても、待ってから出れば「信号待ちボーナス」+100。🔰操舵アシストがオンなら、ペダルを離すと青に間に合う速さに合わせて走ります。</div>
-      <div class="howto-card"><b>🚥 交差点と踏切</b>交差点には左右の道があり、こちらが赤の間は、脇道から来た車が目の前を横切ります。寒河江市の柴橋と遊佐町の藤崎では、脇道の先の踏切が、列車が通るときに閉まります（信号の位置と交差点の名前は、ゲーム用の配置です）。</div>
-      <div class="howto-card"><b>✨ ドライブコンボ</b>違反・事故・路肩走行・不要な急ブレーキをせずに走ると 1,000 mごとに倍率アップ（最大1.5倍）。</div>
-      <div class="howto-card"><b>🎁 道の駅・給油</b>道の駅まで 1.5 km になると、左上に緑の札で距離が出ます。左側の停車枠（緑の枠）に入り、ほぼ止まった状態を約1秒保つと特産品の獲得や給油ができます。</div>
-      <div class="howto-card"><b>🎓 ご当地クイズ</b>道の駅で特産品をもらったあと、そのまちにちなんだ3択クイズに挑戦できます。正解で +300 点。正解した問題は山形図鑑に記録されます（時間は止まっています）。</div>
-      <div class="howto-card"><b>⏱ 区間タイム</b>まちの境界ごとに区間タイムを確定。標準タイム（平均70 km/h＋12秒。月山道路の西川町・鶴岡市は平均52 km/h）より速い、または過去順位上位でボーナス。</div>
-      <div class="howto-card"><b>⛽ 燃料</b>タンクは5 L。全行程は途中の給油が必要です。ガス欠は2,000点減点。</div>
-      <div class="howto-card"><b>🌸🌻🍁⛄ 四季</b>タイトルで季節を選べます。夏は月山道路の下り（鶴岡市）で夕立、冬は月山道路の峠付近で降雪。路面が滑りやすく、ブレーキが効きにくく、カーブで外へ流れます。沿道の飾りも季節ごとに変わります。春は鯉のぼり、夏は七日町のぼんぼりと花笠、秋は田んぼのかかし、冬は雪だるま・かまくら・街路樹のイルミネーションと、道の駅のそばの雪灯り。</div>
-      <div class="howto-card"><b>👻 ゴーストカー</b>完走すると最速の走りがゴーストとして保存されます。出発前に家族や自分のゴーストを選ぶと半透明の車が走り、区間ごとの差がわかります（接触しません）。</div>
-      <div class="howto-card"><b>📷 写真モード</b>一時停止 →「写真モード」。ドラッグで視点を回し、📷で端末のピクチャに保存。共有ボタンからSNSへ送れます。</div>
-      <div class="howto-card"><b>📤 結果カード</b>完走すると、得点・タイム・走ったまち・ゴールの景色を1枚にまとめた画像を作れます。端末に保存して、共有ボタンからSNSや家族へ送れます。</div>
-      <div class="howto-card"><b>📡 追い越しガイド</b>右上の小さな図に、自分の車（黄色）、前を走る車（白。配送トラックは色の縁取り）、対向車（赤）と中央線（黄色＝追い越し禁止、白の破線＝追い越し可）を表示。上に前の車の名前と車間、下に「追い越しOK」「対向車 ○秒」（片側2車線以上ではとなりの車線の空き「車線変更　左○　右×」）などの目安と、取締りまでの回数（線越え ○/8・信号無視 ○/5）。設定でオフにできます。左上には走っている国道の番号と車線、その下に小さな札で、違反なしで走った「無減点 ○ km」・降雪・坂の角度も出ます。</div>
-      <div class="howto-card"><b>🚶 まちなかの歩く人・自転車</b>山形市のまちなかでは、歩道や横断歩道を人が歩き、自転車レーンを自転車が走ります（七日町の右側のレーンは、こちらへ向かってきます）。赤信号では横断歩道を渡る人がいます。人や自転車に接触すると「歩行者との接触事故」としてその場で取締り（−3000）。郊外や山あいの道では、外側線の外のでこぼこ（ランブルストリップス）にタイヤが乗ると、音と振動で知らせます。他の車も左側通行で、追い越しが終わると左の車線に戻ります。</div>
-      <div class="howto-card"><b>🚌 芋煮交通のバス</b>米色と柿色の路線バスが山形市の七日町〜寒河江市を、えんじ色の長距離バスが山形〜鶴岡・酒田を走ります（架空のバス会社）。山形市内のバス停では、路線バスが左の路肩に寄って止まり、お客を乗せて、<b class="em">右の合図</b>を出してから車線に戻ります。スピードを落として待ち、道をゆずると +100。止まっているバスの横を 40 km/h 以下で通ると +50。</div>
-      <div class="howto-card"><b>🚃 列車と並んで走る</b>寒河江市から大江町の手前では左手に左沢線、遊佐町では右手に羽越本線の列車が走ります。同じ向きの列車と、制限速度を守ったまま5秒ほど並んで走ると +200。ゴールの遊佐に着くと、日本海に花火が上がります。</div>
-      <div class="howto-card"><b>🛣 中央線の見方</b>オレンジの実線＝はみ出し禁止。白の実線＝片側2車線以上の区間の中央線。白の破線＝片側1車線で、対向車がいなければ追い越しのためにはみ出せます。</div>
-      <div class="howto-card"><b>↰ 右左折</b>文翔館前（左折）、遊佐町の国道345号（左折）、十六羅漢岩（右折）の3か所で交差点を曲がります。30 km/h以下で車線の中を曲がると「ていねいな右左折」+200。</div>
-      <div class="howto-card"><b>⤷ 月山道路のカーブ</b>黄色のカーブ標識に推奨速度が出ます。路面の白い点線（減速マーク）が見えたら減速。推奨速度＋5 km/h以内で入り、車線をはみ出さずに抜けると「ナイスコーナリング」+50。速すぎると外へふくらみます。🔰操舵アシストがオンなら、ペダルを離すと推奨速度まで自動で下がります。</div>
-      <div class="howto-card"><b>⛰ 登坂車線と月山トンネル</b>月山道路の上りには登坂車線が2か所。坂でスピードが落ちたトラックを右の車線から追い越せます。片側1車線の区間も、白の破線なら月山トンネルの中を含めて追い越せます（下りのヘアピンが続く所は追い越し禁止）。車線の終わりで接触なく合流すると +100、月山トンネル（架空名称）を安全に通過すると +300、西川町・鶴岡市を無事故で走りきると +1000。</div>
-      <div class="howto-card"><b>🖼 名所カード</b>沿道に名所の案内板が立ち、近づくと画面の上に絵と紹介文のカードが出ます。カードを押すと走行が止まり、くわしい紹介を読めます（時間は進みません）。出会ったカードは山形図鑑に集まります。</div>
-      <div class="howto-card"><b>🗺 沿線の景色</b>各市町村の沿道を、実際の並び（七日町の街並み・さくらんぼ畑・最上川・月山湖・月山道路・庄内平野の風車・日本海）に合わせて描いています。スタートの七日町大通りは、赤茶色の自転車レーン・車止め・2灯の街路灯・歩く人まで、実際に走った映像をもとに再現。文翔館の一つ手前の交差点の右には、ガラスと組子の「芋煮銀行」（架空）の本店ビル、その向かいの左の角には「カラオケ こまいぬ」（架空）。突き当たりの文翔館の前で左折します。標識は基本が国道112号と7号、山辺町・大江町は国道458号、庄内町は国道47号です。見どころは走行中に案内します。</div>
-      <div class="howto-card"><b>🔰 初心者向けの補助</b>設定の「操舵アシスト」で車線の中央へ戻り、「速度注意表示」で制限速度や推奨速度を案内します。タイトルの「はじめてのドライブ」で約5分の練習ができます。</div>
-      <div class="howto-card"><b>♪ BGM</b>走行中は、いま走っている市町村の歌（山形たびめぐり音楽帳）が流れ、新しいまちに入ると次の歌へ切り替わります。設定の「BGMの曲」で「んだんだ！やまがた」に変更できます。<span class="howto-links"><button class="btn small" data-nav="music">♪ 楽曲紹介を見る</button></span><small>市町村ソング 制作・発信：<a href="https://www.youtube.com/@ymgt_evelog" data-ext>山形イベログ</a></small></div>
-      <div class="howto-card" id="howto-about"><b>ℹ このアプリについて</b>「The Road to YUZA（山形ドライブ R112）」は山形イベログが個人で制作した<b class="em">非公式</b>のゲームです。山形県・各市町村・国・道の駅などの公式アプリではありません。道路・施設の配置や距離はゲーム用に構成したもので、実際の道路とは異なります。個人情報を集めず、外部へ送信もしません。遠景の山並み（月山・鳥海山・蔵王・朝日連峰・葉山など）は、国土地理院の標高タイルから沿線18地点の実際の見え方を計算して描いています（高さは約2倍に強調）。<small>出典：国土地理院（地理院タイル 標高タイル）</small><span class="howto-links"><a href="https://ymgtevelog.github.io/road_yuza/privacy.html" data-ext>プライバシーポリシー</a></span></div>
-      <div class="howto-card"><b>🏞 絶景ポイントと配送トラック</b>文翔館・月山湖大噴水・鳥海山・十六羅漢岩など9か所の絶景ポイントでは、カメラが少し引いて景色を映します。直前300 mを違反なく走っていれば +150。荷台に絵の描かれた「庄内青果便」「庄内鮮魚便」「庄内米穀便」のトラックを安全に追い越すと +100 上乗せ。登坂車線が狙いどころです。</div>
-      <div class="howto-card"><b>🐾 沿道の生きものと旅のアルバム</b>月山道路ののり面にはニホンカモシカ（国の特別天然記念物）、春・夏の田んぼにはシラサギ、秋の田んぼや冬の酒田の最上川には白鳥が。そばを通ると「発見」で +50〜120（出会える場所は毎回変わります）。絶景ポイントと生きものに出会った景色は自動で1枚ずつ撮れて、ゴール後の「旅のアルバム」に並びます。</div>
-      <div class="howto-card"><b>🌇🌌 景観とリプレイ</b>景観「時の移ろい」では、山形を昼過ぎに出発し、走るにつれて日が傾いて、十六羅漢岩で日本海に沈む夕日を迎えます。「星空の夜」では、前照灯で照らしながら、天の川の下を走ります。夏は赤川に花火、日本海には漁火も。ゴール後は「🎬 リプレイ」で、文翔館前・月山道路・トンネルの出口・庄内平野・十六羅漢岩の見どころを、中継カメラ風の映像で見返せます。</div>
-      <div class="howto-card"><b>⌨ PC操作</b>←→ / A D：操舵　Space / ↓：ブレーキ　Shift / ↑：アクセル　C：視点　Esc：戻る</div>
+      <div class="howto-card howto-video" id="howto-video" data-en='<b>▶ Video guide</b>Steering, pedals, the screen, traffic rules and roadside stations in about two minutes (YouTube, in Japanese; it shows the earlier game, Yamagata Drive R13, but the controls are the same).<span class="howto-links"><a class="btn small" href="https://www.youtube.com/watch?v=udiu85Q-stQ" data-ext>▶ Watch the video</a></span>'><b>▶ 操作説明の動画</b>ハンドル・ペダル・画面の見方・交通ルール・道の駅などを約2分の動画で紹介しています（YouTube。山形ドライブ R13 の動画ですが、操作は共通です）。<span class="howto-links"><a class="btn small" href="https://www.youtube.com/watch?v=udiu85Q-stQ" data-ext>▶ 動画を見る</a></span></div>
+      <div class="howto-card howto-signs en-only" data-en='<b>🪧 Signs in Japanese</b>Road signs, buses, trucks and shops stay in Japanese, just as you would see them on a drive through Yamagata. These are the signs that help you drive:<ul><li><span class="sg b" lang="ja">道の駅</span>Michi-no-Eki, a rest stop</li><li><span class="sg b" lang="ja">左側 500m 先</span>On the left, 500 m ahead</li><li><span class="sg b" lang="ja">一方通行</span>One way</li><li><span class="sg b" lang="ja">登坂車線</span>Climbing lane: slower traffic keeps left</li><li><span class="sg b" lang="ja">自動速度取締</span>Speed camera ahead</li><li><span class="sg w" lang="ja">車線減少 200m</span>A lane ends in 200 m</li><li><span class="sg w" lang="ja">はみ出し禁止</span>Do not cross the center line</li><li><span class="sg w" lang="ja">横風注意</span>Watch for crosswinds</li><li><span class="sg w" lang="ja">地吹雪注意</span>Watch for ground blizzards</li><li><span class="sg r" lang="ja">片側交互通行</span>One lane open: each direction takes turns</li><li><span class="sg r" lang="ja">停止位置</span>Stop here when the light is red</li><li><span class="sg r" lang="ja">止まれ</span>Stop (on the side roads)</li></ul>'></div>
+      <div class="howto-card" data-en='<b>🎬 5-Minute Trial</b>Nanoka-machi and Bunshokan, Gassan Road, the end of Gassan Tunnel, the wind turbines of the Shonai Plain, and sunset with fireworks at the Juroku Rakan Rocks: <b class="em">just the five highlights</b>, back to back. No registration needed. You can carry a load, and you will meet an ambulance and a crosswind, too. It doesn’t count toward records or unlock points (a saved trip stays as it is).'><b>🎬 5分のおためし便</b>七日町と文翔館、月山道路、月山トンネルの出口、庄内平野の風車、十六羅漢岩の夕日と花火。<b class="em">5つの名場面だけ</b>を続けて走ります。名前の登録はいりません。荷も積めて、救急車や横風にも出会います。記録と解放ポイントには入りません（途中の旅の保存は、そのまま残ります）。</div>
+      <div class="howto-card" data-en='<b>📦 Choose your load</b>When you start a new trip, you choose the load for your roof rack (if you continue a saved trip, the load stays the same). Each load needs a different driving style. <b class="em">🍲 Imoni</b> (taro stew): sudden moves spill it. <b class="em">🍒 Cherries</b>: fast bends and bumps at the road’s edge bruise them (they can take a little more braking). <b class="em">⛄ Gassan snow</b>: it melts as time goes by, fast in summer and slowly in winter (tunnels and the area around Mt. Gassan are cool). <b class="em">🌾 Rice bales</b>: heavy, slow to stop and wide in the bends. Five kinds of items that match your load float above the road (cherry varieties, clothes for the snowman, rice ball fillings). Collect all five and part of the load comes back. Your best delivery is recorded for each load. You can also drive without one.'><b>📦 運ぶ荷を選ぶ</b>新しく出発するときに、屋根に載せる荷を選べます（途中の旅を続きから再開したときは、同じ荷のまま）。荷によって、気をつける運転が変わります。<b class="em">🍲 芋煮</b>＝急な動きでこぼれる。<b class="em">🍒 さくらんぼ</b>＝カーブの速さと、道の端のでこぼこで傷む（ブレーキには少し強い）。<b class="em">⛄ 月山の雪</b>＝時間がたつほど溶ける。夏は早く、冬はゆっくり（トンネルの中と月山のまわりは涼しい）。<b class="em">🌾 米俵</b>＝重くて止まりにくく、曲がるとふくらむ。道の上には荷に合った5種類の物（さくらんぼの品種、雪だるまの身じたく、おにぎりの具）が浮かび、5つそろうと荷の残りが戻ります。いちばんきれいに届けた割合が、荷ごとに残ります。「荷なし」でも走れます。</div>
+      <div class="howto-card" data-en='<b>🚑 Road events</b>Every 2–3 km something happens, and it’s different every time. If an <b class="em">ambulance</b> comes up behind you, move left and let it by at 45 km/h or less: +300. Leave space for <b class="em">tractors, combines and snowplows</b>, then pass them or wait until they let you by: +100–150 (there is more grip behind a snowplow). Go slowly past a <b class="em">stalled car</b>, and leave <b class="em">cyclists</b> at least 1.5 m: +100. Near a <b class="em">police car</b>, any violation gets you stopped at once; drive cleanly for +150.'><b>🚑 道の出来事</b>2〜3 km ごとに、毎回ちがう場面に出会います。<b class="em">救急車</b>がうしろから来たら、左へ寄って 45 km/h 以下でゆずる +300。<b class="em">トラクター・コンバイン・除雪車</b>は、間をあけて追い越すか、寄ってくれるのを待つ +100〜150（除雪車のうしろは滑りにくい）。<b class="em">故障車</b>の横はゆっくり、<b class="em">自転車</b>とは 1.5 m 以上あけて +100。<b class="em">パトカー</b>の近くでは、違反はその場で取締り。違反なしで走れば +150。</div>
+      <div class="howto-card" data-en='<b>🚧 One-lane roadwork</b>Once per trip, on the slope after Gassan Tunnel. The left lane is closed, and the two directions take turns in the right lane, controlled by a temporary signal. On red, wait at the stop line (you’ll see the seconds left). On green, follow the cones over to the right at 40 km/h or less. Do it by the rules for +200. Hitting a cone damages the car and shakes the load. In winter it’s snow removal instead.'><b>🚧 片側交互通行の工事</b>月山トンネルを抜けた先の下り坂に1か所。左の車線がふさがり、工事用の信号に合わせて右の車線を交互に通ります。赤のときは停止線で待ち（残りの秒数が出ます）、青になったらコーンに沿って右へ寄り、40 km/h 以下で。ルールどおりに通ると +200。コーンに当たると車が傷み、荷も揺れます。冬は、道幅を広げる除雪の作業に変わります。</div>
+      <div class="howto-card" data-en='<b>🌬 Crosswind and ground blizzards (Shonai Town)</b>From spring to autumn, a strong wind from the east-southeast called the “Kiyokawa-dashi” pushes your car to the left. In a gust, steer a little to the right; slowing down helps, too. In winter, ground blizzards hide the road and push you to the right. They hit suddenly where the snow fence on the left has a gap. Stay out of the oncoming lane and off the shoulder for +200.'><b>🌬 清川だしと地吹雪（庄内町）</b>春から秋は、東南東の強い風「清川だし」が車を左へ押します。突風のときはハンドルを右へ当てて。速度を落とすと流されにくくなります。冬は地吹雪で前が見えにくく、車は右へ押されます。国道の左の防雪柵が切れた所で、急に吹きつけます。対向車線や路肩へはみ出さずに抜けると +200。</div>
+      <div class="howto-card" data-en='<b>🍲 Deliver the imoni</b>Imoni is Yamagata’s autumn stew of taro and meat, cooked outdoors in a big pot. Pick up the pot at Imoni Bank (fictional) and carry it on your roof to the imoni party in Yuza. Hard braking, fast starts and sharp steering make waves, and whatever goes over the rim is lost. The automatic start, with your feet off the pedals, never spills. Drive through the golden ingredients above the road to collect them: +100. Up to Gassan Tunnel it’s inland-style imoni (beef and soy sauce); after the tunnel it’s Shonai-style (pork, miso and fried tofu). Each ingredient brings back <b class="em">2%</b> of the broth, and a full set of five another <b class="em">10%</b> and +1,000. You can complete as many sets as you like. Below 90%, the less broth there is, the less it spills, and below 50% it hardly spills at all.'><b>🍲 芋煮をとどけよう</b>芋煮銀行（架空）から預かった大鍋を屋根に載せて、遊佐の芋煮会へ。急ブレーキ・急発進・急ハンドルで汁が波立ち、縁を越えるとこぼれます。ペダルを離した自動の発進ならこぼれません。道の上に浮かぶ金色の具材を通って集めると +100。月山トンネルまでは内陸風（牛肉・しょうゆ味）、抜けると庄内風（豚肉・みそ味・厚揚げ）。具材1つで汁が <b class="em">2%</b>、5つ（1セット）そろえるとさらに <b class="em">10%</b> 戻って +1,000。セットは何度でもそろえられます。汁は 90% を下回ると、減るほどこぼれにくくなり、50% 以下ではあまりこぼれません。</div>
+      <div class="howto-card" data-en='<b>★ Six chapters</b>The full route has six chapters with three ★ each: reach the end, no accidents or violations, protect the load (lose 8% at most; for the Gassan snow it depends on the season and the length of the chapter). Your ★ are shown before you depart, and 6, 12 and 18 ★ unlock new car colors. You can stop at any time and continue later.'><b>★ 六つの章</b>全行程は6つの章に分かれ、章ごとに ★ が3つ（走破／無事故・無違反／荷を守る）。荷を守るめやすは −8% まで（月山の雪だけは、季節と章の長さで変わります）。★ は出発前の画面に記録され、6・12・18 こで新しい車体色が増えます。途中でやめても、次は続きから走れます。</div>
+      <div class="howto-card" data-en='<b>📱 Steering</b>Tilt the device left and right. In the last 1.2 seconds before the start, the angle you hold it at becomes the center. You can switch to touch buttons in Settings.'><b>📱 ハンドル</b>端末を左右に傾けて操舵。出発直前の約1.2秒で持ちやすい角度を中立にします。設定でタッチボタンに切替できます。</div>
+      <div class="howto-card" data-en='<b>🦶 Pedals</b>ACCEL (bottom right) speeds up. BRAKE (bottom left) slows you down and stops. Release both and the car cruises at 60 km/h (50 km/h on Gassan Road in winter), and slows down by itself before the junctions where you turn. To stay stopped, keep holding BRAKE.'><b>🦶 ペダル</b>右下 ACCEL で加速、左下 BRAKE で減速・停止。両方離すと 60 km/h（冬の月山道路では 50 km/h）で巡航し、交差点で曲がる手前では自動で徐行します。止まり続けるときは BRAKE を押し続けます。</div>
+      <div class="howto-card" data-en='<b>🚦 Traffic rules</b>Japan drives on the left. An orange center line means no passing and no crossing. Crossing the stop line on red counts as running a red light. Speed cameras take points above 63 km/h.'><b>🚦 交通ルール</b>左側通行。オレンジ色の中央線は追い越し・はみ出し禁止。赤信号の停止線を越えると信号無視。自動速度取締りは 63 km/h を超えると減点。</div>
+      <div class="howto-card" data-en='<b>🟢 Green light guide and green wave</b>As you approach a light, the <b class="em">speed that gets you there on green</b> appears at the top left (for example, Green 42–55 km/h). A green ✓ means your current speed is right. Pass lights in a row on green without stopping, and from the second one on you get +50, +100, +150 and +200 (max). If you do have to stop, waiting for green earns +100. With 🔰 Steering assist on, the car matches the right speed when you release the pedals.'><b>🟢 青信号ガイドとグリーンウェーブ</b>信号に近づくと左上に、<b class="em">青のうちに通れる速さ</b>（例：青 42〜55 km/h）が出ます。緑の字に ✓ が付いていれば、その速さのままで青。止まらずに青で通過した信号が続くと、2つめから +50・+100・+150・+200（上限）。赤で止まっても、待ってから出れば「信号待ちボーナス」+100。🔰操舵アシストがオンなら、ペダルを離すと青に間に合う速さに合わせて走ります。</div>
+      <div class="howto-card" data-en='<b>🚥 Junctions and railroad crossings</b>Junctions have side roads, and while your light is red, cars from the side cross in front of you. At one junction in Sagae and one in Yuza, the railroad crossing on the side road closes when a train passes (the positions of the lights and the junction names are arranged for the game).'><b>🚥 交差点と踏切</b>交差点には左右の道があり、こちらが赤の間は、脇道から来た車が目の前を横切ります。寒河江市の柴橋と遊佐町の藤崎では、脇道の先の踏切が、列車が通るときに閉まります（信号の位置と交差点の名前は、ゲーム用の配置です）。</div>
+      <div class="howto-card" data-en='<b>✨ Drive combo</b>Drive without violations, accidents, driving on the shoulder or needless hard braking, and your score multiplier grows every 1,000 m (up to 1.5×).'><b>✨ ドライブコンボ</b>違反・事故・路肩走行・不要な急ブレーキをせずに走ると 1,000 mごとに倍率アップ（最大1.5倍）。</div>
+      <div class="howto-card" data-en='<b>🎁 Michi-no-Eki and fuel</b>A Michi-no-Eki is a roadside station, a rest stop with local food and crafts. From 1.5 km before one, a green label at the top left shows the distance. Pull into the parking bay on the left (green outline) and stay almost still for about a second to get a local specialty or refuel.'><b>🎁 道の駅・給油</b>道の駅まで 1.5 km になると、左上に緑の札で距離が出ます。左側の停車枠（緑の枠）に入り、ほぼ止まった状態を約1秒保つと特産品の獲得や給油ができます。</div>
+      <div class="howto-card" data-en='<b>🎓 Local quiz</b>After you get a specialty at a Michi-no-Eki, you can try a question about the town with three choices. A correct answer earns +300 points and is noted in your Collection (the clock is stopped).'><b>🎓 ご当地クイズ</b>道の駅で特産品をもらったあと、そのまちにちなんだ3択クイズに挑戦できます。正解で +300 点。正解した問題は山形図鑑に記録されます（時間は止まっています）。</div>
+      <div class="howto-card" data-en='<b>⏱ Section times</b>Your time for a section is fixed at the town border. You get a bonus for beating the par time (an average of 70 km/h plus 12 seconds; 52 km/h for Nishikawa and Tsuruoka on Gassan Road) or for ranking among the best past times.'><b>⏱ 区間タイム</b>まちの境界ごとに区間タイムを確定。標準タイム（平均70 km/h＋12秒。月山道路の西川町・鶴岡市は平均52 km/h）より速い、または過去順位上位でボーナス。</div>
+      <div class="howto-card" data-en='<b>⛽ Fuel</b>The tank holds 5 L, so on the full route you need to refuel on the way. Running out costs 2,000 points.'><b>⛽ 燃料</b>タンクは5 L。全行程は途中の給油が必要です。ガス欠は2,000点減点。</div>
+      <div class="howto-card" data-en='<b>🌸🌻🍁⛄ Four seasons</b>Choose the season on the title screen. In summer there is a thunderstorm on the way down Gassan Road (Tsuruoka), and in winter snow around the pass. The road gets slippery: the brakes bite less and the car drifts wide in the bends. The roadside changes, too: carp streamers in spring, paper lanterns and flower hats in Nanoka-machi in summer, scarecrows in the autumn paddies, and in winter snowmen, snow huts, lights on the street trees and snow lanterns near the Michi-no-Eki.'><b>🌸🌻🍁⛄ 四季</b>タイトルで季節を選べます。夏は月山道路の下り（鶴岡市）で夕立、冬は月山道路の峠付近で降雪。路面が滑りやすく、ブレーキが効きにくく、カーブで外へ流れます。沿道の飾りも季節ごとに変わります。春は鯉のぼり、夏は七日町のぼんぼりと花笠、秋は田んぼのかかし、冬は雪だるま・かまくら・街路樹のイルミネーションと、道の駅のそばの雪灯り。</div>
+      <div class="howto-card" data-en='<b>👻 Ghost car</b>When you finish, your fastest run is saved as a ghost. Choose your own or a family member’s ghost before you depart, and a see-through car drives along with you. You’ll see the gap for every section (you can’t collide with it).'><b>👻 ゴーストカー</b>完走すると最速の走りがゴーストとして保存されます。出発前に家族や自分のゴーストを選ぶと半透明の車が走り、区間ごとの差がわかります（接触しません）。</div>
+      <div class="howto-card" data-en='<b>📷 Photo mode</b>Pause → “Photo mode”. Drag to move the camera, and press 📷 to save the picture on your device. You can post it with the share button.'><b>📷 写真モード</b>一時停止 →「写真モード」。ドラッグで視点を回し、📷で端末のピクチャに保存。共有ボタンからSNSへ送れます。</div>
+      <div class="howto-card" data-en='<b>📤 Result card</b>When you finish, you can make a picture with your score, time, towns and the view at the goal. Save it on your device, or send it to friends and family with the share button.'><b>📤 結果カード</b>完走すると、得点・タイム・走ったまち・ゴールの景色を1枚にまとめた画像を作れます。端末に保存して、共有ボタンからSNSや家族へ送れます。</div>
+      <div class="howto-card" data-en='<b>📡 Passing guide</b>The small map at the top right shows your car (yellow), cars ahead (white; delivery trucks have a colored outline), oncoming cars (red) and the center line (yellow = no passing, dashed white = passing allowed). Above it are the type of the car ahead and the gap to it. Below it is a hint such as “OK to pass” or “Oncoming 8 s” (with two or more lanes each way, whether the lanes next to you are free: “Lane change: L○ R×”), and your violations so far (the police stop you at 8 center line crossings or 5 red lights). You can turn it off in Settings. The top left shows the route number and lanes, with small labels for the distance driven without penalties, for snow and for the slope.'><b>📡 追い越しガイド</b>右上の小さな図に、自分の車（黄色）、前を走る車（白。配送トラックは色の縁取り）、対向車（赤）と中央線（黄色＝追い越し禁止、白の破線＝追い越し可）を表示。上に前の車の名前と車間、下に「追い越しOK」「対向車 ○秒」（片側2車線以上ではとなりの車線の空き「車線変更　左○　右×」）などの目安と、取締りまでの回数（線越え ○/8・信号無視 ○/5）。設定でオフにできます。左上には走っている国道の番号と車線、その下に小さな札で、違反なしで走った「無減点 ○ km」・降雪・坂の角度も出ます。</div>
+      <div class="howto-card" data-en='<b>🚶 People and bikes in town</b>In Yamagata City, people walk on the sidewalks and crossings and bikes use the bike lanes (in the lane on the right side of Nanoka-machi they come toward you). While your light is red, people cross the road. If you hit a person or a bike, the police stop you on the spot (−3,000). On country and mountain roads, rumble strips outside the edge line warn you with sound and vibration. Other cars keep left, too, and return to the left lane after passing.'><b>🚶 まちなかの歩く人・自転車</b>山形市のまちなかでは、歩道や横断歩道を人が歩き、自転車レーンを自転車が走ります（七日町の右側のレーンは、こちらへ向かってきます）。赤信号では横断歩道を渡る人がいます。人や自転車に接触すると「歩行者との接触事故」としてその場で取締り（−3000）。郊外や山あいの道では、外側線の外のでこぼこ（ランブルストリップス）にタイヤが乗ると、音と振動で知らせます。他の車も左側通行で、追い越しが終わると左の車線に戻ります。</div>
+      <div class="howto-card" data-en='<b>🚌 Imoni Kotsu buses</b>Cream and persimmon local buses run between Nanoka-machi in Yamagata City and Sagae, and dark red highway buses run between Yamagata, Tsuruoka and Sakata (a fictional bus company). At the stops in Yamagata City, the local bus pulls over to the left, picks up passengers, gives its <b class="em">right signal</b> and returns to the lane. Slow down, wait and let it out for +100. Pass a stopped bus at 40 km/h or less for +50.'><b>🚌 芋煮交通のバス</b>米色と柿色の路線バスが山形市の七日町〜寒河江市を、えんじ色の長距離バスが山形〜鶴岡・酒田を走ります（架空のバス会社）。山形市内のバス停では、路線バスが左の路肩に寄って止まり、お客を乗せて、<b class="em">右の合図</b>を出してから車線に戻ります。スピードを落として待ち、道をゆずると +100。止まっているバスの横を 40 km/h 以下で通ると +50。</div>
+      <div class="howto-card" data-en='<b>🚃 Side by side with a train</b>Trains run on your left between Sagae and Oe (Aterazawa Line) and on your right in Yuza (Uetsu Main Line). Drive next to a train going your way for about five seconds, within the speed limit, for +200. When you reach the goal in Yuza, fireworks go up over the Sea of Japan.'><b>🚃 列車と並んで走る</b>寒河江市から大江町の手前では左手に左沢線、遊佐町では右手に羽越本線の列車が走ります。同じ向きの列車と、制限速度を守ったまま5秒ほど並んで走ると +200。ゴールの遊佐に着くと、日本海に花火が上がります。</div>
+      <div class="howto-card" data-en='<b>🛣 Reading the center line</b>Solid orange: no crossing. Solid white: the center line of a road with two or more lanes each way. Dashed white: one lane each way, and you may cross it to pass if nothing is coming.'><b>🛣 中央線の見方</b>オレンジの実線＝はみ出し禁止。白の実線＝片側2車線以上の区間の中央線。白の破線＝片側1車線で、対向車がいなければ追い越しのためにはみ出せます。</div>
+      <div class="howto-card" data-en='<b>↰ Turns</b>There are three: left at Bunshokan, left onto Route 345 in Yuza, and right at the Juroku Rakan Rocks. Turn at 30 km/h or less and stay in your lane for a careful turn: +200.'><b>↰ 右左折</b>文翔館前（左折）、遊佐町の国道345号（左折）、十六羅漢岩（右折）の3か所で交差点を曲がります。30 km/h以下で車線の中を曲がると「ていねいな右左折」+200。</div>
+      <div class="howto-card" data-en='<b>⤷ Bends on Gassan Road</b>Yellow signs show the advised speed. When you see dotted white lines on the road (slow-down marks), slow down. Enter at no more than 5 km/h over the advised speed and stay in your lane for “Nice cornering”: +50. Go too fast and the car runs wide. With 🔰 Steering assist on, the car slows to the advised speed when you release the pedals.'><b>⤷ 月山道路のカーブ</b>黄色のカーブ標識に推奨速度が出ます。路面の白い点線（減速マーク）が見えたら減速。推奨速度＋5 km/h以内で入り、車線をはみ出さずに抜けると「ナイスコーナリング」+50。速すぎると外へふくらみます。🔰操舵アシストがオンなら、ペダルを離すと推奨速度まで自動で下がります。</div>
+      <div class="howto-card" data-en='<b>⛰ Climbing lanes and Gassan Tunnel</b>The climb on Gassan Road has two climbing lanes, where the right lane takes you past trucks that slow down on the hill. With one lane each way you may also pass wherever the line is dashed white, even inside Gassan Tunnel (but not in the downhill hairpins). Merge at the end of the climbing lane without contact for +100, drive safely through Gassan Tunnel (a fictional name) for +300, and cross Nishikawa and Tsuruoka without an accident for +1,000.'><b>⛰ 登坂車線と月山トンネル</b>月山道路の上りには登坂車線が2か所。坂でスピードが落ちたトラックを右の車線から追い越せます。片側1車線の区間も、白の破線なら月山トンネルの中を含めて追い越せます（下りのヘアピンが続く所は追い越し禁止）。車線の終わりで接触なく合流すると +100、月山トンネル（架空名称）を安全に通過すると +300、西川町・鶴岡市を無事故で走りきると +1000。</div>
+      <div class="howto-card" data-en='<b>🖼 Sight cards</b>Signboards along the road mark the local sights. As you get close, a card with a picture and a short note appears at the top. Tap it to stop and read more (the clock stops, too). The cards you have met are kept in your Collection.'><b>🖼 名所カード</b>沿道に名所の案内板が立ち、近づくと画面の上に絵と紹介文のカードが出ます。カードを押すと走行が止まり、くわしい紹介を読めます（時間は進みません）。出会ったカードは山形図鑑に集まります。</div>
+      <div class="howto-card" data-en='<b>🗺 The scenery</b>The roadside follows the real order of the route: the streets of Nanoka-machi, cherry orchards, the Mogami River, Lake Gassan, Gassan Road, the wind turbines of the Shonai Plain and the Sea of Japan. Nanoka-machi, where you start, is based on footage of the real street, with its red-brown bike lanes, bollards, twin street lamps and people walking. At the junction before Bunshokan, the glass-and-lattice headquarters of “Imoni Bank” is on the right and “Karaoke Komainu” on the corner across from it (both fictional). Then you turn left in front of Bunshokan. Road signs show Routes 112 and 7, Route 458 in Yamanobe and Oe, and Route 47 in Shonai Town. Signs, shops and vehicles are in Japanese, just as you would see them there.'><b>🗺 沿線の景色</b>各市町村の沿道を、実際の並び（七日町の街並み・さくらんぼ畑・最上川・月山湖・月山道路・庄内平野の風車・日本海）に合わせて描いています。スタートの七日町大通りは、赤茶色の自転車レーン・車止め・2灯の街路灯・歩く人まで、実際に走った映像をもとに再現。文翔館の一つ手前の交差点の右には、ガラスと組子の「芋煮銀行」（架空）の本店ビル、その向かいの左の角には「カラオケ こまいぬ」（架空）。突き当たりの文翔館の前で左折します。標識は基本が国道112号と7号、山辺町・大江町は国道458号、庄内町は国道47号です。見どころは走行中に案内します。</div>
+      <div class="howto-card" data-en='<b>🔰 Help for beginners</b>In Settings, “Steering assist” brings you back to the middle of your lane, and “Speed advice” tells you the speed limit or the advised speed. “Practice Drive” on the title screen takes about five minutes.'><b>🔰 初心者向けの補助</b>設定の「操舵アシスト」で車線の中央へ戻り、「速度注意表示」で制限速度や推奨速度を案内します。タイトルの「練習ドライブ」で約5分の練習ができます。</div>
+      <div class="howto-card" data-en='<b>♪ Music</b>While you drive, you hear the song of the town you are in (from the Yamagata Journey Songbook, sung in Japanese), and it changes when you enter a new town. With “Songs” in Settings you can switch to “Nda Nda! Yamagata”.<span class="howto-links"><button class="btn small" data-nav="music">♪ About the songs</button></span><small>Town songs by <a href="https://www.youtube.com/@ymgt_evelog" data-ext>Yamagata Evelog</a></small>'><b>♪ BGM</b>走行中は、いま走っている市町村の歌（山形たびめぐり音楽帳）が流れ、新しいまちに入ると次の歌へ切り替わります。設定の「BGMの曲」で「んだんだ！やまがた」に変更できます。<span class="howto-links"><button class="btn small" data-nav="music">♪ 楽曲紹介を見る</button></span><small>市町村ソング 制作・発信：<a href="https://www.youtube.com/@ymgt_evelog" data-ext>山形イベログ</a></small></div>
+      <div class="howto-card" id="howto-about" data-en='<b>ℹ About this app</b>The Road to YUZA (Yamagata Drive R112) is an <b class="em">unofficial</b> game made by one person, Yamagata Evelog. It is not an official app of Yamagata Prefecture, its towns, the Japanese government or any Michi-no-Eki. Roads, buildings and distances are arranged for the game and differ from the real ones. It collects no personal information and sends nothing out. The mountains on the horizon (Gassan, Chokai, Zao, Asahi, Hayama and others) are drawn from elevation tiles of the Geospatial Information Authority of Japan, calculated as seen from 18 points along the route (with the height about doubled).<small>Source: Geospatial Information Authority of Japan (GSI Tiles, elevation)</small><span class="howto-links"><a href="https://ymgtevelog.github.io/road_yuza/privacy.html" data-ext>Privacy policy</a></span>'><b>ℹ このアプリについて</b>「The Road to YUZA（山形ドライブ R112）」は山形イベログが個人で制作した<b class="em">非公式</b>のゲームです。山形県・各市町村・国・道の駅などの公式アプリではありません。道路・施設の配置や距離はゲーム用に構成したもので、実際の道路とは異なります。個人情報を集めず、外部へ送信もしません。遠景の山並み（月山・鳥海山・蔵王・朝日連峰・葉山など）は、国土地理院の標高タイルから沿線18地点の実際の見え方を計算して描いています（高さは約2倍に強調）。<small>出典：国土地理院（地理院タイル 標高タイル）</small><span class="howto-links"><a href="https://ymgtevelog.github.io/road_yuza/privacy.html" data-ext>プライバシーポリシー</a></span></div>
+      <div class="howto-card" data-en='<b>🏞 Scenic views and delivery trucks</b>At nine scenic points, such as Bunshokan, the Lake Gassan Great Fountain, Mt. Chokai and the Juroku Rakan Rocks, the camera pulls back a little to show the view. Drive the last 300 m before one without a violation for +150. Safely pass one of the painted trucks (Shonai Produce, Shonai Fish or Shonai Rice) for an extra +100. The climbing lanes are a good place to do it.'><b>🏞 絶景ポイントと配送トラック</b>文翔館・月山湖大噴水・鳥海山・十六羅漢岩など9か所の絶景ポイントでは、カメラが少し引いて景色を映します。直前300 mを違反なく走っていれば +150。荷台に絵の描かれた「庄内青果便」「庄内鮮魚便」「庄内米穀便」のトラックを安全に追い越すと +100 上乗せ。登坂車線が狙いどころです。</div>
+      <div class="howto-card" data-en='<b>🐾 Wildlife and the trip album</b>Look for the Japanese serow (a Special Natural Monument of Japan) on the slopes of Gassan Road, egrets in the paddies in spring and summer, and swans in the autumn paddies and on the Mogami River in Sakata in winter. Drive by one to spot it: +50–120 (the places change every time). Scenic views and wildlife are photographed for you, and the pictures appear in the trip album after the goal.'><b>🐾 沿道の生きものと旅のアルバム</b>月山道路ののり面にはニホンカモシカ（国の特別天然記念物）、春・夏の田んぼにはシラサギ、秋の田んぼや冬の酒田の最上川には白鳥が。そばを通ると「発見」で +50〜120（出会える場所は毎回変わります）。絶景ポイントと生きものに出会った景色は自動で1枚ずつ撮れて、ゴール後の「旅のアルバム」に並びます。</div>
+      <div class="howto-card" data-en='<b>🌇🌌 Scenery and replay</b>With the “Day to dusk” scenery you leave Yamagata in the early afternoon, the sun sinks as you drive, and at the Juroku Rakan Rocks it sets into the Sea of Japan. With “Starry night” you drive by headlight under the Milky Way. In summer there are fireworks over the Aka River and fishing lights on the sea. After the goal, “🎬 Replay” shows Bunshokan, Gassan Road, the end of the tunnel, the Shonai Plain and the Juroku Rakan Rocks as if on TV.'><b>🌇🌌 景観とリプレイ</b>景観「時の移ろい」では、山形を昼過ぎに出発し、走るにつれて日が傾いて、十六羅漢岩で日本海に沈む夕日を迎えます。「星空の夜」では、前照灯で照らしながら、天の川の下を走ります。夏は赤川に花火、日本海には漁火も。ゴール後は「🎬 リプレイ」で、文翔館前・月山道路・トンネルの出口・庄内平野・十六羅漢岩の見どころを、中継カメラ風の映像で見返せます。</div>
+      <div class="howto-card" data-en='<b>⌨ Keyboard</b>← → or A D: steer · Space or ↓: brake · Shift or ↑: accelerate · C: camera · Esc: back'><b>⌨ PC操作</b>←→ / A D：操舵　Space / ↓：ブレーキ　Shift / ↑：アクセル　C：視点　Esc：戻る</div>
     </div>
-    <p class="hint">道路・施設配置・距離・取締りはゲーム用に構成したものです。実際の道路では交通法規を守り、安全運転でお楽しみください。</p>
+    <p class="hint" data-en='Roads, buildings, distances and police checks are arranged for the game. On real roads, please follow the traffic laws and drive safely.'>道路・施設配置・距離・取締りはゲーム用に構成したものです。実際の道路では交通法規を守り、安全運転でお楽しみください。</p>
   </div>
 </section>
 
@@ -203,14 +205,14 @@
     <div class="hud-loc">
       <div class="loc-shield" id="h-shield"><span>112</span></div>
       <div class="loc-tx">
-        <div class="loc-region" id="h-region">山形</div>
-        <div class="loc-driver"><span id="h-lane">片側2車線</span>　<span id="h-driver">DRIVER</span></div>
+        <div class="loc-region" id="h-region" data-en='Yamagata'>山形</div>
+        <div class="loc-driver"><span id="h-lane" data-en='2 lanes'>片側2車線</span>　<span id="h-driver">DRIVER</span></div>
       </div>
     </div>
     <div class="hud-progress">
-      <div class="prog-label"><span id="h-next">次：高畠</span><span id="h-remain">残り 4.0 km</span></div>
+      <div class="prog-label"><span id="h-next" data-en='Next'>次：高畠</span><span id="h-remain" data-en=''>残り 4.0 km</span></div>
       <div class="prog-bar"><div id="h-prog"></div><div id="h-prog-car">🚗</div></div>
-      <div class="prog-sub"><span id="h-course">全行程</span><span id="h-segtime">区間 0:00.00 / 標準 3:37.71</span></div>
+      <div class="prog-sub"><span id="h-course" data-en='Full route'>全行程</span><span id="h-segtime" data-en=''>区間 0:00.00 / 標準 3:37.71</span></div>
     </div>
     <div class="hud-score">
       <div class="score-num" id="h-score">0</div>
@@ -225,7 +227,7 @@
   <div class="hud-left" id="h-left"><div class="hud-chips" id="h-chips"></div><div class="hud-alerts" id="h-alerts"></div><div class="hud-vista" id="h-vista"></div></div>
   <div class="hud-toasts" id="h-toasts"></div>
   <div class="hud-banner" id="h-banner"></div>
-  <button class="hud-card" id="h-card" type="button" aria-label="名所カードの詳細を見る"></button>
+  <button class="hud-card" id="h-card" type="button" aria-label="名所カードの詳細を見る" data-en-aria-label="Read more about this sight"></button>
   <div class="hud-seg" id="h-seg"></div>
   <div class="hud-ghost" id="h-ghost"></div>
   <div class="hud-tut" id="h-tut"></div>
@@ -236,8 +238,8 @@
       <div class="m-speed"><span id="h-speed">0</span><small>km/h</small></div>
       <div class="m-gear" id="h-gear">N</div>
       <div class="m-bars">
-        <div class="bar-row"><label>耐久</label><div class="bar"><div id="h-dur"></div></div><span id="h-dur-t">100</span></div>
-        <div class="bar-row"><label>燃料</label><div class="bar fuel"><div id="h-fuel"></div></div><span id="h-fuel-t">5.00 L</span></div>
+        <div class="bar-row"><label data-en='Car'>耐久</label><div class="bar"><div id="h-dur"></div></div><span id="h-dur-t">100</span></div>
+        <div class="bar-row"><label data-en='Fuel'>燃料</label><div class="bar fuel"><div id="h-fuel"></div></div><span id="h-fuel-t">5.00 L</span></div>
       </div>
       <div class="m-eco"><span id="h-kmpl">-- km/L</span><div class="steer"><div id="h-steer"></div></div></div>
     </div>
@@ -254,31 +256,31 @@
   <div class="count-box">
     <div class="count-course" id="c-course"></div>
     <div class="count-num" id="c-num">3</div>
-    <div class="count-calib" id="c-calib">端末を持ちやすい角度で構えてください</div>
+    <div class="count-calib" id="c-calib" data-en='Hold the device at a comfortable angle'>端末を持ちやすい角度で構えてください</div>
     <div class="count-missions" id="c-missions"></div>
   </div>
 </div>
 
 <div id="ov-pause" class="overlay modal">
   <div class="dialog">
-    <h2>一時停止</h2>
+    <h2 data-en='Paused'>一時停止</h2>
     <div class="pause-info" id="p-info"></div>
-    <button class="btn big primary" id="p-resume">▶ 走行を再開</button>
+    <button class="btn big primary" id="p-resume" data-en='▶ Resume'>▶ 走行を再開</button>
     <div class="row">
-      <button class="btn" id="p-view">視点切替</button>
-      <button class="btn" id="p-photo">📷 写真モード</button>
-      <button class="btn" id="p-settings">設定</button>
-      <button class="btn" id="p-music">♪ 楽曲紹介</button>
-      <button class="btn" id="p-title">保存してタイトルへ</button>
+      <button class="btn" id="p-view" data-en='Camera view'>視点切替</button>
+      <button class="btn" id="p-photo" data-en='📷 Photo mode'>📷 写真モード</button>
+      <button class="btn" id="p-settings" data-en='Settings'>設定</button>
+      <button class="btn" id="p-music" data-en='♪ Music'>♪ 楽曲紹介</button>
+      <button class="btn" id="p-title" data-en='Save and go to title'>保存してタイトルへ</button>
     </div>
   </div>
 </div>
 
 <div id="ov-mission" class="overlay modal">
   <div class="dialog">
-    <h2>旅のミッション</h2>
+    <h2 data-en='Trip missions'>旅のミッション</h2>
     <div id="m-list" class="mission-list"></div>
-    <button class="btn primary" id="m-close">閉じて走行を続ける</button>
+    <button class="btn primary" id="m-close" data-en='Close and keep driving'>閉じて走行を続ける</button>
   </div>
 </div>
 
@@ -289,10 +291,10 @@
 <div id="ov-police" class="overlay police">
   <div class="police-box">
     <div class="police-lights"><i></i><i></i></div>
-    <div class="police-title">🚓 取締り</div>
+    <div class="police-title" data-en='🚓 Police stop'>🚓 取締り</div>
     <div class="police-reason" id="pol-reason"></div>
     <div class="police-pen" id="pol-pen"></div>
-    <div class="police-note">安全運転でドライブを続けましょう</div>
+    <div class="police-note" data-en='Please keep driving safely'>安全運転でドライブを続けましょう</div>
   </div>
 </div>
 
@@ -313,13 +315,13 @@
 </div>
 
 <div id="photo-ui" class="photo-ui">
-  <div class="photo-hint">ドラッグで視点を回転　スライダーで距離・高さ　📷で端末に保存</div>
+  <div class="photo-hint" data-en='Drag to look around · sliders for distance and height · 📷 to save'>ドラッグで視点を回転　スライダーで距離・高さ　📷で端末に保存</div>
   <div class="photo-bar">
-    <button class="btn" id="ph-back">‹ 戻る</button>
-    <label>距離<input type="range" id="ph-dist" min="3" max="40" step="0.5" value="9"></label>
-    <label>高さ<input type="range" id="ph-pitch" min="-5" max="75" step="1" value="14"></label>
-    <label>画角<input type="range" id="ph-fov" min="25" max="80" step="1" value="50"></label>
-    <button class="btn" id="ph-hud">表示：なし</button>
+    <button class="btn" id="ph-back" data-en='‹ Back'>‹ 戻る</button>
+    <label data-en='Distance<input type="range" id="ph-dist" min="3" max="40" step="0.5" value="9">'>距離<input type="range" id="ph-dist" min="3" max="40" step="0.5" value="9"></label>
+    <label data-en='Height<input type="range" id="ph-pitch" min="-5" max="75" step="1" value="14">'>高さ<input type="range" id="ph-pitch" min="-5" max="75" step="1" value="14"></label>
+    <label data-en='Angle<input type="range" id="ph-fov" min="25" max="80" step="1" value="50">'>画角<input type="range" id="ph-fov" min="25" max="80" step="1" value="50"></label>
+    <button class="btn" id="ph-hud" data-en='Caption: off'>表示：なし</button>
     <button class="btn primary shutter" id="ph-shot">📷</button>
   </div>
 </div>
@@ -328,6 +330,7 @@
   <div class="dialog" id="cf-box"></div>
 </div>
 
+<script src="js/i18n.js"></script>
 <script src="lib/three.min.js"></script>
 <script src="js/route-data.js"></script>
 <script src="js/web-host.js"></script>
@@ -380,6 +383,7 @@
 <script src="js/ambience.js"></script>
 <script src="js/events-audio.js"></script>
 <script src="js/music.js"></script>
+<script src="js/lang-en.js"></script>
 <script src="js/qr.js"></script>
 <script src="js/vendor/qrcode-generator.js"></script>
 <script src="js/verify-code.js"></script>
