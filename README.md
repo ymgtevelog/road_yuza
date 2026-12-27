@@ -2,17 +2,16 @@
 
 山形市の文翔館から月山を越えて、遊佐町の十六羅漢岩まで。国道112号・7号の 11 市町村をめぐる 3D ドライブゲームです（「[山形ドライブ R13](https://github.com/ymgtevelog/yamagata_r13)」の続編）。
 芋煮・さくらんぼ・月山の雪・米俵から荷を選んで、遊佐まで運びます。見せ場だけを走る「5分のおためし便」もあります。
-無料・広告なし・アプリ内購入なし。iPhone・Android のブラウザで遊べます。画面の文字は日本語と英語です。
+無料・広告なし・アプリ内購入なし。iPhone・Android・パソコンのブラウザで遊べます。画面の文字は日本語と英語です。
 
 **In English:** a free 3D driving game from Yamagata City over Mt. Gassan to the Juroku Rakan Rocks in Yuza, on the Sea of Japan coast of northern Japan. No ads, no purchases. Menus and guides are in English; road signs, shops and vehicles stay in Japanese. Play: https://ymgtevelog.github.io/road_yuza/play/?lang=en · About: https://ymgtevelog.github.io/road_yuza/e/
-
-> 公開に向けて作りこみ中です。内容は変わることがあります。
 
 - ブラウザで遊ぶ：https://ymgtevelog.github.io/road_yuza/play/
 - ゲームの紹介：https://ymgtevelog.github.io/road_yuza/
 - 英語の説明ページ（English）：https://ymgtevelog.github.io/road_yuza/e/
+- 操作説明の動画（YouTube・約90秒）：https://www.youtube.com/watch?v=6t1lnP3KmEM
 - プライバシーポリシー：https://ymgtevelog.github.io/road_yuza/privacy.html
-- Android の APK：準備中
+- Android の APK：https://ymgtevelog.github.io/road_yuza/#android （ver 1.0.0・約 11.1 MB、Android 8.0 以降）
 - BGM：[山形たびめぐり音楽帳](https://www.youtube.com/playlist?list=PLCg-62_Qkruc)（制作・発信：[山形イベログ](https://www.youtube.com/@ymgt_evelog)）
 - パッケージ名：`jp.ymgtevelog.roadtoyuza`
 
@@ -28,7 +27,7 @@
 | `docs/e/` | 英語の説明ページ |
 | `docs/play/` | ブラウザ版のゲーム本体（Android アプリ版と同じ内容を、ブラウザで動くようにしたもの） |
 | `docs/v/` | 結果カードの「記録の確認用」QR コードの内容を確かめるページ |
-| `docs/download/` | 紹介ページから配布する Android 版の APK（最新版のみ置く。まだありません） |
+| `docs/download/` | 紹介ページから配布する Android 版の APK（最新版のみ置く） |
 
 署名鍵（`*.jks` など）やパスワードは、このリポジトリに置かないでください（`.gitignore` で除外しています）。
 

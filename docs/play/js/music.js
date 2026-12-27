@@ -40,7 +40,7 @@
   }
   const AREA = { yamagata: JE('村山', 'Murayama'), yamanobe: JE('村山', 'Murayama'), nakayama: JE('村山', 'Murayama'), sagae: JE('村山', 'Murayama'), oe: JE('村山', 'Murayama'), nishikawa: JE('村山', 'Murayama'),
     tsuruoka: JE('庄内', 'Shonai'), mikawa: JE('庄内', 'Shonai'), shonai: JE('庄内', 'Shonai'), sakata: JE('庄内', 'Shonai'), yuza: JE('庄内', 'Shonai') };
-  const TUTORIAL = 'https://www.youtube.com/watch?v=udiu85Q-stQ';   // 操作説明の動画（約2分。山形ドライブ R13 と操作は共通）
+  const TUTORIAL = 'https://www.youtube.com/watch?v=6t1lnP3KmEM';   // 操作説明の動画（約90秒）。タイトル画面・遊び方（index.html）と、紹介ページ（site/road_yuza/）も同じ動画
   R13.music = { SITE: SITE, TITLE: TITLE, CHANNEL: CHANNEL, PLAYLIST: PLAYLIST, PRIVACY: PRIVACY, TUTORIAL: TUTORIAL, MV: MV, AREA: AREA, allowed: allowed, open: open };
   if (typeof module !== 'undefined') module.exports = R13;
 })(typeof window !== 'undefined' ? window : globalThis);

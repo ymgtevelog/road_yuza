@@ -107,7 +107,9 @@
   function lose(sim, amount, why) {
     const p = sim.st.pot; if (!p || amount <= 0) return;
     const a = Math.min(p.soup, amount); p.soup -= a; p.spilt += a;
-    sim.potLost = (sim.potLost || 0) + a; sim.potLostT = 0.9; sim.potWhy = why;
+    sim.potLost = (sim.potLost || 0) + a; sim.potLostT = 0.9;
+    // 知らせる理由は、いちばん多くこぼれたもの（急ブレーキのあとの揺り戻しを「急発進」と言わない）
+    const by = sim.potBy || (sim.potBy = {}); by[why] = (by[why] || 0) + a; sim.potWhy = Object.keys(by).reduce(function (m, k) { return by[k] > by[m] ? k : m; }, why);
   }
 
   // 1歩ごと。aLong：前後の加速度（加速が＋）、aLat：横向きに感じる力（右が＋）、prevS：直前の位置
@@ -123,7 +125,7 @@
     else if (rate > 0) lose(sim, rate * dt, L ? L.why : (Math.abs(q.z) > Math.abs(q.x) ? (q.z > 0 ? 'brake' : 'accel') : 'side'));
     sim.potTilt = tilt; sim.potRate = rate;
     // まとまった量がこぼれたら知らせる（揺れが収まってから1回）
-    if (sim.potLostT > 0) { sim.potLostT -= dt; if (sim.potLostT <= 0) { if (sim.potLost >= 0.8) sim.emit('potSpill', { amount: sim.potLost, why: sim.potWhy, soup: p.soup }); sim.potLost = 0; } }
+    if (sim.potLostT > 0) { sim.potLostT -= dt; if (sim.potLostT <= 0) { if (sim.potLost >= 0.8) sim.emit('potSpill', { amount: sim.potLost, why: sim.potWhy, soup: p.soup }); sim.potLost = 0; sim.potBy = null; } }
     // 具材
     for (const it of p.items) {
       if (it.got || it.miss) continue;
